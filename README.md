@@ -28,7 +28,10 @@ npm run deploy     # 建置並 wrangler deploy
 - `src/components/Home.astro`：首頁本體（主視覺與循環動畫、產品、CycleUni 帳號、我們怎麼做、團隊、聯絡）；`src/pages/index.astro` 與 `src/pages/en/index.astro` 只是帶入語言。
 - `src/i18n/products.ts`、`src/components/ProductPage.astro`：產品介紹頁 `/unibooks/`、`/unicou/`（與 `/en/` 版）。只做介紹，使用說明與常見問題連到各產品的說明中心。
 - `public/shots/`：真實產品畫面（WebP）。UniBooks 取自 unibooks.app 首頁，UniCou 取自說明中心的示範版 `unicou.app/about/demo/app/`（示範資料，畫面上有示範模式橫幅）。`src/components/Frame.astro` 加上瀏覽器或手機外框。
-- `public/og/`：分享預覽圖（中、英），由 `scripts/og/og.html` 截圖產生，做法寫在該檔開頭。
+- `public/og/`：分享預覽圖，首頁（`cycleuni-*`）與兩個產品頁（`unibooks-*`、`unicou-*`）各有中、英兩張，由 `scripts/og/og.html` 截圖產生，做法寫在該檔開頭。
+- `public/favicon.ico`、`apple-touch-icon.png`、`icon-192.png`、`icon-512.png`、`site.webmanifest`：網站圖示，由 `scripts/icons/icon.html` 截圖產生（米白底＋墨藍標誌；favicon.ico 為透明底 16／32／48）。
+- `src/seo/pages.ts`：所有可索引頁面（中英對照），`src/pages/sitemap.xml.ts` 依此產生 `/sitemap.xml`（含 hreflang 對照），`public/robots.txt` 指向它。新增頁面時要加進這裡，`scripts/verify-dist.mjs` 會檢查 sitemap 與實際頁面一致。
+- `src/seo/structured-data.ts`：JSON-LD 結構化資料（Organization、WebSite，產品頁另有 WebApplication／SoftwareApplication 與麵包屑）。只放頁面上已經寫的事實，不放評分、使用者數或價格；產品平台在 `src/i18n/products.ts` 的 `schema` 欄位，和頁面上的平台清單一起改。
 - `public/theme.js`：深色／淺色切換，在 `<head>` 阻塞載入，第一次繪製前套用；`src/scripts/reveal.ts`：區塊捲動淡入，系統開啟「減少動態效果」時不作用。
 - `public/analytics.js`：GA4（`G-PYHFPMWCZV`）設定；`gtag.js` 非同步載入。CSP 只為 GA4 開放 `www.googletagmanager.com` 與 `*.google-analytics.com`。
 - `src/layouts/Layout.astro`：頁首、頁尾、meta 與 hreflang。

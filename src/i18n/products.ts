@@ -34,6 +34,8 @@ export interface ProductPage {
   steps: { title: string; text: string }[];
   platformsTitle: string;
   platforms: string[];
+  /** For the structured data (src/seo/structured-data.ts): keep operatingSystem in step with `platforms` above. */
+  schema: { type: 'WebApplication' | 'SoftwareApplication'; category: string; operatingSystem: string };
   linksTitle: string;
   links: { label: string; href: string; primary?: boolean }[];
   back: string;
@@ -41,6 +43,9 @@ export interface ProductPage {
 
 const UNIBOOKS_DESKTOP = { src: '/shots/unibooks-desktop.webp', width: 1280, height: 472, frame: 'browser' as const, address: 'unibooks.app' };
 const UNICOU_DESKTOP = { src: '/shots/unicou-desktop.webp', width: 1280, height: 640, frame: 'browser' as const, address: 'unicou.app' };
+// schema.org application types and categories (https://schema.org/SoftwareApplication); operatingSystem as in `platforms`.
+const UNIBOOKS_SCHEMA = { type: 'WebApplication' as const, category: 'ShoppingApplication', operatingSystem: 'Web' };
+const UNICOU_SCHEMA = { type: 'SoftwareApplication' as const, category: 'EducationalApplication', operatingSystem: 'iOS, Android, Web' };
 const phone = (name: string, alt: string): Shot => ({ src: `/shots/unicou-${name}.webp`, width: 600, height: 1298, alt, frame: 'phone' });
 
 export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPage>> = {
@@ -79,6 +84,7 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       ],
       platformsTitle: '平台',
       platforms: ['網頁版 unibooks.app，也可以加到手機主畫面'],
+      schema: UNIBOOKS_SCHEMA,
       linksTitle: '開始使用',
       links: [
         { label: '前往 UniBooks', href: 'https://unibooks.app/', primary: true },
@@ -127,6 +133,7 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       ],
       platformsTitle: '平台',
       platforms: ['iOS', 'Android', '網頁版 unicou.app'],
+      schema: UNICOU_SCHEMA,
       linksTitle: '開始使用',
       links: [
         { label: '前往 UniCou', href: 'https://unicou.app/', primary: true },
@@ -174,6 +181,7 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       ],
       platformsTitle: 'Platforms',
       platforms: ['On the web at unibooks.app, and you can add it to your phone’s home screen'],
+      schema: UNIBOOKS_SCHEMA,
       linksTitle: 'Get started',
       links: [
         { label: 'Go to UniBooks', href: 'https://unibooks.app/', primary: true },
@@ -222,6 +230,7 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       ],
       platformsTitle: 'Platforms',
       platforms: ['iOS', 'Android', 'The web at unicou.app'],
+      schema: UNICOU_SCHEMA,
       linksTitle: 'Get started',
       links: [
         { label: 'Go to UniCou', href: 'https://unicou.app/', primary: true },
