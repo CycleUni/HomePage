@@ -29,7 +29,7 @@ export interface Content {
   title: string;
   description: string;
   skip: string;
-  nav: { products: string; account: string; team: string; contact: string; other: string; otherLabel: string; otherPath: string; otherLang: string };
+  nav: { products: string; account: string; team: string; contact: string; theme: string; other: string; otherLabel: string; otherPath: string; otherLang: string };
   hero: { eyebrow: string; title: string; lead: string; primary: string; secondary: string };
   products: { title: string; intro: string; items: Product[] };
   account: { title: string; intro: string; methodsLabel: string; methods: string[]; button: string; note: string };
@@ -49,11 +49,11 @@ export const zhTW: Content = {
   title: 'CycleUni 易校網｜給大學校園的軟體',
   description: 'CycleUni 是一群資訊背景的大學生組成的團隊，開發二手教科書平台 UniBooks、課堂即時互動平台 UniCou，以及兩者共用的 CycleUni 帳號。',
   skip: '跳到主要內容',
-  nav: { products: '產品', account: '帳號', team: '團隊', contact: '聯絡', other: 'English', otherLabel: 'Read this page in English', otherPath: '/en/', otherLang: 'en' },
+  nav: { products: '產品', account: '帳號', team: '團隊', contact: '聯絡', theme: '深色模式', other: 'English', otherLabel: 'Read this page in English', otherPath: '/en/', otherLang: 'en' },
   hero: {
     eyebrow: 'CycleUni 易校網',
     title: '讓校園裡的書與課，流通得更順。',
-    lead: '我們是一群資訊背景的大學生，坐在教室裡的時間比誰都多。CycleUni 開發給大專院校師生使用的服務：UniBooks 讓二手教科書找到下一位主人，UniCou 讓點名、提問與作答回到同一堂課裡。',
+    lead: 'CycleUni 是一群資訊背景的大學生組成的團隊，開發給大專院校師生使用的服務：UniBooks 讓二手教科書找到下一位主人，UniCou 讓點名、提問與作答回到同一堂課裡。',
     primary: '看看我們的產品',
     secondary: 'GitHub',
   },
@@ -87,8 +87,8 @@ export const zhTW: Content = {
         name: 'UniCou',
         icon: '/products/unicou.svg',
         iconDark: '/products/unicou-dark.svg',
-        live: false,
-        status: '準備上線',
+        live: true,
+        status: '已上線',
         summary: '大專院校的課堂即時互動平台',
         body: '教師開課、匯入名單後，每一堂課的點名、提問與作答紀錄都累積在同一門課裡，課後一次匯出；學生用手機簽到、作答，查看正解與自己的紀錄。提供 iOS、Android 與網頁版。',
         points: [
@@ -150,11 +150,11 @@ export const en: Content = {
   title: 'CycleUni | Software for university campuses',
   description: 'CycleUni is a team of computing students building UniBooks, a second-hand textbook platform, UniCou, a live class interaction platform, and the CycleUni account they share.',
   skip: 'Skip to main content',
-  nav: { products: 'Products', account: 'Account', team: 'Team', contact: 'Contact', other: '中文', otherLabel: '以中文閱讀這個頁面', otherPath: '/', otherLang: 'zh-Hant-TW' },
+  nav: { products: 'Products', account: 'Account', team: 'Team', contact: 'Contact', theme: 'Dark mode', other: '中文', otherLabel: '以中文閱讀這個頁面', otherPath: '/', otherLang: 'zh-Hant-TW' },
   hero: {
     eyebrow: 'CycleUni',
     title: 'Making books and classes on campus flow more smoothly.',
-    lead: 'We are a team of computing students who spend more time in classrooms than anyone. CycleUni builds services for university students and teachers: UniBooks helps second-hand textbooks find their next owner, and UniCou brings attendance, questions and answers back into one class.',
+    lead: 'CycleUni is a team of computing students building services for university students and teachers: UniBooks helps second-hand textbooks find their next owner, and UniCou brings attendance, questions and answers back into one class.',
     primary: 'See our products',
     secondary: 'GitHub',
   },
@@ -188,8 +188,8 @@ export const en: Content = {
         name: 'UniCou',
         icon: '/products/unicou.svg',
         iconDark: '/products/unicou-dark.svg',
-        live: false,
-        status: 'Launching soon',
+        live: true,
+        status: 'Live',
         summary: 'Live class interaction for universities',
         body: 'Once a teacher creates a course and imports the class list, every class adds its attendance, questions and answers to the same course, ready to export at the end. Students check in, answer and see the correct answers and their own record on their phones. Available on iOS, Android and the web.',
         points: [
