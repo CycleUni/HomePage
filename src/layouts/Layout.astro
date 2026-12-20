@@ -1,6 +1,7 @@
 ---
 // Shared shell of every page: head (meta, alternates, stylesheet), header with the CycleUni wordmark, <main> and the footer.
-// One small script (public/theme.js, the theme switch); everything else is plain HTML and one external stylesheet (the CSP in
+// Scripts: public/theme.js (the theme switch, before first paint), Google Analytics 4 (async), src/scripts/reveal.ts (section
+// fade-in); everything else is plain HTML and one external stylesheet (the CSP in
 // public/_headers allows nothing inline).
 import "../styles/site.css";
 import { zhTW, en, type Content } from "../i18n/content";
@@ -8,12 +9,21 @@ import { zhTW, en, type Content } from "../i18n/content";
 interface Props {
   t: Content;
   title?: string;
+  description?: string;
   noindex?: boolean;
   /** Section links in the header (the home page only). */
   sections?: boolean;
+  /** This page's path in each language (default: the home pages). */
+  paths?: { "zh-TW": string; en: string };
+  /** Social preview image (default: the site's, in this page's language). */
+  ogImage?: string;
 }
-const { t, title = t.title, noindex = false, sections = false } = Astro.props;
 const site = "https://cycleuni.com";
+const { t, title = t.title, description = t.description, noindex = false, sections = false } = Astro.props;
+const paths = Astro.props.paths ?? { "zh-TW": zhTW.path, en: en.path };
+const path = paths[t.lang];
+const otherPath = paths[t.lang === "en" ? "zh-TW" : "en"];
+const ogImage = site + (Astro.props.ogImage ?? (t.lang === "en" ? "/og/cycleuni-en.png" : "/og/cycleuni-zh.png"));
 const home = t.path;
 ---
 
@@ -24,26 +34,37 @@ const home = t.path;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
-    <meta name="description" content={t.description} />
+    <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : (
       <>
-        <link rel="canonical" href={site + t.path} />
-        <link rel="alternate" hreflang={zhTW.htmlLang} href={site + zhTW.path} />
-        <link rel="alternate" hreflang={en.htmlLang} href={site + en.path} />
-        <link rel="alternate" hreflang="x-default" href={site + zhTW.path} />
+        <link rel="canonical" href={site + path} />
+        <link rel="alternate" hreflang={zhTW.htmlLang} href={site + paths["zh-TW"]} />
+        <link rel="alternate" hreflang={en.htmlLang} href={site + paths.en} />
+        <link rel="alternate" hreflang="x-default" href={site + paths["zh-TW"]} />
       </>
     )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CycleUni" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={t.description} />
-    <meta property="og:url" content={site + t.path} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site + path} />
     <meta property="og:locale" content={t.lang === "en" ? "en_US" : "zh_TW"} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" href="/brand/cycleuni-icon-transparent-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/brand/cycleuni-icon-transparent-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
     <!-- Blocking on purpose: applies the saved theme before the first paint, so the page never flashes the other theme. An
          external file, because the CSP allows no inline script. -->
     <script is:inline src="/theme.js"></script>
+    <!-- Google Analytics 4: async, so it never holds up the page. -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-PYHFPMWCZV"></script>
+    <script is:inline src="/analytics.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
@@ -56,19 +77,19 @@ const home = t.path;
           </span>
         </a>
         <nav class="site" aria-label={t.lang === "en" ? "Site" : "網站"}>
-          {sections && (
+          {!noindex && (
             <>
-              <a class="section-link" href="#products">{t.nav.products}</a>
-              <a class="section-link" href="#account">{t.nav.account}</a>
-              <a class="section-link" href="#team">{t.nav.team}</a>
-              <a class="section-link" href="#contact">{t.nav.contact}</a>
+              <a class="section-link" href={sections ? "#products" : home + "#products"}>{t.nav.products}</a>
+              <a class="section-link" href={sections ? "#account" : home + "#account"}>{t.nav.account}</a>
+              <a class="section-link" href={sections ? "#team" : home + "#team"}>{t.nav.team}</a>
+              <a class="section-link" href={sections ? "#contact" : home + "#contact"}>{t.nav.contact}</a>
             </>
           )}
           <button type="button" class="theme-switch" id="theme-switch" aria-pressed="false" aria-label={t.nav.theme} title={t.nav.theme} hidden>
             <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
             <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
           </button>
-          <a class="lang" href={t.nav.otherPath} hreflang={t.nav.otherLang} lang={t.nav.otherLang} aria-label={t.nav.otherLabel}>{t.nav.other}</a>
+          <a class="lang" href={otherPath} hreflang={t.nav.otherLang} lang={t.nav.otherLang} aria-label={t.nav.otherLabel}>{t.nav.other}</a>
         </nav>
       </div>
     </header>
@@ -91,5 +112,8 @@ const home = t.path;
         </div>
       </div>
     </footer>
+    <script>
+      import "../scripts/reveal";
+    </script>
   </body>
 </html>

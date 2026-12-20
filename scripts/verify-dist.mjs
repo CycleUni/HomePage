@@ -1,5 +1,5 @@
 // After `astro build`: the CSP in public/_headers has no 'unsafe-inline', so the HTML must not carry inline scripts, inline
-// styles or style attributes, and it must not load anything from another origin. Also checks that the site never ships files
+// styles or style attributes, and it must not load anything from another origin except Google Analytics' gtag.js. Also checks that the site never ships files
 // at paths that other Workers on cycleuni.com own (their routes win, so such files would be dead and misleading).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -23,7 +23,8 @@ for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
   if (/<style\b/.test(html)) problems.push(`${rel}: inline <style>`);
   if (/\sstyle="/.test(html)) problems.push(`${rel}: style attribute`);
   for (const m of html.matchAll(/<(?:script|link|img|source)\b[^>]*\b(?:src|href|srcset)="(https?:)?\/\/[^"]*"/g)) {
-    if (!/<link\b[^>]*rel="(canonical|alternate)"/.test(m[0])) problems.push(`${rel}: loads from another origin: ${m[0]}`);
+    const allowed = /<link\b[^>]*rel="(canonical|alternate)"/.test(m[0]) || m[0].includes('src="https://www.googletagmanager.com/gtag/js?id=G-PYHFPMWCZV"');
+    if (!allowed) problems.push(`${rel}: loads from another origin: ${m[0]}`);
   }
 }
 
