@@ -30,7 +30,10 @@ const { t } = Astro.props;
         <ul class="products">
           {t.products.items.map((p) => (
             <li id={p.id}>
-              <img class="product-icon" src={p.icon} alt="" width="56" height="56" />
+              <span>
+                <img class="product-icon theme-light" src={p.icon} alt="" width="56" height="56" />
+                <img class="product-icon theme-dark" src={p.iconDark} alt="" width="56" height="56" />
+              </span>
               <div>
                 <div class="product-head">
                   <h3>{p.name}</h3>

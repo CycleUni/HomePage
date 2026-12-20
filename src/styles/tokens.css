@@ -1,7 +1,8 @@
 /*
  * THE visual tokens of cycleuni.com. Taken from UniAuth (CycleUni/UniAuth web/src/styles/tokens.css, the CycleUni account pages
  * at cycleuni.com/account), so the website and the account pages on the same domain read as one brand. Keep the colour, type and
- * shape values in step with that file; only the website's own additions (the larger display sizes) are new.
+ * shape values in step with that file; only the website's own additions (the larger display sizes) are new. One difference in form:
+ * here each colour is written once as light-dark(light, dark), because the website has a theme switch (UniAuth follows the system only).
  *
  * Built on the CycleUni brand kit (CycleUni/CycleUni-logo): ink navy #1C2140, off-white #F5F1E8, tomato #E5533C, Plus Jakarta Sans.
  *   --ink / --on-ink   navy and off-white: text, the primary button, and each other's opposite in the dark theme
@@ -21,30 +22,32 @@
 }
 
 :root {
+  /* The theme: follows the system unless the visitor picked one with the header switch (public/theme.js sets data-theme).
+     Every colour below is light-dark(light value, dark value), so color-scheme alone decides which half is used. */
   color-scheme: light dark;
 
   /* Color roles. Contrast figures are WCAG ratios, computed (docs/05 section 3). */
-  --ink: #1c2140; /* text 15.7:1 on surface, 14.5:1 on paper */
-  --ink-2: #454b66; /* secondary text 8.6:1 */
-  --muted: #5a6078; /* tertiary text, labels 6.2:1 on surface, 5.4:1 on sunken */
-  --paper: #f5f6f8; /* the page ground */
-  --surface: #ffffff; /* panels, fields, dialogs, tables */
-  --sunken: #eceef3; /* table heads, hover rows, the secondary button */
-  --line: #dfe2ea; /* decorative rules only, 1.3:1 */
-  --line-strong: #868ca3; /* the edge of anything you can operate: 3.3:1 on surface, 3.1:1 on paper */
-  --signal: #e5533c; /* brand tomato, graphics only (see above) */
+  --ink: light-dark(#1c2140, #f5f1e8); /* text 15.7:1 on surface, 14.5:1 on paper */
+  --ink-2: light-dark(#454b66, #c5c8d6); /* secondary text 8.6:1 */
+  --muted: light-dark(#5a6078, #9ea3ba); /* tertiary text, labels 6.2:1 on surface, 5.4:1 on sunken */
+  --paper: light-dark(#f5f6f8, #0f1226); /* the page ground */
+  --surface: light-dark(#ffffff, #171a33); /* panels, fields, dialogs, tables */
+  --sunken: light-dark(#eceef3, #1f2340); /* table heads, hover rows, the secondary button */
+  --line: light-dark(#dfe2ea, #2a2f4d); /* decorative rules only, 1.3:1 */
+  --line-strong: light-dark(#868ca3, #6f7596); /* the edge of anything you can operate: 3.3:1 on surface, 3.1:1 on paper */
+  --signal: light-dark(#e5533c, #f0715c); /* brand tomato, graphics only (see above) */
 
-  --on-ink: #f5f1e8; /* brand off-white, on --ink: 13.9:1 */
-  --primary: var(--ink); /* primary button ground */
-  --primary-hover: #2e3560; /* 10.4:1 with --on-ink */
+  --on-ink: light-dark(#f5f1e8, #1c2140); /* brand off-white, on --ink: 13.9:1 */
+  --primary: light-dark(#1c2140, #f5f1e8); /* primary button ground */
+  --primary-hover: light-dark(#2e3560, #ffffff); /* 10.4:1 with --on-ink */
 
-  --danger: #b02a18; /* the tomato family, darkened for text: 6.6:1 on surface, 5.7:1 on --danger-bg */
-  --danger-bg: #fbebe8;
-  --warn: #8a5200; /* 6.4:1 on surface, 5.7:1 on --warn-bg */
-  --warn-bg: #faf0dc;
-  --ok: #17724a; /* 5.9:1 on surface, 5.2:1 on --ok-bg */
-  --ok-bg: #e6f3ec;
-  --backdrop: rgb(15 18 38 / 0.5);
+  --danger: light-dark(#b02a18, #f59a8c); /* the tomato family, darkened for text: 6.6:1 on surface, 5.7:1 on --danger-bg */
+  --danger-bg: light-dark(#fbebe8, #3a1d25);
+  --warn: light-dark(#8a5200, #e8b25c); /* 6.4:1 on surface, 5.7:1 on --warn-bg */
+  --warn-bg: light-dark(#faf0dc, #33290f);
+  --ok: light-dark(#17724a, #6fcf9b); /* 5.9:1 on surface, 5.2:1 on --ok-bg */
+  --ok-bg: light-dark(#e6f3ec, #12332a);
+  --backdrop: light-dark(rgb(15 18 38 / 0.5), rgb(0 0 0 / 0.65));
 
   /* Type: Plus Jakarta Sans for Latin, the system CJK faces for Chinese. Sizes in px, a short scale. */
   --font: "Plus Jakarta Sans", ui-sans-serif, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
@@ -93,28 +96,9 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #f5f1e8; /* text 15.1:1 on surface, 16.4:1 on paper */
-    --ink-2: #c5c8d6; /* 10.2:1 */
-    --muted: #9ea3ba; /* 6.8:1 on surface, 6.1:1 on sunken */
-    --paper: #0f1226;
-    --surface: #171a33;
-    --sunken: #1f2340;
-    --line: #2a2f4d;
-    --line-strong: #6f7596; /* 3.8:1 on surface, 3.4:1 on sunken */
-    --signal: #f0715c; /* 5.9:1 on surface */
-
-    --on-ink: #1c2140; /* on --ink (inverted primary button): 13.9:1 */
-    --primary: #f5f1e8;
-    --primary-hover: #ffffff;
-
-    --danger: #f59a8c; /* 8.0:1 */
-    --danger-bg: #3a1d25;
-    --warn: #e8b25c; /* 8.9:1 */
-    --warn-bg: #33290f;
-    --ok: #6fcf9b; /* 9.0:1 */
-    --ok-bg: #12332a;
-    --backdrop: rgb(0 0 0 / 0.65);
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }

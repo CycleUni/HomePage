@@ -18,7 +18,7 @@ npm run deploy     # 建置並 wrangler deploy
 | --- | --- | --- |
 | `/account`、`/account/*`、`/.well-known/webauthn`、`/.well-known/assetlinks.json`、`/.well-known/change-password` | `uniauth` | CycleUni/UniAuth |
 | `/about`、`/about/*`（帳號的服務條款與隱私權聲明） | `cycleuni-about` | CycleUni/About |
-| 其餘全部（自訂網域） | `cycleuni-homepage`（本 repo） | CycleUni/HomePage |
+| 其餘全部（自訂網域） | `homepage`（本 repo） | CycleUni/HomePage |
 
 本站不得另外宣告會和上表重疊的路由，也不得提供那些路徑的檔案（`scripts/verify-dist.mjs` 會檢查 `dist/`）。其他 `/.well-known/*` 檔案由需要它的一方加明確路由（UniAuth `docs/04-deployment.md` §10）。
 

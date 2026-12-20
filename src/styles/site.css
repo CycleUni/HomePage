@@ -521,3 +521,48 @@ footer.site .logo img {
     border-color: CanvasText;
   }
 }
+
+/* Theme: images with a light and a dark file show the one that matches the theme in use (system, or the switch's choice) */
+.theme-dark {
+  display: none;
+}
+:root[data-theme="dark"] .theme-light {
+  display: none;
+}
+:root[data-theme="dark"] .theme-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .theme-dark {
+    display: block;
+  }
+}
+
+/* The theme switch: a small bordered icon button beside the language link. Shows the moon in light mode, the sun in dark mode. */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--motion);
+}
+.theme-switch:hover {
+  background: var(--sunken);
+}
+.theme-switch[hidden] {
+  display: none;
+}
+.theme-switch[aria-pressed="true"] .icon-moon,
+.theme-switch[aria-pressed="false"] .icon-sun {
+  display: none;
+}
