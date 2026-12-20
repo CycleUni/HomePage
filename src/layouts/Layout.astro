@@ -93,10 +93,19 @@ const home = t.path;
         <nav class="site" aria-label={t.lang === "en" ? "Site" : "網站"}>
           {!noindex && (
             <>
-              <a class="section-link" href={sections ? "#products" : home + "#products"}>{t.nav.products}</a>
-              <a class="section-link" href={sections ? "#account" : home + "#account"}>{t.nav.account}</a>
-              <a class="section-link" href={sections ? "#team" : home + "#team"}>{t.nav.team}</a>
-              <a class="section-link" href={sections ? "#contact" : home + "#contact"}>{t.nav.contact}</a>
+              <!-- Narrow screens: the section links fold into this disclosure menu (src/scripts/menu.ts). Without JavaScript the
+                   button stays hidden and the same links are in the footer. -->
+              <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-menu" hidden>
+                <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                <span>{t.nav.menu}</span>
+              </button>
+              <ul class="section-links" id="site-menu">
+                <li><a class="section-link" href={sections ? "#products" : home + "#products"}>{t.nav.products}</a></li>
+                <li><a class="section-link" href={sections ? "#account" : home + "#account"}>{t.nav.account}</a></li>
+                <li><a class="section-link" href={sections ? "#team" : home + "#team"}>{t.nav.team}</a></li>
+                <li><a class="section-link" href={sections ? "#contact" : home + "#contact"}>{t.nav.contact}</a></li>
+              </ul>
             </>
           )}
           <button type="button" class="theme-switch" id="theme-switch" aria-pressed="false" aria-label={t.nav.theme} title={t.nav.theme} hidden>
@@ -111,22 +120,55 @@ const home = t.path;
       <slot />
     </main>
     <footer class="site">
-      <div class="column">
+      <div class="column foot-main">
         <div class="foot-brand">
-          <span class="logo">
-            <img class="theme-light" src="/brand/cycleuni-wordmark-transparent-light.svg" alt="CycleUni" width="262" height="70" />
-            <img class="theme-dark" src="/brand/cycleuni-wordmark-transparent-dark.svg" alt="CycleUni" width="262" height="70" />
-          </span>
-          <span>{t.footer.copyright}</span>
+          <a class="brand" href={home}>
+            <span class="logo">
+              <img class="theme-light" src="/brand/cycleuni-wordmark-transparent-light.svg" alt="CycleUni" width="262" height="70" />
+              <img class="theme-dark" src="/brand/cycleuni-wordmark-transparent-dark.svg" alt="CycleUni" width="262" height="70" />
+            </span>
+          </a>
+          <p>{t.footer.tagline}</p>
         </div>
-        <div class="foot-links">
-          <a href={t.footer.termsHref}>{t.footer.terms}</a>
-          <a href={t.footer.privacyHref}>{t.footer.privacy}</a>
-          <a href="https://github.com/CycleUni">GitHub</a>
-        </div>
+        <nav class="foot-nav" aria-label={t.footer.label}>
+          {t.products.items.map((product) => (
+            <div class="foot-group">
+              <h2 class="foot-title">{product.name}</h2>
+              <ul>
+                <li><a href={product.page}>{t.footer.overview}</a></li>
+                {product.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+              </ul>
+            </div>
+          ))}
+          <div class="foot-group">
+            <h2 class="foot-title">{t.footer.company}</h2>
+            <ul>
+              <li><a href="/account">{t.account.title}</a></li>
+              <li><a href={home + "#team"}>{t.nav.team}</a></li>
+              <li><a href="https://github.com/CycleUni">GitHub</a></li>
+            </ul>
+          </div>
+          <div class="foot-group">
+            <h2 class="foot-title">{t.footer.contact}</h2>
+            <ul>
+              {t.contact.rows.filter((row) => row.href.startsWith("mailto:")).map((row) => (
+                <li><a href={row.href}><span class="foot-label">{row.label}</span> {row.text}</a></li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="column foot-legal">
+        <span>{t.footer.copyright}</span>
+        <ul>
+          <li><a href={t.footer.termsHref}>{t.footer.terms}</a></li>
+          <li><a href={t.footer.privacyHref}>{t.footer.privacy}</a></li>
+          <li><a class="foot-lang" href={otherPath} hreflang={t.nav.otherLang} lang={t.nav.otherLang} aria-label={t.nav.otherLabel}>{t.nav.other}</a></li>
+        </ul>
       </div>
     </footer>
     <script>
+      import "../scripts/menu";
       import "../scripts/reveal";
     </script>
   </body>
