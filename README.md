@@ -1,0 +1,37 @@
+# CycleUni HomePage
+
+CycleUni 官方網站 `cycleuni.com`（Astro 靜態輸出，繁中與英文）。部署成只有 Static Assets 的 Cloudflare Worker，架構同 UniCou-About／UniBooks-About／About。
+
+```bash
+npm ci
+npm run dev        # 本機預覽（astro dev）
+npm run check      # astro check＋建置＋檢查 dist（無內嵌腳本／樣式、沒有占用其他 Worker 的路徑）
+npm run preview    # 建置後用 wrangler dev 看真正的 Static Assets 行為（_headers、404、斜線導向）
+npm run deploy     # 建置並 wrangler deploy
+```
+
+## 網域分工
+
+`cycleuni.com` 由三個 Worker 共用。本站宣告 `cycleuni.com/*`，Cloudflare 會選最具體的路由，所以下列路徑永遠由其他 Worker 處理：
+
+| 路徑 | Worker | repo |
+| --- | --- | --- |
+| `/account`、`/account/*`、`/.well-known/webauthn`、`/.well-known/assetlinks.json`、`/.well-known/change-password` | `uniauth` | CycleUni/UniAuth |
+| `/about`、`/about/*`（帳號的服務條款與隱私權聲明） | `cycleuni-about` | CycleUni/About |
+| 其餘全部 | `cycleuni-homepage`（本 repo） | CycleUni/HomePage |
+
+本站不得宣告比 `cycleuni.com/*` 更窄、會和上表重疊的路由，也不得提供那些路徑的檔案（`scripts/verify-dist.mjs` 會檢查 `dist/`）。其他 `/.well-known/*` 檔案由需要它的一方加明確路由（UniAuth `docs/04-deployment.md` §10）。
+
+## 結構
+
+- `src/i18n/content.ts`：兩種語言的全部文字。產品敘述以各產品的說明中心與 repo 為準，那邊改了這裡再跟著改。
+- `src/components/Home.astro`：首頁本體（主視覺、產品、CycleUni 帳號、我們怎麼做、團隊、聯絡）；`src/pages/index.astro` 與 `src/pages/en/index.astro` 只是帶入語言。
+- `src/layouts/Layout.astro`：頁首、頁尾、meta 與 hreflang。
+- `src/styles/tokens.css`：色彩、字型、間距、圓角，取自 UniAuth `web/src/styles/tokens.css`（CycleUni 品牌套件：墨藍 `#1C2140`、米白 `#F5F1E8`、番茄紅 `#E5533C`、Plus Jakarta Sans），讓官網與同網域的帳號頁看起來是同一個品牌。改色票時兩邊一起改。
+- `public/brand/`：CycleUni-logo 的 SVG，`viewBox` 已裁到墨跡（與 UniAuth `scripts/sync-brand.mjs` 相同數值），CSS 高度就是看得見的高度。
+- `public/products/`：UniBooks 與 UniCou 的圖示，取自各自的網站。
+- `public/_headers`：CSP（只允許 `'self'`，沒有 `'unsafe-inline'`）與快取。
+
+## 設計原則（同 UniAuth）
+
+平而不疊：沒有漸層、沒有陰影；區塊靠 2px 墨線與 1px 細線區分，不用卡片堆。番茄紅只當圖形（標誌、標題前的小點），不當文字。狀態用圓點＋文字（實心＝已上線、空心＝準備上線）。跟隨系統的淺色／深色主題，沒有 JavaScript。

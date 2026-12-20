@@ -1,0 +1,87 @@
+---
+// Shared shell of every page: head (meta, alternates, stylesheet), header with the CycleUni wordmark, <main> and the footer.
+// No script: the site is plain HTML and one external stylesheet (the CSP in public/_headers allows nothing inline).
+import "../styles/site.css";
+import { zhTW, en, type Content } from "../i18n/content";
+
+interface Props {
+  t: Content;
+  title?: string;
+  noindex?: boolean;
+  /** Section links in the header (the home page only). */
+  sections?: boolean;
+}
+const { t, title = t.title, noindex = false, sections = false } = Astro.props;
+const site = "https://cycleuni.com";
+const home = t.path;
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={t.description} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={site + t.path} />
+        <link rel="alternate" hreflang={zhTW.htmlLang} href={site + zhTW.path} />
+        <link rel="alternate" hreflang={en.htmlLang} href={site + en.path} />
+        <link rel="alternate" hreflang="x-default" href={site + zhTW.path} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CycleUni" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={site + t.path} />
+    <meta property="og:locale" content={t.lang === "en" ? "en_US" : "zh_TW"} />
+    <link rel="icon" href="/brand/cycleuni-icon-transparent-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/brand/cycleuni-icon-transparent-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site">
+      <div class="column">
+        <a class="brand" href={home}>
+          <picture class="logo">
+            <source media="(prefers-color-scheme: dark)" srcset="/brand/cycleuni-wordmark-transparent-dark.svg" />
+            <img src="/brand/cycleuni-wordmark-transparent-light.svg" alt="CycleUni" width="262" height="70" />
+          </picture>
+        </a>
+        <nav class="site" aria-label={t.lang === "en" ? "Site" : "網站"}>
+          {sections && (
+            <>
+              <a class="section-link" href="#products">{t.nav.products}</a>
+              <a class="section-link" href="#account">{t.nav.account}</a>
+              <a class="section-link" href="#team">{t.nav.team}</a>
+              <a class="section-link" href="#contact">{t.nav.contact}</a>
+            </>
+          )}
+          <a class="lang" href={t.nav.otherPath} hreflang={t.nav.otherLang} lang={t.nav.otherLang} aria-label={t.nav.otherLabel}>{t.nav.other}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="column">
+        <div class="foot-brand">
+          <picture class="logo">
+            <source media="(prefers-color-scheme: dark)" srcset="/brand/cycleuni-wordmark-transparent-dark.svg" />
+            <img src="/brand/cycleuni-wordmark-transparent-light.svg" alt="CycleUni" width="262" height="70" />
+          </picture>
+          <span>{t.footer.copyright}</span>
+        </div>
+        <div class="foot-links">
+          <a href={t.footer.termsHref}>{t.footer.terms}</a>
+          <a href={t.footer.privacyHref}>{t.footer.privacy}</a>
+          <a href="https://github.com/CycleUni">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

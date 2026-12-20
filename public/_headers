@@ -1,0 +1,22 @@
+# Every page and file of this site. No inline script or style (scripts/verify-dist.mjs), no third-party origins.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cache-Control: no-cache
+
+# Cloudflare joins the same header from every matching rule with commas, so a rule that wants another value first detaches
+# what the rule above set ("! Cache-Control") and must come after it.
+# Built files carry a content hash in their name: cache for a year.
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# Logos keep their names (they can change): a day fresh, then served stale for a week while revalidating.
+/brand/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/products/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The CycleUni website as a Worker with static assets only (no script).
+  "name": "cycleuni-homepage",
+  "compatibility_date": "2026-10-01",
+  // Workers Builds only runs `wrangler deploy`, so the site is built here.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Pull-request builds run `wrangler preview`, which stops without this block. Empty is enough: this Worker has no bindings,
+  // and the assets above are used for previews too.
+  "previews": {},
+  // Everything on cycleuni.com that no other Worker claims. Cloudflare picks the most specific route, so these stay elsewhere:
+  //   cycleuni.com/account, /account/*, /.well-known/webauthn, /.well-known/assetlinks.json, /.well-known/change-password -> uniauth
+  //   cycleuni.com/about, /about/*                                                                                       -> cycleuni-about
+  // Never add a narrower route here that overlaps those, and never serve those paths from this site.
+  "routes": [{ "pattern": "cycleuni.com/*", "zone_name": "cycleuni.com" }]
+}
