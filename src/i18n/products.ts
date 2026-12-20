@@ -1,0 +1,237 @@
+// The product pages (/unibooks/, /unicou/ and their /en/ versions). Facts come from each product's own help centre
+// (CycleUni/UniBooks-About, CycleUni/UniCou-About) and repository; the help centres stay the place for guides and answers,
+// so these pages introduce and link out rather than repeat them.
+// Screenshots (public/shots/) are real: UniBooks' home page at unibooks.app, and UniCou's demo build
+// (unicou.app/about/demo/app/, the real App on a recorded sample course, marked as demo in its own banner).
+import type { Lang } from './content';
+
+export interface Shot {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** browser: a window with an address bar; phone: a phone outline. */
+  frame: 'browser' | 'phone';
+  address?: string;
+}
+export interface ProductPage {
+  slug: 'unibooks' | 'unicou';
+  name: string;
+  icon: string;
+  iconDark: string;
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  lead: string;
+  audienceTitle: string;
+  audience: string;
+  shots: Shot[];
+  shotsNote: string;
+  featuresTitle: string;
+  features: { title: string; text: string }[];
+  stepsTitle: string;
+  steps: { title: string; text: string }[];
+  platformsTitle: string;
+  platforms: string[];
+  linksTitle: string;
+  links: { label: string; href: string; primary?: boolean }[];
+  back: string;
+}
+
+const UNIBOOKS_DESKTOP = { src: '/shots/unibooks-desktop.webp', width: 1280, height: 472, frame: 'browser' as const, address: 'unibooks.app' };
+const UNICOU_DESKTOP = { src: '/shots/unicou-desktop.webp', width: 1280, height: 640, frame: 'browser' as const, address: 'unicou.app' };
+const phone = (name: string, alt: string): Shot => ({ src: `/shots/unicou-${name}.webp`, width: 600, height: 1298, alt, frame: 'phone' });
+
+export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPage>> = {
+  'zh-TW': {
+    unibooks: {
+      slug: 'unibooks',
+      name: 'UniBooks',
+      icon: '/products/unibooks.svg',
+      iconDark: '/products/unibooks-dark.svg',
+      title: 'UniBooks｜台灣大專院校的二手教科書平台 | CycleUni',
+      description: 'UniBooks 是台灣大專院校的二手教科書搜尋與媒合平台：以 ISBN、書名或課程找書，同一本書的賣家集中比較，與同校同學校園面交。',
+      eyebrow: 'CycleUni 產品',
+      headline: '找到這學期的課本，把上學期的書交給下一位同學。',
+      lead: 'UniBooks 是台灣大專院校的二手教科書搜尋與媒合平台。以 ISBN、書名或課程名稱找書，同一本書的所有賣家集中在同一頁比較書況與價格，再透過站內訊息與同校同學約好校園面交。平台只做資訊媒合，不經手買賣款項。',
+      audienceTitle: '給誰用',
+      audience: '台灣大專院校的學生：想用合理的價格買到指定教科書，或想把用完的書賣給需要的同學。瀏覽書籍不需要登入；刊登、下單與聊天需要先驗證 .edu.tw 學校信箱。',
+      shots: [{ ...UNIBOOKS_DESKTOP, alt: 'UniBooks 首頁：輸入書名、ISBN、課程或教授搜尋二手書' }],
+      shotsNote: '畫面取自 unibooks.app 首頁。',
+      featuresTitle: '功能',
+      features: [
+        { title: 'ISBN 到書式搜尋', text: '以 ISBN、書名、課程名找到需要的教科書，同一本書的賣家整合在一頁，一次比較價格與書況。' },
+        { title: '到貨通知', text: '想買的書還沒有人刊登，就設定通知；有人上架時第一時間收到提醒，書目頁也會顯示有多少人在等。' },
+        { title: '校內面交不收費', text: '同校同學直接約時間地點面交，不向買賣雙方抽成，也不收上架費，時間地點用站內訊息約好。' },
+        { title: '書況分級', text: '賣家上架時從四級書況中選擇，並可上傳實際照片，減少拿到書才發現不一樣的落差。' },
+        { title: '學生驗證', text: '交易前以 .edu.tw 學校信箱確認在學身分，並定期重新驗證，讓交易對象都是真實的在學生。' },
+        { title: '檢舉與申訴', text: '遇到有問題的刊登或賣家可以一鍵檢舉，爭議交易由專人處理。' },
+      ],
+      stepsTitle: '怎麼用',
+      steps: [
+        { title: '搜尋', text: '以 ISBN、書名、課程或教授姓名找書' },
+        { title: '比價', text: '同一本書的賣家都在同一頁' },
+        { title: '到貨通知', text: '沒人刊登時按「通知我」' },
+        { title: '聯繫', text: '用站內訊息和賣家約定' },
+        { title: '面交', text: '約好時間地點，在校園裡交書' },
+        { title: '確認成交', text: '核對書況後在 UniBooks 確認' },
+      ],
+      platformsTitle: '平台',
+      platforms: ['網頁版 unibooks.app，也可以加到手機主畫面'],
+      linksTitle: '開始使用',
+      links: [
+        { label: '前往 UniBooks', href: 'https://unibooks.app/', primary: true },
+        { label: '新手上路', href: 'https://unibooks.app/about/guide/getting-started' },
+        { label: '常見問題', href: 'https://unibooks.app/about/faq' },
+        { label: 'GitHub', href: 'https://github.com/CycleUni/UniBooks' },
+      ],
+      back: '回到 CycleUni',
+    },
+    unicou: {
+      slug: 'unicou',
+      name: 'UniCou',
+      icon: '/products/unicou.svg',
+      iconDark: '/products/unicou-dark.svg',
+      title: 'UniCou｜大專院校的課堂即時互動平台 | CycleUni',
+      description: 'UniCou 是大專院校的課堂即時互動平台：點名簽到、即時作答、考試與作業、成績匯出在同一門課裡完成，提供 iOS、Android 與網頁版。',
+      eyebrow: 'CycleUni 產品',
+      headline: '一堂課需要的點名、提問與作答，都在同一個地方。',
+      lead: 'UniCou 是給大專院校課堂使用的互動教學平台。教師開課、匯入名單後，每一堂課的點名與作答紀錄都累積在同一門課裡，期末一次匯出；學生打開 App，看到的就是今天這堂課現在要做的事。',
+      audienceTitle: '給誰用',
+      audience: '大專院校的教師、助教與學生。教師匯入名單時，學生用名單上的 Email 登入就會自動進入課程。',
+      shots: [
+        { ...UNICOU_DESKTOP, alt: 'UniCou 網頁版的今天頁：待辦作業與最新公告' },
+        phone('home', 'UniCou App 的今天頁：今天的課、待辦與公告'),
+        phone('courses', 'UniCou App 的課程頁：第一次開課的三個步驟'),
+        phone('timetable', 'UniCou App 的週課表'),
+      ],
+      shotsNote: '畫面取自 UniCou 的示範版，課程與人名都是範例資料。',
+      featuresTitle: '功能',
+      features: [
+        { title: '點名簽到', text: '學生按「簽到」就完成點名，準時與遲到依伺服器時間判定；需要時開啟 GPS 點名，疑似場外由教師確認。' },
+        { title: '課堂即時作答', text: '教師播放題目，學生手機立刻出現。單選、多選、問答與快問快答，票數圖表即時更新。' },
+        { title: '投影模式', text: '結果頁一鍵全螢幕，字級放大，教室後排也看得清楚。記名或匿名由每一題決定。' },
+        { title: '考試與作業', text: '計分考卷、逐題配分、自動批改，也能逐題或逐生人工批改；教師公布後學生才看得到得分與詳解。' },
+        { title: '成績統計與匯出', text: '出缺席、作答結果與成績總表匯出成 CSV 或 Excel，名單順序與修課名單一致。' },
+        { title: '課表與好友', text: '加入的課程自動排進週課表，加好友後可以依隱私設定互看課表。' },
+      ],
+      stepsTitle: '一堂課怎麼進行',
+      steps: [
+        { title: '開課', text: '建立課程，匯入名單或發出加課碼' },
+        { title: '點名', text: '開放簽到，需要時加上 GPS' },
+        { title: '出題', text: '播放準備好的題目，或直接快問快答' },
+        { title: '作答', text: '學生手機即時收到題目並送出' },
+        { title: '檢討', text: '公布正解，投影全班回答' },
+        { title: '匯出', text: '課後匯出出缺席、作答與成績' },
+      ],
+      platformsTitle: '平台',
+      platforms: ['iOS', 'Android', '網頁版 unicou.app'],
+      linksTitle: '開始使用',
+      links: [
+        { label: '前往 UniCou', href: 'https://unicou.app/', primary: true },
+        { label: '試用示範版', href: 'https://unicou.app/about/demo/app/' },
+        { label: '新手上路', href: 'https://unicou.app/about/guide/getting-started' },
+        { label: '教師指南', href: 'https://unicou.app/about/guide/teachers' },
+        { label: '常見問題', href: 'https://unicou.app/about/faq' },
+        { label: 'GitHub', href: 'https://github.com/CycleUni/UniCou' },
+      ],
+      back: '回到 CycleUni',
+    },
+  },
+  en: {
+    unibooks: {
+      slug: 'unibooks',
+      name: 'UniBooks',
+      icon: '/products/unibooks.svg',
+      iconDark: '/products/unibooks-dark.svg',
+      title: 'UniBooks | Second-hand textbooks for university students in Taiwan | CycleUni',
+      description: 'UniBooks is a second-hand textbook search and matching platform for university students in Taiwan: find a book by ISBN, title or course, compare every seller on one page and meet on campus.',
+      eyebrow: 'A CycleUni product',
+      headline: 'Find this term’s textbooks, and pass last term’s to the next student.',
+      lead: 'UniBooks is a second-hand textbook search and matching platform for universities in Taiwan. Find a book by ISBN, title or course name, compare condition and price from every seller on one page, then arrange a meet-up on campus through in-app messages. UniBooks only matches buyers and sellers and never handles payment.',
+      audienceTitle: 'Who it’s for',
+      audience: 'University students in Taiwan who want their required textbooks at a fair price, or want to sell the ones they have finished with. Browsing needs no account; listing, ordering and chatting need a verified .edu.tw school email.',
+      shots: [{ ...UNIBOOKS_DESKTOP, alt: 'The UniBooks home page: search second-hand books by title, ISBN, course or teacher' }],
+      shotsNote: 'Screen from the unibooks.app home page.',
+      featuresTitle: 'Features',
+      features: [
+        { title: 'ISBN search', text: 'Find a textbook by ISBN, title or course. Every seller of the same book is on one page, so you compare price and condition at once.' },
+        { title: 'Restock alerts', text: 'If nobody has listed the book yet, ask to be told. You hear the moment someone does, and the book page shows how many people are waiting.' },
+        { title: 'No fees for meet-ups', text: 'Meet a classmate on campus. No commission for buyers or sellers and no listing fee, and you arrange the time and place in the app’s messages.' },
+        { title: 'Graded condition', text: 'Sellers pick one of four condition grades and can add real photos, so the book you collect is the book you saw.' },
+        { title: 'Student verification', text: 'Before trading, a .edu.tw school email confirms that you are a current student, and it is checked again from time to time.' },
+        { title: 'Reports and appeals', text: 'Report a problem listing or seller in one tap. A person handles disputed trades.' },
+      ],
+      stepsTitle: 'How it works',
+      steps: [
+        { title: 'Search', text: 'By ISBN, title, course or teacher' },
+        { title: 'Compare', text: 'Every seller of a book on one page' },
+        { title: 'Get alerts', text: 'Tap “Notify me” when nobody has it' },
+        { title: 'Message', text: 'Arrange things with the seller in the app' },
+        { title: 'Meet', text: 'Hand the book over on campus' },
+        { title: 'Confirm', text: 'Check the book, then confirm in UniBooks' },
+      ],
+      platformsTitle: 'Platforms',
+      platforms: ['On the web at unibooks.app, and you can add it to your phone’s home screen'],
+      linksTitle: 'Get started',
+      links: [
+        { label: 'Go to UniBooks', href: 'https://unibooks.app/', primary: true },
+        { label: 'Getting started', href: 'https://unibooks.app/about/en/guide/getting-started' },
+        { label: 'FAQ', href: 'https://unibooks.app/about/en/faq' },
+        { label: 'GitHub', href: 'https://github.com/CycleUni/UniBooks' },
+      ],
+      back: 'Back to CycleUni',
+    },
+    unicou: {
+      slug: 'unicou',
+      name: 'UniCou',
+      icon: '/products/unicou.svg',
+      iconDark: '/products/unicou-dark.svg',
+      title: 'UniCou | Live class interaction for universities | CycleUni',
+      description: 'UniCou is a live class interaction platform for universities: attendance, live questions, exams, homework and grade export in one course, on iOS, Android and the web.',
+      eyebrow: 'A CycleUni product',
+      headline: 'Attendance, questions and answers for a class, all in one place.',
+      lead: 'UniCou is an interactive teaching platform for university classes. Once a teacher creates a course and imports the class list, every class adds its attendance and answers to the same course, ready to export at the end of term. Students open the app and see what today’s class needs from them right now.',
+      audienceTitle: 'Who it’s for',
+      audience: 'University teachers, teaching assistants and students. When a teacher imports the class list, students who sign in with the email on the list join the course automatically.',
+      shots: [
+        { ...UNICOU_DESKTOP, alt: 'UniCou on the web, the Today page: assignments due and latest announcements' },
+        phone('home', 'The UniCou app’s Today page: today’s classes, assignments and announcements'),
+        phone('courses', 'The UniCou app’s courses page: three steps for a first course'),
+        phone('timetable', 'The UniCou app’s weekly timetable'),
+      ],
+      shotsNote: 'Screens from UniCou’s demo, with a sample course and sample names, in Chinese.',
+      featuresTitle: 'Features',
+      features: [
+        { title: 'Attendance', text: 'Students tap “Check in” and they are marked. On time or late goes by the server clock; turn on GPS when needed, and the teacher confirms anyone who looks off-site.' },
+        { title: 'Live questions', text: 'The teacher plays a question and it appears on students’ phones at once. Single and multiple choice, open answers and quick polls, with vote charts updating live.' },
+        { title: 'Projector mode', text: 'Results go full screen with large type, readable from the back row. Each question is named or anonymous.' },
+        { title: 'Exams and homework', text: 'Scored papers with marks per question, automatic marking, and marking by hand per question or per student. Students see scores only once the teacher releases them.' },
+        { title: 'Grades and exports', text: 'Attendance, answers and the grade sheet export to CSV or Excel, in the same order as your class list.' },
+        { title: 'Timetable and friends', text: 'Courses you join go into your weekly timetable, and friends can see each other’s timetables as their privacy settings allow.' },
+      ],
+      stepsTitle: 'How a class runs',
+      steps: [
+        { title: 'Set up', text: 'Create the course and import the list, or share a join code' },
+        { title: 'Check in', text: 'Open attendance, with GPS when needed' },
+        { title: 'Ask', text: 'Play a prepared question, or start a quick poll' },
+        { title: 'Answer', text: 'Questions reach students’ phones at once' },
+        { title: 'Review', text: 'Show the answer and project the class’s responses' },
+        { title: 'Export', text: 'Attendance, answers and grades after class' },
+      ],
+      platformsTitle: 'Platforms',
+      platforms: ['iOS', 'Android', 'The web at unicou.app'],
+      linksTitle: 'Get started',
+      links: [
+        { label: 'Go to UniCou', href: 'https://unicou.app/', primary: true },
+        { label: 'Try the demo', href: 'https://unicou.app/about/demo/app/' },
+        { label: 'Getting started', href: 'https://unicou.app/about/en/guide/getting-started' },
+        { label: 'For teachers', href: 'https://unicou.app/about/en/guide/teachers' },
+        { label: 'FAQ', href: 'https://unicou.app/about/en/faq' },
+        { label: 'GitHub', href: 'https://github.com/CycleUni/UniCou' },
+      ],
+      back: 'Back to CycleUni',
+    },
+  },
+};

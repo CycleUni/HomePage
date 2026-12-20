@@ -12,6 +12,8 @@ interface Point {
 interface Product {
   id: string;
   name: string;
+  /** This product's page on this site. */
+  page: string;
   icon: string;
   /** The product's own dark-theme variant, shown when the system is dark. */
   iconDark: string;
@@ -19,6 +21,7 @@ interface Product {
   status: string;
   summary: string;
   body: string;
+  more: string;
   points: Point[];
   links: { label: string; href: string }[];
 }
@@ -29,6 +32,7 @@ export interface Content {
   title: string;
   description: string;
   skip: string;
+  ogAlt: string;
   nav: { products: string; account: string; team: string; contact: string; theme: string; other: string; otherLabel: string; otherPath: string; otherLang: string };
   hero: { eyebrow: string; title: string; lead: string; primary: string; secondary: string };
   products: { title: string; intro: string; items: Product[] };
@@ -47,8 +51,9 @@ export const zhTW: Content = {
   htmlLang: 'zh-Hant-TW',
   path: '/',
   title: 'CycleUni 易校網｜給大學校園的軟體',
-  description: 'CycleUni 是一群資訊背景的大學生組成的團隊，開發二手教科書平台 UniBooks、課堂即時互動平台 UniCou，以及兩者共用的 CycleUni 帳號。',
+  description: 'CycleUni 是一群資訊背景的大學生組成的團隊，開發二手教科書平台 UniBooks、課堂即時互動平台 UniCou，以及共用的 CycleUni 帳號。',
   skip: '跳到主要內容',
+  ogAlt: 'CycleUni 易校網：UniBooks 與 UniCou',
   nav: { products: '產品', account: '帳號', team: '團隊', contact: '聯絡', theme: '深色模式', other: 'English', otherLabel: 'Read this page in English', otherPath: '/en/', otherLang: 'en' },
   hero: {
     eyebrow: 'CycleUni 易校網',
@@ -64,6 +69,8 @@ export const zhTW: Content = {
       {
         id: 'unibooks',
         name: 'UniBooks',
+        page: '/unibooks/',
+        more: '了解 UniBooks',
         icon: '/products/unibooks.svg',
         iconDark: '/products/unibooks-dark.svg',
         live: true,
@@ -85,6 +92,8 @@ export const zhTW: Content = {
       {
         id: 'unicou',
         name: 'UniCou',
+        page: '/unicou/',
+        more: '了解 UniCou',
         icon: '/products/unicou.svg',
         iconDark: '/products/unicou-dark.svg',
         live: true,
@@ -107,11 +116,11 @@ export const zhTW: Content = {
   },
   account: {
     title: 'CycleUni 帳號',
-    intro: 'UniBooks 與 UniCou 共用的登入與身分平台。一組帳號，就能在我們的服務之間使用同一套登入方式；帳號與登入方式都在帳號中心管理。',
+    intro: 'CycleUni 各項服務共用的登入與身分平台。一組帳號，就能在我們的服務之間使用同一套登入方式；帳號與登入方式都在帳號中心管理。',
     methodsLabel: '登入方式',
     methods: ['Email 與密碼', 'Google', 'Apple', '通行密鑰'],
     button: '前往帳號中心',
-    note: 'UniCou 改用 CycleUni 帳號登入的整合仍在進行中。',
+    note: 'UniCou 已經用 CycleUni 帳號登入；UniBooks 改用 CycleUni 帳號的整合還在進行中。',
   },
   principles: {
     title: '我們怎麼做',
@@ -148,8 +157,9 @@ export const en: Content = {
   htmlLang: 'en',
   path: '/en/',
   title: 'CycleUni | Software for university campuses',
-  description: 'CycleUni is a team of computing students building UniBooks, a second-hand textbook platform, UniCou, a live class interaction platform, and the CycleUni account they share.',
+  description: 'CycleUni is a team of computing students building UniBooks, a second-hand textbook platform, UniCou, a live class interaction platform, and the CycleUni account behind them.',
   skip: 'Skip to main content',
+  ogAlt: 'CycleUni: UniBooks and UniCou',
   nav: { products: 'Products', account: 'Account', team: 'Team', contact: 'Contact', theme: 'Dark mode', other: '中文', otherLabel: '以中文閱讀這個頁面', otherPath: '/', otherLang: 'zh-Hant-TW' },
   hero: {
     eyebrow: 'CycleUni',
@@ -165,6 +175,8 @@ export const en: Content = {
       {
         id: 'unibooks',
         name: 'UniBooks',
+        page: '/en/unibooks/',
+        more: 'More about UniBooks',
         icon: '/products/unibooks.svg',
         iconDark: '/products/unibooks-dark.svg',
         live: true,
@@ -186,6 +198,8 @@ export const en: Content = {
       {
         id: 'unicou',
         name: 'UniCou',
+        page: '/en/unicou/',
+        more: 'More about UniCou',
         icon: '/products/unicou.svg',
         iconDark: '/products/unicou-dark.svg',
         live: true,
@@ -208,11 +222,11 @@ export const en: Content = {
   },
   account: {
     title: 'CycleUni account',
-    intro: 'The sign-in and identity platform that UniBooks and UniCou share. One account gives you the same ways to sign in across our services, and you manage the account and its sign-in methods in one place.',
+    intro: 'The sign-in and identity platform that CycleUni’s services share. One account gives you the same ways to sign in across our services, and you manage the account and its sign-in methods in one place.',
     methodsLabel: 'Ways to sign in',
     methods: ['Email and password', 'Google', 'Apple', 'Passkeys'],
     button: 'Open your account',
-    note: 'Signing in to UniCou with a CycleUni account is still being integrated.',
+    note: 'UniCou already signs in with a CycleUni account; moving UniBooks to it is still in progress.',
   },
   principles: {
     title: 'How we work',

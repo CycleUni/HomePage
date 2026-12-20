@@ -1,0 +1,25 @@
+---
+// A real product screenshot in a plain outline: a browser window (with the product's address) or a phone.
+import type { Shot } from "../i18n/products";
+
+interface Props {
+  shot: Shot;
+  eager?: boolean;
+}
+const { shot, eager = false } = Astro.props;
+const loading = eager ? "eager" : "lazy";
+---
+
+{shot.frame === "browser" ? (
+  <figure class="frame frame-browser">
+    <div class="frame-bar" aria-hidden="true">
+      <span class="frame-dots"><span></span><span></span><span></span></span>
+      <span class="frame-address">{shot.address}</span>
+    </div>
+    <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={loading} decoding="async" />
+  </figure>
+) : (
+  <figure class="frame frame-phone">
+    <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={loading} decoding="async" />
+  </figure>
+)}

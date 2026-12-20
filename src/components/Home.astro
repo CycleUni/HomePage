@@ -1,26 +1,53 @@
 ---
 // The home page body, the same for every language: hero, products, CycleUni account, how we work, team, contact.
 import Layout from "../layouts/Layout.astro";
+import Frame from "./Frame.astro";
+import { productPages } from "../i18n/products";
 import type { Content } from "../i18n/content";
 
 interface Props {
   t: Content;
 }
 const { t } = Astro.props;
+const pages = productPages[t.lang];
 ---
 
 <Layout t={t} sections>
-  <section class="hero column" aria-labelledby="hero-title">
-    <p class="eyebrow">{t.hero.eyebrow}</p>
-    <h1 id="hero-title">{t.hero.title}</h1>
-    <p class="lead">{t.hero.lead}</p>
-    <div class="actions">
-      <a class="button" href="#products">{t.hero.primary} <span class="arrow" aria-hidden="true">↓</span></a>
-      <a class="button secondary" href="https://github.com/CycleUni">{t.hero.secondary}</a>
+  <section class="hero hero-home column" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1 id="hero-title">{t.hero.title}</h1>
+      <p class="lead">{t.hero.lead}</p>
+      <div class="actions">
+        <a class="button" href="#products">{t.hero.primary} <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="https://github.com/CycleUni">{t.hero.secondary}</a>
+      </div>
+    </div>
+    <!-- Books and classes going round the CycleUni mark: decoration only. Moves only without "reduce motion". -->
+    <div class="cycle" aria-hidden="true">
+    <svg class="cycle-art" viewBox="0 0 320 320" width="320" height="320" aria-hidden="true" focusable="false">
+      <circle class="track" cx="160" cy="160" r="118" />
+      <path class="s-line" transform="translate(219.0 57.8) rotate(30)" d="M-4 -5l5 5-5 5" />
+      <path class="s-line" transform="translate(278.0 160.0) rotate(90)" d="M-4 -5l5 5-5 5" />
+      <path class="s-line" transform="translate(219.0 262.2) rotate(150)" d="M-4 -5l5 5-5 5" />
+      <path class="s-line" transform="translate(101.0 262.2) rotate(210)" d="M-4 -5l5 5-5 5" />
+      <path class="s-line" transform="translate(42.0 160.0) rotate(270)" d="M-4 -5l5 5-5 5" />
+      <path class="s-line" transform="translate(101.0 57.8) rotate(330)" d="M-4 -5l5 5-5 5" />
+      <g class="orbit">
+        <g transform="translate(160.0 42.0)"><g class="upright"><rect class="c-ink" x="-13" y="-18" width="26" height="36" rx="3" /><rect class="c-page" x="-8" y="-18" width="2.5" height="36" /><rect class="c-page" x="-2" y="-11" width="11" height="2.5" rx="1" /></g></g>
+        <g transform="translate(262.2 101.0)"><g class="upright"><rect class="c-card" x="-20" y="-15" width="40" height="30" rx="4" /><path class="s-ink" d="M-8 0l5 5 10-10" /></g></g>
+        <g transform="translate(262.2 219.0)"><g class="upright"><rect class="c-signal" x="-13" y="-18" width="26" height="36" rx="3" /><rect class="c-page" x="-8" y="-18" width="2.5" height="36" /><rect class="c-page" x="-2" y="-11" width="11" height="2.5" rx="1" /></g></g>
+        <g transform="translate(160.0 278.0)"><g class="upright"><rect class="c-card" x="-20" y="-15" width="40" height="30" rx="4" /><rect class="c-ink" x="-11" y="-2" width="5" height="10" rx="1" /><rect class="c-signal" x="-2.5" y="-8" width="5" height="16" rx="1" /><rect class="c-ink" x="6" y="-5" width="5" height="13" rx="1" /></g></g>
+        <g transform="translate(57.8 219.0)"><g class="upright"><rect class="c-ink2" x="-13" y="-18" width="26" height="36" rx="3" /><rect class="c-page" x="-8" y="-18" width="2.5" height="36" /><rect class="c-page" x="-2" y="-11" width="11" height="2.5" rx="1" /></g></g>
+        <g transform="translate(57.8 101.0)"><g class="upright"><rect class="c-card" x="-18" y="-16" width="36" height="32" rx="4" /><rect class="c-ink" x="-18" y="-16" width="36" height="8" rx="3" /><circle class="c-ink2" cx="-8" cy="2" r="2" /><circle class="c-ink2" cx="0" cy="2" r="2" /><circle class="c-signal" cx="8" cy="2" r="2.4" /><circle class="c-ink2" cx="-8" cy="9" r="2" /><circle class="c-ink2" cx="0" cy="9" r="2" /></g></g>
+      </g>
+    </svg>
+      <img class="cycle-mark theme-light" src="/brand/cycleuni-icon-transparent-light.svg" alt="" width="70" height="70" />
+      <img class="cycle-mark theme-dark" src="/brand/cycleuni-icon-transparent-dark.svg" alt="" width="70" height="70" />
     </div>
   </section>
 
-  <section class="section" id="products" aria-labelledby="products-title">
+  <section class="section reveal" id="products" aria-labelledby="products-title">
     <div class="column">
       <div class="rule">
         <div>
@@ -36,7 +63,7 @@ const { t } = Astro.props;
               </span>
               <div>
                 <div class="product-head">
-                  <h3>{p.name}</h3>
+                  <h3><a class="plain" href={p.page}>{p.name}</a></h3>
                   <span class:list={["status", { soon: !p.live }]}>{p.status}</span>
                 </div>
                 <p class="product-summary">{p.summary}</p>
@@ -50,10 +77,14 @@ const { t } = Astro.props;
                   ))}
                 </ul>
                 <p class="links">
+                  <a href={p.page}>{p.more} <span aria-hidden="true">→</span></a>
                   {p.links.map((l) => (
                     <a href={l.href}>{l.label}</a>
                   ))}
                 </p>
+                <a class="shot-link" href={p.page} tabindex="-1" aria-hidden="true">
+                  <Frame shot={pages[p.id as "unibooks" | "unicou"].shots[0]} />
+                </a>
               </div>
             </li>
           ))}
@@ -62,7 +93,7 @@ const { t } = Astro.props;
     </div>
   </section>
 
-  <section class="section" id="account" aria-labelledby="account-title">
+  <section class="section reveal" id="account" aria-labelledby="account-title">
     <div class="column">
       <div class="rule">
         <h2 id="account-title">{t.account.title}</h2>
@@ -81,7 +112,7 @@ const { t } = Astro.props;
     </div>
   </section>
 
-  <section class="section" id="principles" aria-labelledby="principles-title">
+  <section class="section reveal" id="principles" aria-labelledby="principles-title">
     <div class="column">
       <div class="rule">
         <h2 id="principles-title">{t.principles.title}</h2>
@@ -97,7 +128,7 @@ const { t } = Astro.props;
     </div>
   </section>
 
-  <section class="section" id="team" aria-labelledby="team-title">
+  <section class="section reveal" id="team" aria-labelledby="team-title">
     <div class="column">
       <div class="rule">
         <div>
@@ -114,7 +145,7 @@ const { t } = Astro.props;
     </div>
   </section>
 
-  <section class="section" id="contact" aria-labelledby="contact-title">
+  <section class="section reveal" id="contact" aria-labelledby="contact-title">
     <div class="column">
       <div class="rule">
         <div>

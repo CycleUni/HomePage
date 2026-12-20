@@ -25,7 +25,12 @@ npm run deploy     # 建置並 wrangler deploy
 ## 結構
 
 - `src/i18n/content.ts`：兩種語言的全部文字。產品敘述以各產品的說明中心與 repo 為準，那邊改了這裡再跟著改。
-- `src/components/Home.astro`：首頁本體（主視覺、產品、CycleUni 帳號、我們怎麼做、團隊、聯絡）；`src/pages/index.astro` 與 `src/pages/en/index.astro` 只是帶入語言。
+- `src/components/Home.astro`：首頁本體（主視覺與循環動畫、產品、CycleUni 帳號、我們怎麼做、團隊、聯絡）；`src/pages/index.astro` 與 `src/pages/en/index.astro` 只是帶入語言。
+- `src/i18n/products.ts`、`src/components/ProductPage.astro`：產品介紹頁 `/unibooks/`、`/unicou/`（與 `/en/` 版）。只做介紹，使用說明與常見問題連到各產品的說明中心。
+- `public/shots/`：真實產品畫面（WebP）。UniBooks 取自 unibooks.app 首頁，UniCou 取自說明中心的示範版 `unicou.app/about/demo/app/`（示範資料，畫面上有示範模式橫幅）。`src/components/Frame.astro` 加上瀏覽器或手機外框。
+- `public/og/`：分享預覽圖（中、英），由 `scripts/og/og.html` 截圖產生，做法寫在該檔開頭。
+- `public/theme.js`：深色／淺色切換，在 `<head>` 阻塞載入，第一次繪製前套用；`src/scripts/reveal.ts`：區塊捲動淡入，系統開啟「減少動態效果」時不作用。
+- `public/analytics.js`：GA4（`G-PYHFPMWCZV`）設定；`gtag.js` 非同步載入。CSP 只為 GA4 開放 `www.googletagmanager.com` 與 `*.google-analytics.com`。
 - `src/layouts/Layout.astro`：頁首、頁尾、meta 與 hreflang。
 - `src/styles/tokens.css`：色彩、字型、間距、圓角，取自 UniAuth `web/src/styles/tokens.css`（CycleUni 品牌套件：墨藍 `#1C2140`、米白 `#F5F1E8`、番茄紅 `#E5533C`、Plus Jakarta Sans），讓官網與同網域的帳號頁看起來是同一個品牌。改色票時兩邊一起改。
 - `public/brand/`：CycleUni-logo 的 SVG，`viewBox` 已裁到墨跡（與 UniAuth `scripts/sync-brand.mjs` 相同數值），CSS 高度就是看得見的高度。

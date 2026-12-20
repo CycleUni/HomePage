@@ -210,6 +210,7 @@ nav.site .lang:hover {
   background: var(--signal);
 }
 .hero h1 {
+  text-wrap: balance;
   margin-top: var(--space-4);
   max-width: 18em;
   font-size: var(--text-display);
@@ -565,4 +566,291 @@ footer.site .logo img {
 .theme-switch[aria-pressed="true"] .icon-moon,
 .theme-switch[aria-pressed="false"] .icon-sun {
   display: none;
+}
+
+/* Home hero: the text, and the cycle of books and classes beside it */
+.hero-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: center;
+  gap: var(--space-7);
+}
+.cycle {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  justify-self: end;
+}
+.cycle-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.cycle-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22%;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+.cycle .track {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+.cycle .s-line {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cycle .c-ink {
+  fill: var(--ink);
+}
+.cycle .c-ink2 {
+  fill: var(--muted);
+}
+.cycle .c-signal {
+  fill: var(--signal);
+}
+.cycle .c-page {
+  fill: var(--paper);
+  opacity: 0.85;
+}
+.cycle .c-card {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.cycle .s-ink {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cycle .orbit {
+    transform-box: view-box;
+    transform-origin: 160px 160px;
+    animation: cycle-turn 48s linear infinite;
+  }
+  .cycle .upright {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cycle-turn 48s linear infinite reverse;
+  }
+}
+@keyframes cycle-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 860px) {
+  .hero-home {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .cycle {
+    max-width: 220px;
+    justify-self: center;
+    order: -1;
+  }
+}
+
+/* Product name as a quiet link */
+a.plain {
+  text-decoration: none;
+}
+a.plain:hover {
+  text-decoration: underline;
+}
+
+/* Screenshot frames: a hairline outline, no shadow */
+.frame {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+.frame img {
+  width: 100%;
+  height: auto;
+}
+.frame-browser {
+  border-radius: var(--radius-l);
+}
+.frame-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 32px;
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--line);
+  background: var(--sunken);
+}
+.frame-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.frame-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+}
+.frame-address {
+  flex: 1;
+  max-width: 280px;
+  margin-inline: auto;
+  padding: 2px var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+.frame-phone {
+  border: 6px solid var(--ink);
+  border-radius: 28px;
+}
+.shot-link {
+  display: block;
+  margin-top: var(--space-5);
+  text-decoration: none;
+}
+
+/* Product pages */
+.product-hero {
+  padding-top: var(--space-6);
+}
+.back {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.back a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.back a:hover {
+  text-decoration: underline;
+}
+.product-id {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.product-name {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.product-hero h1 {
+  max-width: 22em;
+}
+.shots {
+  display: grid;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+}
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 260px));
+  justify-content: center;
+  gap: var(--space-6);
+}
+.shots-note {
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .phones {
+    grid-template-columns: minmax(0, 260px);
+  }
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-6);
+}
+.features li {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+.features li:nth-child(-n + 2) {
+  border-top: 0;
+  padding-top: 0;
+}
+.features h3 {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+.features p {
+  margin-top: var(--space-1);
+  font-size: var(--text-base);
+  color: var(--ink-2);
+}
+@media (max-width: 600px) {
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .features li:nth-child(2) {
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-4);
+  }
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-base);
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.steps span {
+  color: var(--ink-2);
+}
+@media (max-width: 600px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.big-links {
+  margin-top: 0;
+  font-size: var(--text-md);
+}
+
+/* Scroll reveal: only once the script (src/scripts/reveal.ts) has set it up, and never with "reduce motion" */
+@media (prefers-reduced-motion: no-preference) {
+  :root.reveal-on .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  :root.reveal-on .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }

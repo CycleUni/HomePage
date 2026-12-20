@@ -1,0 +1,113 @@
+---
+// One product's page: what it is, who it is for, real screens, features, how it works, platforms, and links out to the
+// product's own site and help centre (which stays the place for guides and answers).
+import Layout from "../layouts/Layout.astro";
+import Frame from "./Frame.astro";
+import { zhTW, en } from "../i18n/content";
+import { productPages } from "../i18n/products";
+import type { Lang } from "../i18n/content";
+
+interface Props {
+  lang: Lang;
+  slug: "unibooks" | "unicou";
+}
+const { lang, slug } = Astro.props;
+const t = lang === "en" ? en : zhTW;
+const p = productPages[lang][slug];
+const browser = p.shots.filter((s) => s.frame === "browser");
+const phones = p.shots.filter((s) => s.frame === "phone");
+---
+
+<Layout t={t} title={p.title} description={p.description} paths={{ "zh-TW": `/${slug}/`, en: `/en/${slug}/` }}>
+  <section class="hero product-hero column" aria-labelledby="product-title">
+    <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {p.back}</a></p>
+    <div class="product-id">
+      <img class="product-icon theme-light" src={p.icon} alt="" width="56" height="56" />
+      <img class="product-icon theme-dark" src={p.iconDark} alt="" width="56" height="56" />
+      <div>
+        <p class="eyebrow">{p.eyebrow}</p>
+        <p class="product-name" id="product-title">{p.name}</p>
+      </div>
+    </div>
+    <h1>{p.headline}</h1>
+    <p class="lead">{p.lead}</p>
+    <div class="actions">
+      {p.links.slice(0, 2).map((l, i) => (
+        <a class:list={["button", { secondary: i > 0 }]} href={l.href}>{l.label} {i === 0 && <span class="arrow" aria-hidden="true">↗</span>}</a>
+      ))}
+    </div>
+  </section>
+
+  <section class="shots column reveal" aria-label={p.shotsNote}>
+    {browser.map((s, i) => <Frame shot={s} eager={i === 0} />)}
+    {phones.length > 0 && (
+      <div class="phones">
+        {phones.map((s) => <Frame shot={s} />)}
+      </div>
+    )}
+    <p class="note shots-note">{p.shotsNote}</p>
+  </section>
+
+  <section class="section reveal" aria-labelledby="audience-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="audience-title">{p.audienceTitle}</h2>
+        <p class="intro">{p.audience}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="features-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="features-title">{p.featuresTitle}</h2>
+        <ul class="features">
+          {p.features.map((f) => (
+            <li>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="steps-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="steps-title">{p.stepsTitle}</h2>
+        <ol class="steps">
+          {p.steps.map((s) => (
+            <li>
+              <strong>{s.title}</strong>
+              <span>{s.text}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="platforms-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="platforms-title">{p.platformsTitle}</h2>
+        <ul class="methods">
+          {p.platforms.map((x) => <li>{x}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="links-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="links-title">{p.linksTitle}</h2>
+        <p class="links big-links">
+          {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
