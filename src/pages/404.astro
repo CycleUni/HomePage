@@ -1,0 +1,18 @@
+---
+// Served by Static Assets for any path this site does not have (not_found_handling "404-page"), in both languages at once
+// because the address alone does not say which language the visitor reads.
+import Layout from "../layouts/Layout.astro";
+import { zhTW, en } from "../i18n/content";
+---
+
+<Layout t={zhTW} title={`${zhTW.notFound.title} | CycleUni`} noindex>
+  <section class="not-found column">
+    <h1>{zhTW.notFound.title}</h1>
+    <p>{zhTW.notFound.text}</p>
+    <p><a href="/">{zhTW.notFound.home}</a></p>
+    <div lang="en">
+      <h2 class="sr-only">{en.notFound.title}</h2>
+      <p>{en.notFound.title}. {en.notFound.text} <a href="/en/">{en.notFound.home}</a></p>
+    </div>
+  </section>
+</Layout>
