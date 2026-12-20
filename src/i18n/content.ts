@@ -1,6 +1,7 @@
 // All words on the website, one object per language. The pages render from these only, so the two languages always have the
 // same sections. Product facts come from each product's own about pages and repository (CycleUni/UniBooks-About,
-// CycleUni/UniCou-About, CycleUni/UniCou, CycleUni/UniAuth); change them there first, then here.
+// CycleUni/UniCou-About, CycleUni/UniCou, CycleUni/UniAuth); change them there first, then here. Product icons are the products'
+// own files: UniBooks client/public/icons/logo-mark*.svg, UniCou-About docs/public/app-icon*.svg.
 
 export type Lang = 'zh-TW' | 'en';
 
@@ -12,6 +13,8 @@ interface Product {
   id: string;
   name: string;
   icon: string;
+  /** The product's own dark-theme variant, shown when the system is dark. */
+  iconDark: string;
   live: boolean;
   status: string;
   summary: string;
@@ -62,6 +65,7 @@ export const zhTW: Content = {
         id: 'unibooks',
         name: 'UniBooks',
         icon: '/products/unibooks.svg',
+        iconDark: '/products/unibooks-dark.svg',
         live: true,
         status: '已上線',
         summary: '台灣大專院校的二手教科書搜尋與媒合平台',
@@ -82,6 +86,7 @@ export const zhTW: Content = {
         id: 'unicou',
         name: 'UniCou',
         icon: '/products/unicou.svg',
+        iconDark: '/products/unicou-dark.svg',
         live: false,
         status: '準備上線',
         summary: '大專院校的課堂即時互動平台',
@@ -161,6 +166,7 @@ export const en: Content = {
         id: 'unibooks',
         name: 'UniBooks',
         icon: '/products/unibooks.svg',
+        iconDark: '/products/unibooks-dark.svg',
         live: true,
         status: 'Live',
         summary: 'Second-hand textbook search and matching for university students in Taiwan',
@@ -181,6 +187,7 @@ export const en: Content = {
         id: 'unicou',
         name: 'UniCou',
         icon: '/products/unicou.svg',
+        iconDark: '/products/unicou-dark.svg',
         live: false,
         status: 'Launching soon',
         summary: 'Live class interaction for universities',

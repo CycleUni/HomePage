@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // The CycleUni website as a Worker with static assets only (no script).
-  "name": "cycleuni-homepage",
+  "name": "homepage",
   "compatibility_date": "2026-10-01",
   // Workers Builds only runs `wrangler deploy`, so the site is built here.
   "build": { "command": "npm run build" },
