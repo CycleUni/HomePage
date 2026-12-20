@@ -33,14 +33,27 @@ export interface Content {
   description: string;
   skip: string;
   ogAlt: string;
-  nav: { products: string; account: string; team: string; contact: string; theme: string; other: string; otherLabel: string; otherPath: string; otherLang: string };
+  nav: { products: string; account: string; team: string; contact: string; menu: string; theme: string; other: string; otherLabel: string; otherPath: string; otherLang: string };
   hero: { eyebrow: string; title: string; lead: string; primary: string; secondary: string };
   products: { title: string; intro: string; items: Product[] };
   account: { title: string; intro: string; methodsLabel: string; methods: string[]; button: string; note: string };
   principles: { title: string; items: Point[] };
   team: { title: string; intro: string; name: string; role: string; bio: string; github: string };
   contact: { title: string; intro: string; rows: { label: string; text: string; href: string }[] };
-  footer: { copyright: string; terms: string; termsHref: string; privacy: string; privacyHref: string };
+  footer: {
+    label: string;
+    /** The line under the footer's wordmark (the second half of the home page title). */
+    tagline: string;
+    copyright: string;
+    /** The link to a product's page on this site. */
+    overview: string;
+    company: string;
+    contact: string;
+    terms: string;
+    termsHref: string;
+    privacy: string;
+    privacyHref: string;
+  };
   notFound: { title: string; text: string; home: string };
 }
 
@@ -54,7 +67,7 @@ export const zhTW: Content = {
   description: 'CycleUni 是一群資訊背景的大學生組成的團隊，開發二手教科書平台 UniBooks、課堂即時互動平台 UniCou，以及共用的 CycleUni 帳號。',
   skip: '跳到主要內容',
   ogAlt: 'CycleUni 易校網：UniBooks 與 UniCou',
-  nav: { products: '產品', account: '帳號', team: '團隊', contact: '聯絡', theme: '深色模式', other: 'English', otherLabel: 'Read this page in English', otherPath: '/en/', otherLang: 'en' },
+  nav: { products: '產品', account: '帳號', team: '團隊', contact: '聯絡', menu: '選單', theme: '深色模式', other: 'English', otherLabel: 'Read this page in English', otherPath: '/en/', otherLang: 'en' },
   hero: {
     eyebrow: 'CycleUni 易校網',
     title: '讓校園裡的書與課，流通得更順。',
@@ -148,7 +161,7 @@ export const zhTW: Content = {
       { label: 'GitHub', text: 'github.com/CycleUni', href: GITHUB },
     ],
   },
-  footer: { copyright: '© 2026 CycleUni', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
+  footer: { label: '頁尾', tagline: '給大學校園的軟體', copyright: '© 2026 CycleUni', overview: '產品介紹', company: 'CycleUni', contact: '聯絡我們', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
   notFound: { title: '找不到這個頁面', text: '這個網址沒有內容，可能已經移除或打錯了。', home: '回到首頁' },
 };
 
@@ -160,7 +173,7 @@ export const en: Content = {
   description: 'CycleUni is a team of computing students building UniBooks, a second-hand textbook platform, UniCou, a live class interaction platform, and the CycleUni account behind them.',
   skip: 'Skip to main content',
   ogAlt: 'CycleUni: UniBooks and UniCou',
-  nav: { products: 'Products', account: 'Account', team: 'Team', contact: 'Contact', theme: 'Dark mode', other: '中文', otherLabel: '以中文閱讀這個頁面', otherPath: '/', otherLang: 'zh-Hant-TW' },
+  nav: { products: 'Products', account: 'Account', team: 'Team', contact: 'Contact', menu: 'Menu', theme: 'Dark mode', other: '中文', otherLabel: '以中文閱讀這個頁面', otherPath: '/', otherLang: 'zh-Hant-TW' },
   hero: {
     eyebrow: 'CycleUni',
     title: 'Making books and classes on campus flow more smoothly.',
@@ -254,6 +267,6 @@ export const en: Content = {
       { label: 'GitHub', text: 'github.com/CycleUni', href: GITHUB },
     ],
   },
-  footer: { copyright: '© 2026 CycleUni', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
+  footer: { label: 'Footer', tagline: 'Software for university campuses', copyright: '© 2026 CycleUni', overview: 'Overview', company: 'CycleUni', contact: 'Contact us', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
   notFound: { title: 'Page not found', text: 'There is nothing at this address. It may have moved, or there may be a typo.', home: 'Back to the home page' },
 };

@@ -34,7 +34,7 @@ npm run deploy     # 建置並 wrangler deploy
 - `src/seo/structured-data.ts`：JSON-LD 結構化資料（Organization、WebSite，產品頁另有 WebApplication／SoftwareApplication 與麵包屑）。只放頁面上已經寫的事實，不放評分、使用者數或價格；產品平台在 `src/i18n/products.ts` 的 `schema` 欄位，和頁面上的平台清單一起改。
 - `public/theme.js`：深色／淺色切換，在 `<head>` 阻塞載入，第一次繪製前套用；`src/scripts/reveal.ts`：區塊捲動淡入，系統開啟「減少動態效果」時不作用。
 - `public/analytics.js`：GA4（`G-PYHFPMWCZV`）設定；`gtag.js` 非同步載入。CSP 只為 GA4 開放 `www.googletagmanager.com` 與 `*.google-analytics.com`。
-- `src/layouts/Layout.astro`：頁首、頁尾、meta 與 hreflang。
+- `src/layouts/Layout.astro`：頁首、頁尾、meta 與 hreflang。窄螢幕（≤720px）的頁首區塊連結收進「選單」按鈕，由 `src/scripts/menu.ts` 控制（aria-expanded、Esc 關閉並回到按鈕）；沒有 JavaScript 時按鈕不顯示，同樣的連結在頁尾。頁尾的產品連結與客服信箱取自 `src/i18n/content.ts`。
 - `src/styles/tokens.css`：色彩、字型、間距、圓角，取自 UniAuth `web/src/styles/tokens.css`（CycleUni 品牌套件：墨藍 `#1C2140`、米白 `#F5F1E8`、番茄紅 `#E5533C`、Plus Jakarta Sans），讓官網與同網域的帳號頁看起來是同一個品牌。改色票時兩邊一起改。
 - `public/brand/`：CycleUni-logo 的 SVG，`viewBox` 已裁到墨跡（與 UniAuth `scripts/sync-brand.mjs` 相同數值），CSS 高度就是看得見的高度。
 - `public/products/`：UniBooks 與 UniCou 的圖示，取自各自的網站。
