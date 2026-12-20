@@ -13,9 +13,11 @@
   // Pull-request builds run `wrangler preview`, which stops without this block. Empty is enough: this Worker has no bindings,
   // and the assets above are used for previews too.
   "previews": {},
-  // Everything on cycleuni.com that no other Worker claims. Cloudflare picks the most specific route, so these stay elsewhere:
+  // cycleuni.com as a Custom Domain: this Worker is the origin of the whole hostname. Workers on routes run in front of it, so
+  // these paths still go to their own Workers and never reach this one:
   //   cycleuni.com/account, /account/*, /.well-known/webauthn, /.well-known/assetlinks.json, /.well-known/change-password -> uniauth
   //   cycleuni.com/about, /about/*                                                                                       -> cycleuni-about
-  // Never add a narrower route here that overlaps those, and never serve those paths from this site.
-  "routes": [{ "pattern": "cycleuni.com/*", "zone_name": "cycleuni.com" }]
+  // Cloudflare creates the DNS record for the Custom Domain, so the first deploy fails while cycleuni.com itself still has an A,
+  // AAAA or CNAME record: delete that record first (README, first deploy). The mail records (MX, TXT) stay as they are.
+  "routes": [{ "pattern": "cycleuni.com", "custom_domain": true }]
 }

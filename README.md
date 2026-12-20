@@ -12,15 +12,15 @@ npm run deploy     # 建置並 wrangler deploy
 
 ## 網域分工
 
-`cycleuni.com` 由三個 Worker 共用。本站宣告 `cycleuni.com/*`，Cloudflare 會選最具體的路由，所以下列路徑永遠由其他 Worker 處理：
+`cycleuni.com` 由三個 Worker 共用。本站是 `cycleuni.com` 的自訂網域（Custom Domain），也就是整個網域的源站；其他 Worker 用路由（Route）掛在它前面，請求會先由路由比對，所以下列路徑永遠由其他 Worker 處理：
 
 | 路徑 | Worker | repo |
 | --- | --- | --- |
 | `/account`、`/account/*`、`/.well-known/webauthn`、`/.well-known/assetlinks.json`、`/.well-known/change-password` | `uniauth` | CycleUni/UniAuth |
 | `/about`、`/about/*`（帳號的服務條款與隱私權聲明） | `cycleuni-about` | CycleUni/About |
-| 其餘全部 | `cycleuni-homepage`（本 repo） | CycleUni/HomePage |
+| 其餘全部（自訂網域） | `cycleuni-homepage`（本 repo） | CycleUni/HomePage |
 
-本站不得宣告比 `cycleuni.com/*` 更窄、會和上表重疊的路由，也不得提供那些路徑的檔案（`scripts/verify-dist.mjs` 會檢查 `dist/`）。其他 `/.well-known/*` 檔案由需要它的一方加明確路由（UniAuth `docs/04-deployment.md` §10）。
+本站不得另外宣告會和上表重疊的路由，也不得提供那些路徑的檔案（`scripts/verify-dist.mjs` 會檢查 `dist/`）。其他 `/.well-known/*` 檔案由需要它的一方加明確路由（UniAuth `docs/04-deployment.md` §10）。
 
 ## 結構
 
@@ -35,3 +35,7 @@ npm run deploy     # 建置並 wrangler deploy
 ## 設計原則（同 UniAuth）
 
 平而不疊：沒有漸層、沒有陰影；區塊靠 2px 墨線與 1px 細線區分，不用卡片堆。番茄紅只當圖形（標誌、標題前的小點），不當文字。狀態用圓點＋文字（實心＝已上線、空心＝準備上線）。跟隨系統的淺色／深色主題，沒有 JavaScript。
+
+## 第一次部署
+
+自訂網域會由 Cloudflare 自動在 `cycleuni.com` 建立 DNS 紀錄。如果 `cycleuni.com` 本身已經有 A、AAAA 或 CNAME 紀錄（例如現在讓 `/account` 路由能運作的那筆代理紀錄），部署會因衝突失敗，要先在 DNS 刪掉那筆，再 `npm run deploy`。刪掉到部署完成之間，`/account` 與 `/about` 會暫時連不上，所以兩步要接著做。MX、TXT 等郵件紀錄不受影響。
