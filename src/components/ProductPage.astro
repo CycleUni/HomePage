@@ -6,6 +6,7 @@ import Frame from "./Frame.astro";
 import { zhTW, en } from "../i18n/content";
 import { productPages } from "../i18n/products";
 import type { Lang } from "../i18n/content";
+import { productGraph } from "../seo/structured-data";
 
 interface Props {
   lang: Lang;
@@ -16,9 +17,13 @@ const t = lang === "en" ? en : zhTW;
 const p = productPages[lang][slug];
 const browser = p.shots.filter((s) => s.frame === "browser");
 const phones = p.shots.filter((s) => s.frame === "phone");
+const pagePath = lang === "en" ? `/en/${slug}/` : `/${slug}/`;
+const ogImage = `/og/${slug}-${lang === "en" ? "en" : "zh"}.png`;
+const ogAlt = `${p.name}${lang === "en" ? ": " : "："}${p.headline}`;
+const jsonLd = productGraph(lang, p, pagePath, t.path, "CycleUni");
 ---
 
-<Layout t={t} title={p.title} description={p.description} paths={{ "zh-TW": `/${slug}/`, en: `/en/${slug}/` }}>
+<Layout t={t} title={p.title} description={p.description} paths={{ "zh-TW": `/${slug}/`, en: `/en/${slug}/` }} ogImage={ogImage} ogAlt={ogAlt} jsonLd={jsonLd}>
   <section class="hero product-hero column" aria-labelledby="product-title">
     <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {p.back}</a></p>
     <div class="product-id">

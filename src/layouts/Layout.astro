@@ -5,6 +5,8 @@
 // public/_headers allows nothing inline).
 import "../styles/site.css";
 import { zhTW, en, type Content } from "../i18n/content";
+import { HREFLANG, SITE } from "../seo/pages";
+import { siteGraph, toJsonLd } from "../seo/structured-data";
 
 interface Props {
   t: Content;
@@ -17,13 +19,19 @@ interface Props {
   paths?: { "zh-TW": string; en: string };
   /** Social preview image (default: the site's, in this page's language). */
   ogImage?: string;
+  /** Its alt text (default: the site's). */
+  ogAlt?: string;
+  /** This page's own structured-data nodes, added to the organisation and website every indexable page carries. */
+  jsonLd?: object[];
 }
-const site = "https://cycleuni.com";
+const site = SITE;
 const { t, title = t.title, description = t.description, noindex = false, sections = false } = Astro.props;
 const paths = Astro.props.paths ?? { "zh-TW": zhTW.path, en: en.path };
 const path = paths[t.lang];
 const otherPath = paths[t.lang === "en" ? "zh-TW" : "en"];
 const ogImage = site + (Astro.props.ogImage ?? (t.lang === "en" ? "/og/cycleuni-en.png" : "/og/cycleuni-zh.png"));
+const ogAlt = Astro.props.ogAlt ?? t.ogAlt;
+const jsonLd = noindex ? null : toJsonLd([...siteGraph(), ...(Astro.props.jsonLd ?? [])]);
 const home = t.path;
 ---
 
@@ -38,8 +46,8 @@ const home = t.path;
     {noindex ? <meta name="robots" content="noindex" /> : (
       <>
         <link rel="canonical" href={site + path} />
-        <link rel="alternate" hreflang={zhTW.htmlLang} href={site + paths["zh-TW"]} />
-        <link rel="alternate" hreflang={en.htmlLang} href={site + paths.en} />
+        <link rel="alternate" hreflang={HREFLANG["zh-TW"]} href={site + paths["zh-TW"]} />
+        <link rel="alternate" hreflang={HREFLANG.en} href={site + paths.en} />
         <link rel="alternate" hreflang="x-default" href={site + paths["zh-TW"]} />
       </>
     )}
@@ -52,13 +60,19 @@ const home = t.path;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t.ogAlt} />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/brand/cycleuni-icon-transparent-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/brand/cycleuni-icon-transparent-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1226" media="(prefers-color-scheme: dark)" />
+    {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
     <!-- Blocking on purpose: applies the saved theme before the first paint, so the page never flashes the other theme. An
          external file, because the CSP allows no inline script. -->
     <script is:inline src="/theme.js"></script>

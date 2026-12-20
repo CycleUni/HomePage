@@ -1,6 +1,8 @@
 <!doctype html>
-<!-- The social preview images (public/og/cycleuni-zh.png, cycleuni-en.png). To redraw: open this file in a browser at
-     1200x630 (og.html?lang=zh or ?lang=en) and save a screenshot of the page over the PNG. Not part of the site build. -->
+<!-- The social preview images in public/og/: the site's (cycleuni-zh.png, cycleuni-en.png) and each product page's
+     (unibooks-zh.png, unibooks-en.png, unicou-zh.png, unicou-en.png). To redraw one: open this file in a browser at 1200x630
+     with ?lang=zh or ?lang=en, plus &product=unibooks or &product=unicou for a product page, and save a screenshot of the page
+     over the PNG. The Chinese text needs a Traditional Chinese font (Noto Sans TC / CJK TC). Not part of the site build. -->
 <html>
 <head>
 <meta charset="utf-8" />
@@ -18,6 +20,15 @@
   .products img { width: 52px; height: 52px; }
   .domain { position: absolute; right: 80px; bottom: 72px; font-size: 26px; font-weight: 600; color: #5a6078; display: flex; align-items: center; gap: 12px; }
   .domain::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #e5533c; }
+  /* A product page's image: the product's icon and name in place of the site's tagline, and its own headline. */
+  .product { display: none; margin-top: 40px; align-items: center; gap: 22px; font-size: 44px; font-weight: 800; letter-spacing: -0.01em; }
+  .product img { width: 76px; height: 76px; }
+  .is-product .product { display: flex; }
+  .is-product h1 { margin-top: 28px; font-size: 50px; font-weight: 700; line-height: 1.3; max-width: 980px; }
+  .is-product.en h1 { font-size: 48px; max-width: 960px; }
+  .is-product:not(.en) h1 { white-space: pre-line; }
+  .is-product .products { display: none; }
+  .is-product .domain { left: 80px; right: auto; }
   .ring { position: absolute; right: -120px; top: -120px; width: 520px; height: 520px; border-radius: 50%; border: 3px dashed #868ca3; opacity: 0.6; }
 </style>
 </head>
@@ -25,6 +36,7 @@
   <div class="ring"></div>
   <img class="logo" src="../../public/brand/cycleuni-wordmark-transparent-light.svg" alt="" />
   <div class="rule"></div>
+  <div class="product"><img id="product-icon" alt="" /><span id="product-name"></span></div>
   <h1 id="title"></h1>
   <div class="products">
     <span><img src="../../public/products/unibooks.svg" alt="" />UniBooks</span>
@@ -32,11 +44,33 @@
   </div>
   <div class="domain">cycleuni.com</div>
   <script>
-    const en = new URLSearchParams(location.search).get("lang") === "en";
+    const params = new URLSearchParams(location.search);
+    const en = params.get("lang") === "en";
+    // Each product's headline, as on its page (src/i18n/products.ts); the Chinese one breaks after its comma.
+    const products = {
+      unibooks: {
+        zh: "找到這學期的課本，\n把上學期的書交給下一位同學。",
+        en: "Find this term’s textbooks, and pass last term’s to the next student.",
+      },
+      unicou: {
+        zh: "一堂課需要的點名、提問與作答，\n都在同一個地方。",
+        en: "Attendance, questions and answers for a class, all in one place.",
+      },
+    };
+    const slug = params.get("product");
+    const product = products[slug];
     document.body.classList.toggle("en", en);
-    document.getElementById("title").textContent = en
-      ? "Making books and classes on campus flow more smoothly."
-      : "讓校園裡的書與課，流通得更順。";
+    document.body.classList.toggle("is-product", Boolean(product));
+    if (product) {
+      document.getElementById("product-icon").src = `../../public/products/${slug}.svg`;
+      document.getElementById("product-name").textContent = slug === "unibooks" ? "UniBooks" : "UniCou";
+      document.querySelector(".domain").textContent = `cycleuni.com/${en ? "en/" : ""}${slug}`;
+    }
+    document.getElementById("title").textContent = product
+      ? product[en ? "en" : "zh"]
+      : en
+        ? "Making books and classes on campus flow more smoothly."
+        : "讓校園裡的書與課，流通得更順。";
   </script>
 </body>
 </html>

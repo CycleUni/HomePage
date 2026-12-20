@@ -28,6 +28,23 @@ for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
   }
 }
 
+// SEO files: every built page except the 404 is in the sitemap (and nothing else is), robots.txt points to it, the icons
+// exist, and each page's JSON-LD parses.
+const pagePaths = files.filter((f) => f.rel.endsWith('index.html')).map((f) => '/' + f.rel.replace(/index\.html$/, ''));
+const sitemap = files.some((f) => f.rel === 'sitemap.xml') ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : '';
+const locs = [...sitemap.matchAll(/<loc>https:\/\/cycleuni\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
+for (const path of pagePaths) if (!locs.includes(path)) problems.push(`sitemap.xml: missing ${path}`);
+for (const path of locs) if (!pagePaths.includes(path)) problems.push(`sitemap.xml: lists ${path}, which is not a page`);
+if (!/^Sitemap: https:\/\/cycleuni\.com\/sitemap\.xml$/m.test(readFileSync(join(dist, 'robots.txt'), 'utf8'))) problems.push('robots.txt: no Sitemap line');
+for (const icon of ['favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest']) {
+  if (!files.some((f) => f.rel === icon)) problems.push(`${icon}: missing`);
+}
+for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
+  for (const m of readFileSync(path, 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(m[1]); } catch (e) { problems.push(`${rel}: JSON-LD does not parse: ${e.message}`); }
+  }
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
