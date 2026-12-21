@@ -62,6 +62,30 @@ export function productGraph(lang: Lang, p: ProductPage, pagePath: string, homeP
   return [app, breadcrumb];
 }
 
+/** A page about CycleUni itself (products overview, team, contact): the page, what it is about, and its place under the home
+ * page. Only its title and description, which the page shows. */
+export function pageGraph(type: 'CollectionPage' | 'AboutPage' | 'ContactPage', name: string, description: string, pagePath: string, homePath: string, crumb: string, lang: Lang): object[] {
+  const pageUrl = SITE + pagePath;
+  const page = {
+    '@type': type,
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name,
+    description,
+    inLanguage: lang,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': ORG_ID },
+  };
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'CycleUni', item: SITE + homePath },
+      { '@type': 'ListItem', position: 2, name: crumb, item: pageUrl },
+    ],
+  };
+  return [page, breadcrumb];
+}
+
 /** Serialises the nodes for a <script type="application/ld+json">; "<" is escaped so no text can close the element. */
 export function toJsonLd(nodes: object[]): string {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes }).replace(/</g, '\\u003c');

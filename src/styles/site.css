@@ -188,6 +188,13 @@ nav.site .lang:hover {
   align-items: center;
   gap: var(--space-5);
 }
+/* The page you are on: ink text with a 2px rule under it, like the section rules */
+nav.site a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
 
 /* The menu button: a bare icon at the left of the header, only on narrow screens, and only once src/scripts/menu.ts has
    taken it out of hiding. No border or label on screen; its name (選單 / Menu) is its aria-label, and keyboard focus shows the
@@ -1271,6 +1278,140 @@ main:has(> .closing:last-child) + footer.site {
   }
 }
 
+/* The products, team and contact pages (/products/, /team/, /contact/) */
+.audience {
+  margin-top: var(--space-3);
+  font-size: var(--text-base);
+  color: var(--ink-2);
+}
+.audience strong {
+  margin-right: var(--space-2);
+  color: var(--ink);
+}
+/* The comparison: a plain table with hairlines; on narrow screens each row becomes a block, each cell labelled with its product */
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+}
+.compare th,
+.compare td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.compare thead th {
+  border-top: 0;
+  padding-top: 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+.compare tbody th {
+  width: 22%;
+  font-weight: 600;
+  color: var(--muted);
+}
+.compare td {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .compare thead {
+    display: none;
+  }
+  .compare,
+  .compare tbody,
+  .compare tr,
+  .compare th,
+  .compare td {
+    display: block;
+    width: auto;
+  }
+  .compare tr {
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+  .compare tr:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .compare th,
+  .compare td {
+    padding: 0;
+    border-top: 0;
+  }
+  .compare td {
+    margin-top: var(--space-2);
+  }
+  .compare td::before {
+    content: attr(data-product);
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+  }
+}
+.member-wide {
+  max-width: 40em;
+}
+.member .member-text {
+  margin-top: var(--space-2);
+}
+.how-note {
+  margin-top: var(--space-5);
+}
+.timeline-short {
+  border-top: 0;
+}
+.timeline-short li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+}
+.timeline-short li:first-child {
+  padding-top: 0;
+}
+.timeline h3 {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+/* Contact topics: one block per address, the address itself large enough to tap */
+.topics > li {
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.topics > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.topics h3 {
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+.topics p {
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+}
+.topics .topic-mail {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.topics .links {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+.tips li {
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.tips li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
 /* Print: everything shows (the scroll fade-in never ran on sections that were not scrolled to), in the light colours on a
    white page whatever the theme, without the header's controls or the hero's animation. */
 @media print {
@@ -1322,7 +1463,10 @@ main:has(> .closing:last-child) + footer.site {
   .points li,
   .steps li,
   .features li,
-  .principles li {
+  .principles li,
+  .topics > li,
+  .compare tr,
+  .timeline li {
     break-inside: avoid;
   }
   h2,

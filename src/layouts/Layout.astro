@@ -26,6 +26,8 @@ interface Props {
   /** Load Google Analytics (default yes). Off for pages the privacy policy's section 10A (cycleuni.com/about/privacy) does
    * not list: it names the home and product pages only, so a new page stays off until that list is changed. */
   analytics?: boolean;
+  /** Which of the header's page links this page is (marked aria-current). */
+  current?: "products" | "team" | "contact";
 }
 const site = SITE;
 const { t, title = t.title, description = t.description, noindex = false, sections = false, analytics = true } = Astro.props;
@@ -36,6 +38,14 @@ const ogImage = site + (Astro.props.ogImage ?? (t.lang === "en" ? "/og/cycleuni-
 const ogAlt = Astro.props.ogAlt ?? t.ogAlt;
 const jsonLd = noindex ? null : toJsonLd([...siteGraph(), ...(Astro.props.jsonLd ?? [])]);
 const home = t.path;
+const current = Astro.props.current;
+// The header links: the products, team and contact pages, and the account section of the home page.
+const navLinks = [
+  { id: "products", label: t.nav.products, href: home + "products/" },
+  { id: "account", label: t.nav.account, href: sections ? "#account" : home + "#account" },
+  { id: "team", label: t.nav.team, href: home + "team/" },
+  { id: "contact", label: t.nav.contact, href: home + "contact/" },
+];
 ---
 
 <!doctype html>
@@ -109,10 +119,9 @@ const home = t.path;
           {!noindex && (
             <>
               <ul class="section-links" id="site-menu">
-                <li><a class="section-link" href={sections ? "#products" : home + "#products"}>{t.nav.products}</a></li>
-                <li><a class="section-link" href={sections ? "#account" : home + "#account"}>{t.nav.account}</a></li>
-                <li><a class="section-link" href={sections ? "#team" : home + "#team"}>{t.nav.team}</a></li>
-                <li><a class="section-link" href={sections ? "#contact" : home + "#contact"}>{t.nav.contact}</a></li>
+                {navLinks.map((link) => (
+                  <li><a class="section-link" href={link.href} aria-current={current === link.id ? "page" : undefined}>{link.label}</a></li>
+                ))}
               </ul>
             </>
           )}
@@ -151,10 +160,11 @@ const home = t.path;
           <div class="foot-group">
             <h2 class="foot-title">{t.footer.company}</h2>
             <ul>
+              <li><a href={home + "products/"}>{t.footer.products}</a></li>
               <li><a href="/account">{t.account.title}</a></li>
               <li><a href={home + "#security"}>{t.footer.security}</a></li>
               <li><a href={home + "#schools"}>{t.footer.schools}</a></li>
-              <li><a href={home + "#team"}>{t.nav.team}</a></li>
+              <li><a href={home + "team/"}>{t.nav.team}</a></li>
               <li><a href={t.footer.changelogHref}>{t.footer.changelog}</a></li>
               <li><a href={t.footer.brandHref}>{t.footer.brand}</a></li>
               <li><a href="https://github.com/CycleUni">GitHub</a></li>
@@ -166,6 +176,7 @@ const home = t.path;
               {t.contact.rows.filter((row) => row.href.startsWith("mailto:")).map((row) => (
                 <li><a href={row.href}><span class="foot-label">{row.label}</span> {row.text}</a></li>
               ))}
+              <li><a href={home + "contact/"}>{t.footer.contactPage}</a></li>
             </ul>
           </div>
         </nav>

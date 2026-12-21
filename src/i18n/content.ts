@@ -35,7 +35,8 @@ export interface Content {
   ogAlt: string;
   nav: { products: string; account: string; team: string; contact: string; menu: string; theme: string; other: string; otherLabel: string; otherPath: string; otherLang: string };
   hero: { eyebrow: string; title: string; lead: string; primary: string; secondary: string };
-  products: { title: string; intro: string; items: Product[] };
+  /** all: the link to the products overview page (/products/). */
+  products: { title: string; intro: string; all: string; items: Product[] };
   account: { title: string; intro: string; methodsLabel: string; methods: string[]; button: string; note: string };
   principles: { title: string; items: Point[] };
   /** Data and security: only facts the published privacy statements (cycleuni.com/about/privacy, unibooks.app/about/privacy,
@@ -43,8 +44,10 @@ export interface Content {
   security: { title: string; intro: string; items: Point[]; linksLabel: string; links: { label: string; href: string }[]; note: string };
   /** For schools and teachers: who to write to. No partners, prices or plans that are not real. */
   schools: { title: string; intro: string; items: (Point & { links: { label: string; href: string }[] })[] };
-  team: { title: string; intro: string; name: string; role: string; bio: string; github: string };
-  contact: { title: string; intro: string; rows: { label: string; text: string; href: string }[] };
+  /** more: the link to the team page (/team/). */
+  team: { title: string; intro: string; name: string; role: string; bio: string; github: string; more: string };
+  /** more: the link to the contact page (/contact/). */
+  contact: { title: string; intro: string; more: string; rows: { label: string; text: string; href: string }[] };
   /** The home page's last block, above the footer: one line and a way into each product. */
   closing: { title: string; text: string; links: { label: string; href: string }[] };
   footer: {
@@ -64,6 +67,9 @@ export interface Content {
     brand: string;
     brandHref: string;
     contact: string;
+    /** The footer links to the products overview and the contact page. */
+    products: string;
+    contactPage: string;
     terms: string;
     termsHref: string;
     privacy: string;
@@ -93,6 +99,7 @@ export const zhTW: Content = {
   products: {
     title: '產品',
     intro: '每個產品都有自己的網站與說明中心，使用方式、常見問題與條款都在那裡。',
+    all: '所有產品與比較',
     items: [
       {
         id: 'unibooks',
@@ -204,9 +211,11 @@ export const zhTW: Content = {
     role: '產品開發',
     bio: '致理科技大學資訊管理系學生，開發了 UniBooks 與 UniCou。',
     github: 'https://github.com/kenchou2006',
+    more: '認識團隊',
   },
   contact: {
     title: '聯絡我們',
+    more: '所有聯絡方式',
     intro: '有想法、有批評、有鼓勵，都歡迎告訴我們。帳號或產品使用上的問題，寄到該產品的信箱最快。',
     rows: [
       { label: 'CycleUni', text: 'support@cycleuni.com', href: 'mailto:support@cycleuni.com' },
@@ -223,7 +232,7 @@ export const zhTW: Content = {
       { label: '前往 UniCou', href: 'https://unicou.app/' },
     ],
   },
-  footer: { label: '頁尾', tagline: '給大學校園的軟體', copyright: '© 2026 CycleUni', overview: '產品介紹', company: 'CycleUni', schools: '給學校與教師', security: '資料與安全', changelog: '更新紀錄', changelogHref: '/changelog/', brand: '品牌素材', brandHref: '/brand/', contact: '聯絡我們', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
+  footer: { label: '頁尾', tagline: '給大學校園的軟體', copyright: '© 2026 CycleUni', overview: '產品介紹', company: 'CycleUni', schools: '給學校與教師', security: '資料與安全', changelog: '更新紀錄', changelogHref: '/changelog/', brand: '品牌素材', brandHref: '/brand/', contact: '聯絡我們', products: '所有產品', contactPage: '所有聯絡方式', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
   notFound: { title: '找不到這個頁面', text: '這個網址沒有內容，可能已經移除或打錯了。', home: '回到首頁' },
 };
 
@@ -246,6 +255,7 @@ export const en: Content = {
   products: {
     title: 'Products',
     intro: 'Each product has its own site and help centre, with guides, answers to common questions and its terms.',
+    all: 'All products, side by side',
     items: [
       {
         id: 'unibooks',
@@ -357,9 +367,11 @@ export const en: Content = {
     role: 'Product development',
     bio: 'Information management student at Chihlee University of Technology, and the developer of UniBooks and UniCou.',
     github: 'https://github.com/kenchou2006',
+    more: 'More about the team',
   },
   contact: {
     title: 'Contact us',
+    more: 'All the ways to reach us',
     intro: 'Ideas, criticism and encouragement are all welcome. For questions about an account or a product, that product’s address is the fastest way.',
     rows: [
       { label: 'CycleUni', text: 'support@cycleuni.com', href: 'mailto:support@cycleuni.com' },
@@ -376,6 +388,6 @@ export const en: Content = {
       { label: 'Open UniCou', href: 'https://unicou.app/' },
     ],
   },
-  footer: { label: 'Footer', tagline: 'Software for university campuses', copyright: '© 2026 CycleUni', overview: 'Overview', company: 'CycleUni', schools: 'For schools and teachers', security: 'Data and security', changelog: 'Milestones', changelogHref: '/en/changelog/', brand: 'Brand assets', brandHref: '/en/brand/', contact: 'Contact us', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
+  footer: { label: 'Footer', tagline: 'Software for university campuses', copyright: '© 2026 CycleUni', overview: 'Overview', company: 'CycleUni', schools: 'For schools and teachers', security: 'Data and security', changelog: 'Milestones', changelogHref: '/en/changelog/', brand: 'Brand assets', brandHref: '/en/brand/', contact: 'Contact us', products: 'All products', contactPage: 'All the ways to reach us', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
   notFound: { title: 'Page not found', text: 'There is nothing at this address. It may have moved, or there may be a typo.', home: 'Back to the home page' },
 };

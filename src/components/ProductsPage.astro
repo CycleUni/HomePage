@@ -1,0 +1,142 @@
+---
+// The products overview (/products/, /en/products/): every product with what it does and who it is for, a side-by-side
+// comparison, the shared CycleUni account, and where to go next. Each product's own page (/unibooks/, /unicou/) stays the
+// place for its screens, features and steps; this page sums up and links there.
+import Layout from "../layouts/Layout.astro";
+import { zhTW, en, type Lang } from "../i18n/content";
+import { productPages } from "../i18n/products";
+import { productsPage } from "../i18n/pages";
+import { pageGraph } from "../seo/structured-data";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = lang === "en" ? en : zhTW;
+const p = productsPage[lang];
+const detail = productPages[lang];
+const items = t.products.items;
+const paths = { "zh-TW": "/products/", en: "/en/products/" };
+const help = (id: string) => items.find((i) => i.id === id)!.links.find((l) => !l.href.startsWith("https://github.com/") && l.href.includes("/about/"))!;
+const jsonLd = pageGraph("CollectionPage", p.title, p.description, paths[lang], t.path, p.eyebrow, lang);
+---
+
+<Layout t={t} title={p.title} description={p.description} paths={paths} jsonLd={jsonLd} current="products" analytics={false}>
+  <section class="hero product-hero column" aria-labelledby="page-title">
+    <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {p.back}</a></p>
+    <p class="eyebrow page-eyebrow">{p.eyebrow}</p>
+    <h1 id="page-title">{p.headline}</h1>
+    <p class="lead">{p.lead}</p>
+  </section>
+
+  <section class="section reveal" aria-labelledby="list-title">
+    <div class="column">
+      <div class="rule">
+        <div>
+          <h2 id="list-title">{p.listTitle}</h2>
+          <p class="intro">{p.listIntro}</p>
+        </div>
+        <ul class="products">
+          {items.map((item) => (
+            <li>
+              <span>
+                <img class="product-icon theme-light" src={item.icon} alt="" width="56" height="56" />
+                <img class="product-icon theme-dark" src={item.iconDark} alt="" width="56" height="56" />
+              </span>
+              <div>
+                <div class="product-head">
+                  <h3><a class="plain" href={item.page}>{item.name}</a></h3>
+                  <span class:list={["status", { soon: !item.live }]}>{item.status}</span>
+                </div>
+                <p class="product-summary">{item.summary}</p>
+                <p class="product-body">{item.body}</p>
+                <p class="audience"><strong>{p.audienceLabel}</strong> {detail[item.id as "unibooks" | "unicou"].audience}</p>
+                <ul class="points">
+                  {detail[item.id as "unibooks" | "unicou"].features.map((f) => (
+                    <li>
+                      <strong>{f.title}</strong>
+                      <span>{f.text}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p class="links">
+                  <a href={item.page}>{p.more} <span aria-hidden="true">→</span></a>
+                  {item.links.map((l) => <a href={l.href}>{l.label}</a>)}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="compare-title">
+    <div class="column">
+      <div class="rule">
+        <div>
+          <h2 id="compare-title">{p.compareTitle}</h2>
+          <p class="intro">{p.compareIntro}</p>
+        </div>
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">{p.compareHead}</span></th>
+              <th scope="col">UniBooks</th>
+              <th scope="col">UniCou</th>
+            </tr>
+          </thead>
+          <tbody>
+            {p.compareRows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td data-product="UniBooks">{row.unibooks}</td>
+                <td data-product="UniCou">{row.unicou}</td>
+              </tr>
+            ))}
+            <tr>
+              <th scope="row">{p.helpLabel}</th>
+              <td data-product="UniBooks"><a href={help("unibooks").href}>{help("unibooks").href.replace(/^https:\/\//, "").replace(/\/$/, "")}</a></td>
+              <td data-product="UniCou"><a href={help("unicou").href}>{help("unicou").href.replace(/^https:\/\//, "").replace(/\/$/, "")}</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="account-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="account-title">{p.accountTitle}</h2>
+        <div class="account-panel">
+          <p class="intro">{p.accountText}</p>
+          <div>
+            <p class="note">{t.account.methodsLabel}</p>
+            <ul class="methods">
+              {t.account.methods.map((m) => <li>{m}</li>)}
+            </ul>
+          </div>
+          <p><a class="button secondary" href={p.accountLink.href}>{p.accountLink.label} <span class="arrow" aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="next-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="next-title">{p.nextTitle}</h2>
+        <ul class="principles">
+          {p.next.map((n) => (
+            <li>
+              <h3>{n.title}</h3>
+              <p>{n.text}</p>
+              <p class="links"><a href={n.link.href}>{n.link.label} <span aria-hidden="true">→</span></a></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

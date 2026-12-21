@@ -1,6 +1,7 @@
 ---
 // The home page body, the same for every language: hero, products, CycleUni account, how we work, data and security, for
-// schools and teachers, team, contact, and a closing band with a way into each product.
+// schools and teachers, team, contact, and a closing band with a way into each product. Products, team and contact are short
+// summaries here; each links to its own page (/products/, /team/, /contact/), which has the detail.
 import Layout from "../layouts/Layout.astro";
 import Frame from "./Frame.astro";
 import { productPages } from "../i18n/products";
@@ -54,6 +55,7 @@ const pages = productPages[t.lang];
         <div>
           <h2 id="products-title">{t.products.title}</h2>
           <p class="intro">{t.products.intro}</p>
+          <p class="links"><a href={t.path + "products/"}>{t.products.all} <span aria-hidden="true">→</span></a></p>
         </div>
         <ul class="products">
           {t.products.items.map((p) => (
@@ -186,7 +188,7 @@ const pages = productPages[t.lang];
           <p class="name">{t.team.name}</p>
           <p class="role">{t.team.role}</p>
           <p>{t.team.bio}</p>
-          <p class="links"><a href={t.team.github}>GitHub</a></p>
+          <p class="links"><a href={t.path + "team/"}>{t.team.more} <span aria-hidden="true">→</span></a><a href={t.team.github}>GitHub</a></p>
         </div>
       </div>
     </div>
@@ -198,6 +200,7 @@ const pages = productPages[t.lang];
         <div>
           <h2 id="contact-title">{t.contact.title}</h2>
           <p class="intro">{t.contact.intro}</p>
+          <p class="links"><a href={t.path + "contact/"}>{t.contact.more} <span aria-hidden="true">→</span></a></p>
         </div>
         <dl class="contact">
           {t.contact.rows.map((r) => (
