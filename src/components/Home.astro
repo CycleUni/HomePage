@@ -1,6 +1,6 @@
 ---
 // The home page body, the same for every language: hero, products, CycleUni account, how we work, data and security, for
-// schools and teachers, team, contact.
+// schools and teachers, team, contact, and a closing band with a way into each product.
 import Layout from "../layouts/Layout.astro";
 import Frame from "./Frame.astro";
 import { productPages } from "../i18n/products";
@@ -207,6 +207,22 @@ const pages = productPages[t.lang];
             </>
           ))}
         </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- The closing band: the page's one ink-ground block, so the page ends on purpose and not on the contact list. -->
+  <section class="closing reveal" aria-labelledby="closing-title">
+    <div class="column closing-inner">
+      <!-- The icon made for the opposite ground: the band is navy in the light theme and off-white in the dark one. -->
+      <img class="closing-mark theme-light" src="/brand/cycleuni-icon-transparent-dark.svg" alt="" width="56" height="56" />
+      <img class="closing-mark theme-dark" src="/brand/cycleuni-icon-transparent-light.svg" alt="" width="56" height="56" />
+      <h2 id="closing-title">{t.closing.title}</h2>
+      <p>{t.closing.text}</p>
+      <div class="actions">
+        {t.closing.links.map((l, i) => (
+          <a class:list={["button", { secondary: i > 0 }]} href={l.href}>{l.label} <span class="arrow" aria-hidden="true">→</span></a>
+        ))}
       </div>
     </div>
   </section>
