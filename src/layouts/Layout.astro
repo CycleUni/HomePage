@@ -84,6 +84,14 @@ const home = t.path;
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site">
       <div class="column">
+        <!-- Narrow screens: the section links fold into a disclosure menu opened by this icon button at the left of the header
+             (src/scripts/menu.ts). Without JavaScript the button stays hidden and the same links are in the footer. -->
+        {!noindex && (
+          <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-menu" aria-label={t.nav.menu} hidden>
+            <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          </button>
+        )}
         <a class="brand" href={home}>
           <span class="logo">
             <img class="theme-light" src="/brand/cycleuni-wordmark-transparent-light.svg" alt="CycleUni" width="262" height="70" />
@@ -93,13 +101,6 @@ const home = t.path;
         <nav class="site" aria-label={t.lang === "en" ? "Site" : "網站"}>
           {!noindex && (
             <>
-              <!-- Narrow screens: the section links fold into this disclosure menu (src/scripts/menu.ts). Without JavaScript the
-                   button stays hidden and the same links are in the footer. -->
-              <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-menu" hidden>
-                <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-                <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-                <span>{t.nav.menu}</span>
-              </button>
               <ul class="section-links" id="site-menu">
                 <li><a class="section-link" href={sections ? "#products" : home + "#products"}>{t.nav.products}</a></li>
                 <li><a class="section-link" href={sections ? "#account" : home + "#account"}>{t.nav.account}</a></li>
