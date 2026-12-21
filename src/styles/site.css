@@ -994,3 +994,212 @@ a.plain:hover {
     transform: none;
   }
 }
+
+/* Brand assets and milestones pages: a hero like the product pages', without the product's icon */
+.page-eyebrow {
+  margin-top: var(--space-6);
+}
+.zip-note {
+  margin-top: var(--space-3);
+}
+
+/* Brand assets: a grid of previews. Each preview keeps the ground the file is drawn for (brand off-white or brand navy) in
+   either theme, because that is what the file is for; a file with its own background sits on the page's surface. */
+.asset-groups {
+  display: grid;
+  gap: var(--space-6);
+}
+.assets {
+  display: grid;
+  gap: var(--space-5);
+}
+.assets-wide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.assets-square {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.asset-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.asset-preview img {
+  display: block;
+  height: auto;
+}
+.asset-preview-square {
+  aspect-ratio: 1;
+}
+.asset-preview-square img {
+  width: 78%;
+}
+.asset-preview-wide {
+  aspect-ratio: 2 / 1;
+}
+.asset-preview-wide img {
+  width: 84%;
+}
+.ground-light {
+  background: #f5f1e8;
+}
+.ground-dark {
+  background: #1c2140;
+  border-color: #1c2140;
+}
+.asset-label {
+  margin-top: var(--space-3);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+.asset-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+}
+.asset-file a {
+  font-weight: 600;
+}
+.asset-name {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .assets-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .assets-square {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.swatches li {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  font-size: var(--text-base);
+}
+.swatch {
+  display: block;
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.swatch-ink {
+  background: #1c2140;
+}
+.swatch-paper {
+  background: #f5f1e8;
+}
+.swatch-signal {
+  background: #e5533c;
+}
+.swatches code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.swatch-use {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  .swatches {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .swatches li {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 0 var(--space-4);
+  }
+  .swatch {
+    grid-row: span 3;
+    margin-bottom: 0;
+  }
+}
+
+.type-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+.type-sample {
+  font-size: 56px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.type-800 {
+  font-weight: 800;
+}
+.type-500 {
+  font-weight: 500;
+}
+.type-panel .links {
+  margin-top: 0;
+}
+.rules {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: 1.2em;
+  list-style: disc;
+  color: var(--ink-2);
+}
+
+/* Milestones: the date on the left, the entry on the right, one hairline between entries */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+.timeline li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-2) var(--space-7);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.timeline li:first-child {
+  border-top: 0;
+}
+.timeline time {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.section .timeline h2 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+.timeline p {
+  margin-top: var(--space-1);
+  color: var(--ink-2);
+}
+.timeline .links {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+@media (forced-colors: active) {
+  .swatch,
+  .asset-preview {
+    forced-color-adjust: none;
+  }
+}
+@media (max-width: 860px) {
+  .timeline li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

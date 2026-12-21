@@ -18,6 +18,11 @@
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# ...except the brand assets page itself, which is a page like any other.
+/brand/
+  ! Cache-Control
+  Cache-Control: no-cache
+
 /products/*
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

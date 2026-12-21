@@ -23,9 +23,12 @@ interface Props {
   ogAlt?: string;
   /** This page's own structured-data nodes, added to the organisation and website every indexable page carries. */
   jsonLd?: object[];
+  /** Load Google Analytics (default yes). Off for pages the privacy policy's section 10A (cycleuni.com/about/privacy) does
+   * not list: it names the home and product pages only, so a new page stays off until that list is changed. */
+  analytics?: boolean;
 }
 const site = SITE;
-const { t, title = t.title, description = t.description, noindex = false, sections = false } = Astro.props;
+const { t, title = t.title, description = t.description, noindex = false, sections = false, analytics = true } = Astro.props;
 const paths = Astro.props.paths ?? { "zh-TW": zhTW.path, en: en.path };
 const path = paths[t.lang];
 const otherPath = paths[t.lang === "en" ? "zh-TW" : "en"];
@@ -76,9 +79,13 @@ const home = t.path;
     <!-- Blocking on purpose: applies the saved theme before the first paint, so the page never flashes the other theme. An
          external file, because the CSP allows no inline script. -->
     <script is:inline src="/theme.js"></script>
-    <!-- Google Analytics 4: async, so it never holds up the page. -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-PYHFPMWCZV"></script>
-    <script is:inline src="/analytics.js" defer></script>
+    {analytics && (
+      <>
+        <!-- Google Analytics 4: async, so it never holds up the page. -->
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-PYHFPMWCZV"></script>
+        <script is:inline src="/analytics.js" defer></script>
+      </>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
@@ -148,6 +155,8 @@ const home = t.path;
               <li><a href={home + "#security"}>{t.footer.security}</a></li>
               <li><a href={home + "#schools"}>{t.footer.schools}</a></li>
               <li><a href={home + "#team"}>{t.nav.team}</a></li>
+              <li><a href={t.footer.changelogHref}>{t.footer.changelog}</a></li>
+              <li><a href={t.footer.brandHref}>{t.footer.brand}</a></li>
               <li><a href="https://github.com/CycleUni">GitHub</a></li>
             </ul>
           </div>

@@ -1,0 +1,44 @@
+---
+// The milestones page: CycleUni's main moments, newest first, each dated from GitHub (src/i18n/milestones.ts).
+import Layout from "../layouts/Layout.astro";
+import { zhTW, en, type Lang } from "../i18n/content";
+import { milestones, milestoneText } from "../i18n/milestones";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = lang === "en" ? en : zhTW;
+const m = milestoneText[lang];
+const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const shown = (date: string) => {
+  const [y, mo, d] = date.split("-").map(Number);
+  return lang === "en" ? `${d} ${months[mo - 1]} ${y}` : `${y} 年 ${mo} 月 ${d} 日`;
+};
+---
+
+<Layout t={t} title={m.title} description={m.description} paths={{ "zh-TW": "/changelog/", en: "/en/changelog/" }} analytics={false}>
+  <section class="hero product-hero column" aria-labelledby="changelog-title">
+    <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {m.back}</a></p>
+    <p class="eyebrow page-eyebrow">{m.eyebrow}</p>
+    <h1 id="changelog-title">{m.headline}</h1>
+    <p class="lead">{m.lead}</p>
+  </section>
+
+  <section class="section" aria-label={m.listLabel}>
+    <div class="column">
+      <ol class="timeline">
+        {milestones.map((item) => (
+          <li>
+            <time datetime={item.date}>{shown(item.date)}</time>
+            <div>
+              <h2>{item.title[lang]}</h2>
+              <p>{item.text[lang]}</p>
+              {item.link && <p class="links"><a href={item.link.href}>{item.link.label[lang]}</a></p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Layout>

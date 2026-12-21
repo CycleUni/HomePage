@@ -1,0 +1,127 @@
+---
+// The brand assets page: CycleUni's and the products' logo files (each previewed and downloadable, and all of them in one zip),
+// the brand colours, the typeface and short usage notes. All words and files come from src/i18n/brand.ts.
+import Layout from "../layouts/Layout.astro";
+import { zhTW, en, type Lang } from "../i18n/content";
+import { brandColours, brandGroups, brandText, ZIP_PATH } from "../i18n/brand";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = lang === "en" ? en : zhTW;
+const b = brandText[lang];
+const fileName = (file: string) => file.split("/").pop();
+---
+
+<Layout t={t} title={b.title} description={b.description} paths={{ "zh-TW": "/brand/", en: "/en/brand/" }} analytics={false}>
+  <section class="hero product-hero column" aria-labelledby="brand-title">
+    <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {b.back}</a></p>
+    <p class="eyebrow page-eyebrow">{b.eyebrow}</p>
+    <h1 id="brand-title">{b.headline}</h1>
+    <p class="lead">{b.lead}</p>
+    <div class="actions">
+      <a class="button" href={ZIP_PATH} download>{b.zip}</a>
+    </div>
+    <p class="note zip-note">{b.zipNote}</p>
+  </section>
+
+  {brandGroups.map((group) => (
+    <section class="section reveal" aria-labelledby={`${group.id}-title`}>
+      <div class="column">
+        <div class="rule">
+          <div>
+            <h2 id={`${group.id}-title`}>{group.title[lang]}</h2>
+            <p class="intro">{group.intro[lang]}</p>
+          </div>
+          <div class="asset-groups">
+            {(["wide", "square"] as const).map((shape) => {
+              const files = group.files.filter((f) => f.shape === shape);
+              return files.length > 0 && (
+                <ul class:list={["assets", `assets-${shape}`]}>
+                  {files.map((f) => (
+                    <li class="asset">
+                      <div class:list={["asset-preview", `asset-preview-${shape}`, `ground-${f.ground}`]}>
+                        <img src={f.file} alt="" loading="lazy" />
+                      </div>
+                      <p class="asset-label">{f.label[lang]}</p>
+                      <p class="asset-file">
+                        <a href={f.file} download aria-label={b.downloadLabel(f.label[lang])}>{b.download}</a>
+                        <span class="asset-name">{fileName(f.file)}</span>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section reveal" aria-labelledby="colours-title">
+    <div class="column">
+      <div class="rule">
+        <div>
+          <h2 id="colours-title">{b.coloursTitle}</h2>
+          <p class="intro">{b.coloursIntro}</p>
+        </div>
+        <ul class="swatches">
+          {brandColours.map((c) => (
+            <li>
+              <span class:list={["swatch", `swatch-${c.id}`]} aria-hidden="true"></span>
+              <strong>{c.name[lang]}</strong>
+              <code>{c.hex}</code>
+              <span class="swatch-use">{c.use[lang]}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="type-title">
+    <div class="column">
+      <div class="rule">
+        <div>
+          <h2 id="type-title">{b.typeTitle}</h2>
+          <p class="intro">{b.typeIntro}</p>
+        </div>
+        <div class="type-panel">
+          <p class="type-sample" lang="en" aria-hidden="true"><span class="type-800">Cycle</span><span class="type-500">Uni</span></p>
+          <dl class="contact">
+            {b.typeWeights.map((w) => (
+              <>
+                <dt lang="en">{w.part}</dt>
+                <dd>Plus Jakarta Sans {w.weight}</dd>
+              </>
+            ))}
+          </dl>
+          <p class="note">{b.typeLicence}</p>
+          <p class="links"><a href="https://fonts.google.com/specimen/Plus+Jakarta+Sans">{b.typeLink}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="rules-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="rules-title">{b.rulesTitle}</h2>
+        <ul class="rules">
+          {b.rules.map((r) => <li>{r}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="brand-contact-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="brand-contact-title">{b.contactTitle}</h2>
+        <p class="intro">{b.contact.split("support@cycleuni.com")[0]}<a href="mailto:support@cycleuni.com">support@cycleuni.com</a>{b.contact.split("support@cycleuni.com")[1]}</p>
+      </div>
+    </div>
+  </section>
+</Layout>
