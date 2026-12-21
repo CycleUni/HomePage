@@ -51,7 +51,7 @@ export const milestones: Milestone[] = [
     date: '2026-12-09',
     title: { 'zh-TW': '開始打造 CycleUni 帳號', en: 'Work starts on the CycleUni account' },
     text: {
-      'zh-TW': '一組帳號用在 CycleUni 的所有服務，支援通行金鑰、Google、Apple 與學校登入。',
+      'zh-TW': '一組帳號用在 CycleUni 的所有服務，支援通行密鑰、Google、Apple 與學校登入。',
       en: 'One account for every CycleUni service, with passkeys and Google, Apple and school sign-in.',
     },
     link: { href: `${GITHUB}/UniAuth`, label: { 'zh-TW': 'GitHub', en: 'GitHub' } },
@@ -153,7 +153,7 @@ export const milestoneText: Record<Lang, { title: string; description: string; b
     back: '回到首頁',
     eyebrow: 'CycleUni 易校網',
     headline: '更新紀錄',
-    lead: 'CycleUni 從第一個專案到現在的重要時間點，日期取自我們在 GitHub 上的紀錄。',
+    lead: 'CycleUni 從第一個專案到現在的重要時間點，日期取自 GitHub 與網域註冊紀錄。',
     listLabel: '里程碑，由新到舊',
   },
   en: {
@@ -162,7 +162,7 @@ export const milestoneText: Record<Lang, { title: string; description: string; b
     back: 'Back to the home page',
     eyebrow: 'CycleUni',
     headline: 'Milestones',
-    lead: 'The main moments of CycleUni so far, from its first repository to today. Dates come from our records on GitHub.',
+    lead: 'The main moments of CycleUni so far, from its first repository to today. Dates come from GitHub and the domains’ registration records.',
     listLabel: 'Milestones, newest first',
   },
 };

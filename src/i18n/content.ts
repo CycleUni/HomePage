@@ -1,4 +1,4 @@
-// All words on the website, one object per language. The pages render from these only, so the two languages always have the
+// All words on the website, one object per language. How they should sound: docs/tone.md. The pages render from these only, so the two languages always have the
 // same sections. Product facts come from each product's own about pages and repository (CycleUni/UniBooks-About,
 // CycleUni/UniCou-About, CycleUni/UniCou, CycleUni/UniAuth); change them there first, then here. Product icons are the products'
 // own files: UniBooks client/public/icons/logo-mark*.svg, UniCou-About docs/public/app-icon*.svg.
@@ -117,7 +117,7 @@ export const zhTW: Content = {
           { title: 'ISBN 搜尋', text: '同一本書的賣家聚合在同一頁' },
           { title: '到貨通知', text: '還沒有人刊登時，有人上架就通知你' },
           { title: '面交不收費', text: '不向買賣雙方抽成，也不收上架費' },
-          { title: '學生驗證', text: '以 .edu.tw 學校信箱確認在學身分' },
+          { title: '學生驗證', text: '以 .edu.tw 校園信箱確認在學身分' },
         ],
         links: [
           { label: '前往 UniBooks', href: 'https://unibooks.app/' },
@@ -161,20 +161,20 @@ export const zhTW: Content = {
   principles: {
     title: '我們怎麼做',
     items: [
-      { title: '從教室出發', text: '我們自己就是學生。產品從校園裡真實的麻煩開始：一學期就用完的教科書，一堂課要切換好幾個工具。' },
+      { title: '從教室出發', text: '產品從校園裡真實的麻煩開始：一學期就用完的教科書，一堂課要切換好幾個工具。' },
       { title: '把資料說清楚', text: '我們拿哪些資料、怎麼保護、你可以怎麼刪除，都寫在下方的「資料與安全」與各產品的隱私權聲明裡。' },
       { title: '原始碼公開', text: 'UniBooks 與 UniCou 的原始碼放在 GitHub 上，任何人都可以檢視。' },
     ],
   },
   security: {
     title: '資料與安全',
-    intro: '以下都摘自我們公開的隱私權聲明，完整內容與你的權利請看聲明本身。',
+    intro: '以下摘自我們公開的隱私權聲明，完整內容與你的權利寫在聲明裡。',
     items: [
       { title: '登入只拿基本資料', text: '以 Google 登入時，我們只取得帳號識別碼、Email、姓名與頭像，不會存取你的 Gmail、雲端硬碟、聯絡人或日曆。Google 使用者資料不用於廣告、不出售，也不用來訓練 AI 模型。' },
       { title: '密碼與通行密鑰', text: '密碼只以雜湊保存，我們讀不到原始密碼。用通行密鑰登入時，私密金鑰留在你的裝置或密碼管理工具裡，我們拿不到。' },
       { title: '傳輸與敏感操作', text: '全站使用 HTTPS。變更密碼、新增或移除登入方式、刪除帳號這類操作，都要先近期登入。' },
       { title: '不販售個人資料', text: '我們不販售、出租或轉讓你的個人資料。主機與資料庫使用 Cloudflare，系統郵件由 Mailjet 寄送。' },
-      { title: '學生身分驗證', text: 'UniBooks 在交易前以 .edu.tw 學校信箱確認在學身分，並定期重新驗證。驗證資料只用在驗證上。' },
+      { title: '學生身分驗證', text: 'UniBooks 在交易前以 .edu.tw 校園信箱確認在學身分，並定期重新驗證。驗證資料只用在驗證上。' },
       { title: '隨時刪除帳號', text: 'CycleUni 帳號可以在帳號中心隨時刪除，Email、姓名、密碼與登入方式會立即清除；安全稽核紀錄保留 365 天，只帶內部帳號編號。' },
     ],
     linksLabel: '隱私權聲明',
@@ -231,7 +231,7 @@ export const zhTW: Content = {
     ],
   },
   footer: { label: '頁尾', tagline: '給大學校園的軟體', copyright: '© 2026 CycleUni', overview: '產品介紹', company: 'CycleUni', schools: '給學校與教師', security: '資料與安全', changelog: '更新紀錄', changelogHref: '/changelog/', brand: '品牌素材', brandHref: '/brand/', contact: '聯絡我們', products: '所有產品', contactPage: '所有聯絡方式', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
-  notFound: { title: '找不到這個頁面', text: '這個網址沒有內容，可能已經移除或打錯了。', home: '回到首頁' },
+  notFound: { title: '找不到這個頁面', text: '這個網址沒有內容，頁面可能已經搬走或移除。', home: '回到首頁' },
 };
 
 export const en: Content = {
@@ -268,7 +268,7 @@ export const en: Content = {
         body: 'Find the textbook you need by ISBN, title or course. Every seller of the same book is on one page, so you can compare condition and price, then arrange a meet-up on campus with a classmate through in-app messages.',
         points: [
           { title: 'ISBN search', text: 'All sellers of one book on one page' },
-          { title: 'Restock alerts', text: 'Hear the moment someone lists a book nobody had' },
+          { title: 'Restock alerts', text: 'Get told when someone lists a book nobody had' },
           { title: 'No fees for meet-ups', text: 'No commission and no listing fee' },
           { title: 'Student verification', text: 'Confirmed with a .edu.tw school email' },
         ],
@@ -314,14 +314,14 @@ export const en: Content = {
   principles: {
     title: 'How we work',
     items: [
-      { title: 'Start in the classroom', text: 'We are students ourselves. Our products start from real problems on campus: textbooks used for one term, and a single class spread across several tools.' },
+      { title: 'Start in the classroom', text: 'Our products start from real problems on campus: textbooks used for one term, and a single class spread across several tools.' },
       { title: 'Say plainly what we keep', text: 'What data we collect, how we protect it and how you can delete it are set out under “Data and security” below and in each product’s privacy policy.' },
       { title: 'Open source code', text: 'The source code of UniBooks and UniCou is on GitHub for anyone to read.' },
     ],
   },
   security: {
     title: 'Data and security',
-    intro: 'All of this is taken from our published privacy policies. The policies themselves have the full details and your rights.',
+    intro: 'All of this comes from our published privacy policies, which set out the full details and your rights.',
     items: [
       { title: 'Sign-in takes only the basics', text: 'When you sign in with Google, we receive your account ID, email, name and profile picture, and never touch your Gmail, Drive, contacts or calendar. Google user data is not used for ads, not sold and not used to train AI models.' },
       { title: 'Passwords and passkeys', text: 'Passwords are stored only as hashes, so we cannot read them. With a passkey, the private key stays on your device or in your password manager, out of our reach.' },
@@ -384,5 +384,5 @@ export const en: Content = {
     ],
   },
   footer: { label: 'Footer', tagline: 'Software for university campuses', copyright: '© 2026 CycleUni', overview: 'Overview', company: 'CycleUni', schools: 'For schools and teachers', security: 'Data and security', changelog: 'Milestones', changelogHref: '/en/changelog/', brand: 'Brand assets', brandHref: '/en/brand/', contact: 'Contact us', products: 'All products', contactPage: 'All the ways to reach us', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
-  notFound: { title: 'Page not found', text: 'There is nothing at this address. It may have moved, or there may be a typo.', home: 'Back to the home page' },
+  notFound: { title: 'Page not found', text: 'There is nothing at this address. The page may have moved or been removed.', home: 'Back to the home page' },
 };
