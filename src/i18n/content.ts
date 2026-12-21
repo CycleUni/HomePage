@@ -38,6 +38,11 @@ export interface Content {
   products: { title: string; intro: string; items: Product[] };
   account: { title: string; intro: string; methodsLabel: string; methods: string[]; button: string; note: string };
   principles: { title: string; items: Point[] };
+  /** Data and security: only facts the published privacy statements (cycleuni.com/about/privacy, unibooks.app/about/privacy,
+   * unicou.app/about/privacy) state. Change those first, then here. */
+  security: { title: string; intro: string; items: Point[]; linksLabel: string; links: { label: string; href: string }[]; note: string };
+  /** For schools and teachers: who to write to. No partners, prices or plans that are not real. */
+  schools: { title: string; intro: string; items: (Point & { links: { label: string; href: string }[] })[] };
   team: { title: string; intro: string; name: string; role: string; bio: string; github: string };
   contact: { title: string; intro: string; rows: { label: string; text: string; href: string }[] };
   footer: {
@@ -48,6 +53,9 @@ export interface Content {
     /** The link to a product's page on this site. */
     overview: string;
     company: string;
+    /** Footer links to the home page's sections for schools and for data and security. */
+    schools: string;
+    security: string;
     contact: string;
     terms: string;
     termsHref: string;
@@ -64,14 +72,14 @@ export const zhTW: Content = {
   htmlLang: 'zh-Hant-TW',
   path: '/',
   title: 'CycleUni 易校網｜給大學校園的軟體',
-  description: 'CycleUni 是一群資訊背景的大學生組成的團隊，開發二手教科書平台 UniBooks、課堂即時互動平台 UniCou，以及共用的 CycleUni 帳號。',
+  description: 'CycleUni 由大學生開發與營運，產品有二手教科書平台 UniBooks、課堂即時互動平台 UniCou，以及共用的 CycleUni 帳號。',
   skip: '跳到主要內容',
   ogAlt: 'CycleUni 易校網：UniBooks 與 UniCou',
   nav: { products: '產品', account: '帳號', team: '團隊', contact: '聯絡', menu: '選單', theme: '深色模式', other: 'English', otherLabel: 'Read this page in English', otherPath: '/en/', otherLang: 'en' },
   hero: {
     eyebrow: 'CycleUni 易校網',
     title: '讓校園裡的書與課，流通得更順。',
-    lead: 'CycleUni 是一群資訊背景的大學生組成的團隊，開發給大專院校師生使用的服務：UniBooks 讓二手教科書找到下一位主人，UniCou 讓點名、提問與作答回到同一堂課裡。',
+    lead: 'CycleUni 由大學生開發與營運，做給大專院校師生使用的服務：UniBooks 讓二手教科書找到下一位主人，UniCou 讓點名、提問與作答回到同一堂課裡。',
     primary: '看看我們的產品',
     secondary: 'GitHub',
   },
@@ -112,7 +120,7 @@ export const zhTW: Content = {
         live: true,
         status: '已上線',
         summary: '大專院校的課堂即時互動平台',
-        body: '教師開課、匯入名單後，每一堂課的點名、提問與作答紀錄都累積在同一門課裡，課後一次匯出；學生用手機簽到、作答，查看正解與自己的紀錄。提供 iOS、Android 與網頁版。',
+        body: '教師開課、匯入名單後，每一堂課的點名、提問與作答紀錄都累積在同一門課裡，課後一次匯出；學生用手機簽到、作答，查看正解與自己的紀錄。目前提供網頁版，iOS 與 Android App 正在準備上架。',
         points: [
           { title: '點名簽到', text: '準時與遲到依伺服器時間判定，需要時加上 GPS' },
           { title: '課堂即時作答', text: '教師播放題目，學生手機立刻收到，票數即時更新' },
@@ -139,13 +147,52 @@ export const zhTW: Content = {
     title: '我們怎麼做',
     items: [
       { title: '從教室出發', text: '我們自己就是學生。產品從校園裡真實的麻煩開始：一學期就用完的教科書，一堂課要切換好幾個工具。' },
-      { title: '只拿需要的資料', text: '以 Google 登入時，我們只取得建立帳號需要的基本資料，例如 Email 與姓名，不會存取其他 Google 資料。' },
+      { title: '把資料說清楚', text: '我們拿哪些資料、怎麼保護、你可以怎麼刪除，都寫在下方的「資料與安全」與各產品的隱私權聲明裡。' },
       { title: '原始碼公開', text: 'UniBooks 與 UniCou 的原始碼放在 GitHub 上，任何人都可以檢視。' },
+    ],
+  },
+  security: {
+    title: '資料與安全',
+    intro: '以下都摘自我們公開的隱私權聲明，完整內容與你的權利請看聲明本身。',
+    items: [
+      { title: '登入只拿基本資料', text: '以 Google 登入時，我們只取得帳號識別碼、Email、姓名與頭像，不會存取你的 Gmail、雲端硬碟、聯絡人或日曆。Google 使用者資料不用於廣告、不出售，也不用來訓練 AI 模型。' },
+      { title: '密碼與通行密鑰', text: '密碼只以雜湊保存，我們讀不到原始密碼。用通行密鑰登入時，私密金鑰留在你的裝置或密碼管理工具裡，我們拿不到。' },
+      { title: '傳輸與敏感操作', text: '全站使用 HTTPS。變更密碼、新增或移除登入方式、刪除帳號這類操作，都要先近期登入。' },
+      { title: '不販售個人資料', text: '我們不販售、出租或轉讓你的個人資料。主機與資料庫使用 Cloudflare，系統郵件由 Mailjet 寄送。' },
+      { title: '學生身分驗證', text: 'UniBooks 在交易前以 .edu.tw 學校信箱確認在學身分，並定期重新驗證。驗證資料只用在驗證上。' },
+      { title: '隨時刪除帳號', text: 'CycleUni 帳號可以在帳號中心隨時刪除，Email、姓名、密碼與登入方式會立即清除；安全稽核紀錄保留 365 天，只帶內部帳號編號。' },
+    ],
+    linksLabel: '隱私權聲明',
+    links: [
+      { label: 'CycleUni 帳號', href: '/about/privacy' },
+      { label: 'UniBooks', href: 'https://unibooks.app/about/privacy' },
+      { label: 'UniCou', href: 'https://unicou.app/about/privacy' },
+    ],
+    note: '想查閱、更正或刪除你的個人資料，寄信到 support@cycleuni.com；UniBooks 與 UniCou 的資料，寄到各自的客服信箱最快。',
+  },
+  schools: {
+    title: '給學校與教師',
+    intro: '想在課堂上用 UniCou，或想讓學校的同學使用 UniBooks，都歡迎來信。',
+    items: [
+      {
+        title: '教師與助教',
+        text: '在 unicou.app 登入後送出教師申請，通過就能開課。可以先用示範版看看一堂課怎麼進行；使用上的問題寄到 support@unicou.app。',
+        links: [
+          { label: '試用示範版', href: 'https://unicou.app/about/demo/app/' },
+          { label: '教師指南', href: 'https://unicou.app/about/guide/teachers' },
+          { label: 'support@unicou.app', href: 'mailto:support@unicou.app' },
+        ],
+      },
+      {
+        title: '學校與系所',
+        text: '想在系所或學校推廣 UniBooks、UniCou，或討論合作方式，寄信到 support@cycleuni.com，寫下學校、單位與想做的事，我們會回信討論。',
+        links: [{ label: 'support@cycleuni.com', href: 'mailto:support@cycleuni.com' }],
+      },
     ],
   },
   team: {
     title: '團隊',
-    intro: 'CycleUni 由一群資訊背景的大學生開發與營運。',
+    intro: 'CycleUni 目前由一位大學生開發與營運。',
     name: '周恭煥',
     role: '產品開發',
     bio: '致理科技大學資訊管理系學生，開發了 UniBooks 與 UniCou。',
@@ -161,7 +208,7 @@ export const zhTW: Content = {
       { label: 'GitHub', text: 'github.com/CycleUni', href: GITHUB },
     ],
   },
-  footer: { label: '頁尾', tagline: '給大學校園的軟體', copyright: '© 2026 CycleUni', overview: '產品介紹', company: 'CycleUni', contact: '聯絡我們', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
+  footer: { label: '頁尾', tagline: '給大學校園的軟體', copyright: '© 2026 CycleUni', overview: '產品介紹', company: 'CycleUni', schools: '給學校與教師', security: '資料與安全', contact: '聯絡我們', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
   notFound: { title: '找不到這個頁面', text: '這個網址沒有內容，可能已經移除或打錯了。', home: '回到首頁' },
 };
 
@@ -170,14 +217,14 @@ export const en: Content = {
   htmlLang: 'en',
   path: '/en/',
   title: 'CycleUni | Software for university campuses',
-  description: 'CycleUni is a team of computing students building UniBooks, a second-hand textbook platform, UniCou, a live class interaction platform, and the CycleUni account behind them.',
+  description: 'CycleUni is built and run by a university student: UniBooks, a second-hand textbook platform, UniCou, a live class interaction platform, and the CycleUni account behind them.',
   skip: 'Skip to main content',
   ogAlt: 'CycleUni: UniBooks and UniCou',
   nav: { products: 'Products', account: 'Account', team: 'Team', contact: 'Contact', menu: 'Menu', theme: 'Dark mode', other: '中文', otherLabel: '以中文閱讀這個頁面', otherPath: '/', otherLang: 'zh-Hant-TW' },
   hero: {
     eyebrow: 'CycleUni',
     title: 'Making books and classes on campus flow more smoothly.',
-    lead: 'CycleUni is a team of computing students building services for university students and teachers: UniBooks helps second-hand textbooks find their next owner, and UniCou brings attendance, questions and answers back into one class.',
+    lead: 'CycleUni is built and run by a university student, making services for university students and teachers: UniBooks helps second-hand textbooks find their next owner, and UniCou brings attendance, questions and answers back into one class.',
     primary: 'See our products',
     secondary: 'GitHub',
   },
@@ -218,7 +265,7 @@ export const en: Content = {
         live: true,
         status: 'Live',
         summary: 'Live class interaction for universities',
-        body: 'Once a teacher creates a course and imports the class list, every class adds its attendance, questions and answers to the same course, ready to export at the end. Students check in, answer and see the correct answers and their own record on their phones. Available on iOS, Android and the web.',
+        body: 'Once a teacher creates a course and imports the class list, every class adds its attendance, questions and answers to the same course, ready to export at the end. Students check in, answer and see the correct answers and their own record on their phones. It runs on the web today, and iOS and Android apps are being prepared for the app stores.',
         points: [
           { title: 'Attendance', text: 'On time or late by the server clock, with optional GPS' },
           { title: 'Live answers', text: 'Questions reach phones at once, with votes updating live' },
@@ -245,13 +292,52 @@ export const en: Content = {
     title: 'How we work',
     items: [
       { title: 'Start in the classroom', text: 'We are students ourselves. Our products start from real problems on campus: textbooks used for one term, and a single class spread across several tools.' },
-      { title: 'Take only what we need', text: 'When you sign in with Google, we receive only the basics needed to create your account, such as your email and name, and no other Google data.' },
+      { title: 'Say plainly what we keep', text: 'What data we collect, how we protect it and how you can delete it are set out under “Data and security” below and in each product’s privacy policy.' },
       { title: 'Open source code', text: 'The source code of UniBooks and UniCou is on GitHub for anyone to read.' },
+    ],
+  },
+  security: {
+    title: 'Data and security',
+    intro: 'All of this is taken from our published privacy policies. The policies themselves have the full details and your rights.',
+    items: [
+      { title: 'Sign-in takes only the basics', text: 'When you sign in with Google, we receive your account ID, email, name and profile picture, and never touch your Gmail, Drive, contacts or calendar. Google user data is not used for ads, not sold and not used to train AI models.' },
+      { title: 'Passwords and passkeys', text: 'Passwords are stored only as hashes, so we cannot read them. With a passkey, the private key stays on your device or in your password manager, out of our reach.' },
+      { title: 'Connections and sensitive steps', text: 'The whole site uses HTTPS. Changing your password, adding or removing a sign-in method and deleting your account all need a recent sign-in.' },
+      { title: 'We don’t sell your data', text: 'We do not sell, rent or hand over your personal data. Hosting and databases run on Cloudflare, and system emails are sent by Mailjet.' },
+      { title: 'Student verification', text: 'Before trading, UniBooks confirms that you are a current student with a .edu.tw school email, and checks again from time to time. Verification data is used only for verification.' },
+      { title: 'Delete your account any time', text: 'You can delete your CycleUni account in the account centre at any time. Your email, name, password and sign-in methods are cleared at once; security audit records, carrying only an internal account number, are kept for 365 days.' },
+    ],
+    linksLabel: 'Privacy policies',
+    links: [
+      { label: 'CycleUni account', href: '/about/en/privacy' },
+      { label: 'UniBooks', href: 'https://unibooks.app/about/en/privacy' },
+      { label: 'UniCou', href: 'https://unicou.app/about/en/privacy' },
+    ],
+    note: 'To see, correct or delete your personal data, write to support@cycleuni.com. For data in UniBooks or UniCou, that product’s support address is the fastest way.',
+  },
+  schools: {
+    title: 'For schools and teachers',
+    intro: 'Whether you want to use UniCou in your classes or bring UniBooks to your school’s students, we’d like to hear from you.',
+    items: [
+      {
+        title: 'Teachers and teaching assistants',
+        text: 'Sign in at unicou.app and send a teacher application; once it is approved you can create courses. Try the demo first to see how a class runs, and send questions to support@unicou.app.',
+        links: [
+          { label: 'Try the demo', href: 'https://unicou.app/about/demo/app/' },
+          { label: 'Guide for teachers', href: 'https://unicou.app/about/en/guide/teachers' },
+          { label: 'support@unicou.app', href: 'mailto:support@unicou.app' },
+        ],
+      },
+      {
+        title: 'Schools and departments',
+        text: 'To introduce UniBooks or UniCou in your department or school, or to talk about working together, write to support@cycleuni.com with your school, your unit and what you have in mind, and we’ll reply.',
+        links: [{ label: 'support@cycleuni.com', href: 'mailto:support@cycleuni.com' }],
+      },
     ],
   },
   team: {
     title: 'Team',
-    intro: 'CycleUni is built and run by a team of computing students.',
+    intro: 'CycleUni is currently built and run by one university student.',
     name: '周恭煥',
     role: 'Product development',
     bio: 'Information management student at Chihlee University of Technology, and the developer of UniBooks and UniCou.',
@@ -267,6 +353,6 @@ export const en: Content = {
       { label: 'GitHub', text: 'github.com/CycleUni', href: GITHUB },
     ],
   },
-  footer: { label: 'Footer', tagline: 'Software for university campuses', copyright: '© 2026 CycleUni', overview: 'Overview', company: 'CycleUni', contact: 'Contact us', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
+  footer: { label: 'Footer', tagline: 'Software for university campuses', copyright: '© 2026 CycleUni', overview: 'Overview', company: 'CycleUni', schools: 'For schools and teachers', security: 'Data and security', contact: 'Contact us', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
   notFound: { title: 'Page not found', text: 'There is nothing at this address. It may have moved, or there may be a typo.', home: 'Back to the home page' },
 };

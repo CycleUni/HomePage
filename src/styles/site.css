@@ -455,6 +455,18 @@ nav.site .lang:hover {
   color: var(--muted);
 }
 
+/* Data and security, for schools and teachers: a label in front of a row of links, and tighter links inside a list item */
+.links-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+.features .links {
+  margin-top: var(--space-2);
+}
+.features + .links + .note {
+  margin-top: var(--space-3);
+}
+
 /* Principles: three columns divided by vertical hairlines */
 .principles {
   display: grid;
