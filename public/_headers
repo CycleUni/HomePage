@@ -13,15 +13,32 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-# Logos keep their names (they can change): a day fresh, then served stale for a week while revalidating.
-/brand/*
+# Logos keep their names (they can change): a day fresh, then served stale for a week while revalidating. The brand folder
+# is listed file by file, not /brand/*, because /brand/ itself is a page (the brand assets page) and must stay no-cache:
+# a later rule for /brand/ did not take the splat's value back off.
+/brand/kit/*
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-# ...except the brand assets page itself, which is a page like any other.
-/brand/
+/brand/cycleuni-brand-kit.zip
   ! Cache-Control
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/brand/cycleuni-wordmark-transparent-light.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/brand/cycleuni-wordmark-transparent-dark.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/brand/cycleuni-icon-transparent-light.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/brand/cycleuni-icon-transparent-dark.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /products/*
   ! Cache-Control
