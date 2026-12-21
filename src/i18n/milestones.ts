@@ -1,5 +1,5 @@
 // The milestones page (/changelog/, /en/changelog/). Each date is the date of a commit, or of a repository's creation, on
-// CycleUni's GitHub; the evidence for each entry is in its `source` comment. Add a new entry at the top when something ships.
+// CycleUni's GitHub, unless its comment says the owner gave it; the evidence for each entry is in its comment. Add a new entry at the top when something ships.
 import type { Lang } from './content';
 
 const GITHUB = 'https://github.com/CycleUni';
@@ -66,6 +66,15 @@ export const milestones: Milestone[] = [
     link: { href: `${GITHUB}/UniCou`, label: { 'zh-TW': 'GitHub', en: 'GitHub' } },
   },
   {
+    // From the owner (2026-12-21): UniBooks had a stall at Chihlee's anniversary fair on 2026-11-08. Not from GitHub.
+    date: '2026-11-08',
+    title: { 'zh-TW': 'UniBooks 在致理校慶擺攤', en: 'UniBooks at the Chihlee anniversary fair' },
+    text: {
+      'zh-TW': 'UniBooks 在致理科技大學校慶設攤，向同學介紹二手教科書平台。',
+      en: 'UniBooks has a stall at Chihlee University of Technology’s anniversary fair, introducing students to the textbook platform.',
+    },
+  },
+  {
     // UniBooks-About 2026-10-31: "serve the help centre from a Worker with static assets under unibooks.app/about";
     // UniBooks 2026-10-31: "declare the unibooks.app Custom Domain in wrangler.jsonc".
     date: '2026-10-31',
@@ -75,16 +84,6 @@ export const milestones: Milestone[] = [
       en: 'The help centre moves to unibooks.app/about, under the same address as UniBooks itself.',
     },
     link: { href: 'https://unibooks.app/about/', label: { 'zh-TW': '說明中心', en: 'Help centre' } },
-  },
-  {
-    // UniBooks-Event first commit 2026-10-29 ("on-site lucky draw for UniBooks events"); UniBooks-Poster first commit
-    // 2026-10-30 ("A0 poster for campus fair and SITCON").
-    date: '2026-10-30',
-    title: { 'zh-TW': 'UniBooks 走進校園活動', en: 'UniBooks at campus events' },
-    text: {
-      'zh-TW': '為校園博覽會與 SITCON 準備 UniBooks 海報，並做了活動現場使用的抽獎系統。',
-      en: 'Posters for a campus fair and SITCON, and a lucky-draw system for UniBooks events on site.',
-    },
   },
   {
     // UniBooks-About 2026-10-22: "docs: name CycleUni as the team behind UniBooks and add a team page".
