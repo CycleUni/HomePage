@@ -24,6 +24,7 @@ npm run deploy     # 建置並 wrangler deploy
 
 ## 結構
 
+- `docs/tone.md`：全站文字的語氣與用詞準則，改字或加新頁前先看。
 - `src/i18n/content.ts`：兩種語言的全部文字。產品敘述以各產品的說明中心與 repo 為準，那邊改了這裡再跟著改。
 - `src/components/Home.astro`：首頁本體（主視覺與循環動畫、產品、CycleUni 帳號、我們怎麼做、資料與安全、給學校與教師、團隊、聯絡；產品、團隊、聯絡是摘要，詳細內容在各自的頁面）；`src/pages/index.astro` 與 `src/pages/en/index.astro` 只是帶入語言。
 - 產品總覽 `/products/`、團隊 `/team/`、聯絡 `/contact/`（與 `/en/` 版）：文字在 `src/i18n/pages.ts`，頁面在 `src/components/ProductsPage.astro`、`TeamPage.astro`、`ContactPage.astro`。首頁的產品、團隊、聯絡三段只留摘要並連到這三頁，頁首的「產品」「團隊」「聯絡」直接連到這三頁（「帳號」仍是首頁的 `#account`），目前所在的頁面以 `aria-current` 標示。團隊頁的時間軸取 `src/i18n/milestones.ts` 最新五項。這三頁不載入 Google Analytics（隱私權聲明第十之一節沒有列出）。
