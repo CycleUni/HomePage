@@ -1,8 +1,9 @@
 // The product pages (/unibooks/, /unicou/ and their /en/ versions). Facts come from each product's own help centre
 // (CycleUni/UniBooks-About, CycleUni/UniCou-About) and repository; the help centres stay the place for guides and answers,
 // so these pages introduce and link out rather than repeat them.
-// Screenshots (public/shots/) are real: UniBooks' home page at unibooks.app, and UniCou's demo build
-// (unicou.app/about/demo/app/, the real App on a recorded sample course, marked as demo in its own banner).
+// Screenshots (public/shots/) are real: UniBooks' home page at unibooks.app, and UniCou screens from its user guide
+// (CycleUni/UniCou-About docs/guide/images: t00-teacher-home, s50-home, s12-live-answered, s51-timetable), which show
+// the real App on a sample course without the demo build's banner.
 import type { Lang } from './content';
 
 export interface Shot {
@@ -47,7 +48,7 @@ const UNICOU_DESKTOP = { src: '/shots/unicou-desktop.webp', width: 1280, height:
 const UNIBOOKS_SCHEMA = { type: 'WebApplication' as const, category: 'ShoppingApplication', operatingSystem: 'Web' };
 // UniCou's iOS and Android apps are not in the App Store or Google Play yet (checked 2026-12-20): list them here once they are.
 const UNICOU_SCHEMA = { type: 'WebApplication' as const, category: 'EducationalApplication', operatingSystem: 'Web' };
-const phone = (name: string, alt: string): Shot => ({ src: `/shots/unicou-${name}.webp`, width: 600, height: 1298, alt, frame: 'phone' });
+const phone = (name: string, alt: string): Shot => ({ src: `/shots/unicou-${name}.webp`, width: 585, height: 1266, alt, frame: 'phone' });
 
 export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPage>> = {
   'zh-TW': {
@@ -109,11 +110,11 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       audience: '大專院校的教師、助教與學生。教師匯入名單時，學生用名單上的 Email 登入就會自動進入課程。',
       shots: [
         { ...UNICOU_DESKTOP, alt: 'UniCou 網頁版的今天頁：待辦作業與最新公告' },
-        phone('home', 'UniCou 手機畫面的今天頁：今天的課、待辦與公告'),
-        phone('courses', 'UniCou 手機畫面的課程頁：第一次開課的三個步驟'),
+        phone('home', 'UniCou 手機畫面的今天頁：待辦作業與未讀公告'),
+        phone('live', 'UniCou 手機畫面的即時題目：學生作答單選題後顯示已作答'),
         phone('timetable', 'UniCou 手機畫面的週課表'),
       ],
-      shotsNote: '畫面取自 UniCou 的示範版，課程與人名都是範例資料。',
+      shotsNote: '畫面取自 UniCou 使用說明，課程與人名都是範例資料。',
       featuresTitle: '功能',
       features: [
         { title: '點名簽到', text: '學生按「簽到」就完成點名，準時與遲到依伺服器時間判定；需要時開啟 GPS 點名，疑似場外由教師確認。' },
@@ -206,11 +207,11 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       audience: 'University teachers, teaching assistants and students. When a teacher imports the class list, students who sign in with the email on the list join the course automatically.',
       shots: [
         { ...UNICOU_DESKTOP, alt: 'UniCou on the web, the Today page: assignments due and latest announcements' },
-        phone('home', 'UniCou on a phone, the Today page: today’s classes, assignments and announcements'),
-        phone('courses', 'UniCou on a phone, the courses page: three steps for a first course'),
+        phone('home', 'UniCou on a phone, the Today page: assignments due and unread announcements'),
+        phone('live', 'UniCou on a phone, a live question: a student has answered a multiple-choice question'),
         phone('timetable', 'UniCou on a phone, the weekly timetable'),
       ],
-      shotsNote: 'Screens from UniCou’s demo, with a sample course and sample names, in Chinese.',
+      shotsNote: 'Screens from the UniCou user guide, with a sample course and sample names, in Chinese.',
       featuresTitle: 'Features',
       features: [
         { title: 'Attendance', text: 'Students tap “Check in” and they are marked. On time or late goes by the server clock; turn on GPS when needed, and the teacher confirms anyone who looks off-site.' },
