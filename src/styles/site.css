@@ -1013,11 +1013,6 @@ a.plain:hover {
   font-size: var(--text-4xl);
   font-weight: 800;
 }
-.closing p {
-  max-width: 34em;
-  font-size: calc(var(--text-md) + 1px);
-  opacity: 0.85;
-}
 .closing .actions {
   margin-top: var(--space-2);
 }
