@@ -1,5 +1,6 @@
 // The milestones page (/changelog/, /en/changelog/). Each date is the date of a commit, or of a repository's creation, on
-// CycleUni's GitHub, unless its comment says the owner gave it; the evidence for each entry is in its comment. Add a new entry at the top when something ships.
+// CycleUni's GitHub, except the product launches, which are the days their domains were registered (the owner's choice), and
+// entries whose comment says the owner gave the date; the evidence for each entry is in its comment. Add a new entry at the top when something ships.
 import type { Lang } from './content';
 
 const GITHUB = 'https://github.com/CycleUni';
@@ -25,13 +26,23 @@ export const milestones: Milestone[] = [
     link: { href: `${GITHUB}/HomePage`, label: { 'zh-TW': 'GitHub', en: 'GitHub' } },
   },
   {
-    // UniCou 2026-12-17: "Back to a Custom Domain for unicou.app", "Deploy config: sign in through UniAuth ... route unicou.app/*",
-    // "Web login with shared accounts: one CycleUni button". UniAuth 2026-12-17: "Route cycleuni.com/account ... to the Worker".
+    // UniCou 2026-12-17: "Deploy config: sign in through UniAuth", "Web login with shared accounts: one CycleUni button".
+    // UniAuth 2026-12-17: "Route cycleuni.com/account ... to the Worker".
     date: '2026-12-17',
-    title: { 'zh-TW': 'UniCou 上線，改用 CycleUni 帳號登入', en: 'UniCou goes live with CycleUni sign-in' },
+    title: { 'zh-TW': 'UniCou 改用 CycleUni 帳號登入', en: 'UniCou signs in with the CycleUni account' },
     text: {
-      'zh-TW': 'UniCou 在 unicou.app 提供服務，登入改用共用的 CycleUni 帳號，帳號中心在 cycleuni.com/account。',
-      en: 'UniCou is served at unicou.app and signs in with the shared CycleUni account, whose account centre is at cycleuni.com/account.',
+      'zh-TW': 'UniCou 的登入改用共用的 CycleUni 帳號，帳號中心在 cycleuni.com/account。',
+      en: 'UniCou now signs in with the shared CycleUni account, whose account centre is at cycleuni.com/account.',
+    },
+  },
+  {
+    // Launch = the day the domain was registered, as the owner asked (2026-12-21). unicou.app registered 2026-12-11
+    // (Google Registry RDAP, registration event 2026-12-11T05:49Z).
+    date: '2026-12-11',
+    title: { 'zh-TW': 'UniCou 上線', en: 'UniCou goes live' },
+    text: {
+      'zh-TW': 'UniCou 在 unicou.app 上線。',
+      en: 'UniCou goes live at unicou.app.',
     },
     link: { href: 'https://unicou.app/', label: { 'zh-TW': 'unicou.app', en: 'unicou.app' } },
   },
@@ -105,13 +116,13 @@ export const milestones: Milestone[] = [
     link: { href: `${GITHUB}/UniBooks`, label: { 'zh-TW': 'GitHub', en: 'GitHub' } },
   },
   {
-    // UniBooks-About 2026-09-30: "expand privacy and terms, rename to UniBooks"; same day the help centre loads its icons
-    // from unibooks.app.
-    date: '2026-09-30',
-    title: { 'zh-TW': '二手教科書平台改名 UniBooks', en: 'The textbook platform becomes UniBooks' },
+    // Launch = the day the domain was registered, as the owner asked (2026-12-21). unibooks.app registered 2026-09-16
+    // (Google Registry RDAP, registration event 2026-09-16T04:51Z). UniBooks-About renamed the help site to UniBooks on 2026-09-30.
+    date: '2026-09-16',
+    title: { 'zh-TW': 'UniBooks 上線', en: 'UniBooks goes live' },
     text: {
-      'zh-TW': '原本叫「CycleUni 易校網」的二手教科書平台改名為 UniBooks，網址是 unibooks.app。',
-      en: 'The second-hand textbook platform, until then called CycleUni, is renamed UniBooks, at unibooks.app.',
+      'zh-TW': '原本叫「CycleUni 易校網」的二手教科書平台改名 UniBooks，在 unibooks.app 上線。',
+      en: 'The second-hand textbook platform, until then called CycleUni, is renamed UniBooks and goes live at unibooks.app.',
     },
     link: { href: 'https://unibooks.app/', label: { 'zh-TW': 'unibooks.app', en: 'unibooks.app' } },
   },
