@@ -1,0 +1,106 @@
+---
+// The contact page (/contact/, /en/contact/): which address handles what, schools and departments, personal data requests,
+// what to put in an email, and other places to find us. Addresses come from src/i18n/content.ts (contact.rows) and the
+// products' own team pages; nothing here adds a channel that does not exist.
+import Layout from "../layouts/Layout.astro";
+import { zhTW, en, type Lang } from "../i18n/content";
+import { contactPage } from "../i18n/pages";
+import { pageGraph } from "../seo/structured-data";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = lang === "en" ? en : zhTW;
+const p = contactPage[lang];
+const paths = { "zh-TW": "/contact/", en: "/en/contact/" };
+const jsonLd = pageGraph("ContactPage", p.title, p.description, paths[lang], t.path, p.eyebrow, lang);
+---
+
+<Layout t={t} title={p.title} description={p.description} paths={paths} jsonLd={jsonLd} current="contact" analytics={false}>
+  <section class="hero product-hero column" aria-labelledby="page-title">
+    <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {p.back}</a></p>
+    <p class="eyebrow page-eyebrow">{p.eyebrow}</p>
+    <h1 id="page-title">{p.headline}</h1>
+    <p class="lead">{p.lead}</p>
+  </section>
+
+  <section class="section reveal" aria-labelledby="topics-title">
+    <div class="column">
+      <div class="rule">
+        <div>
+          <h2 id="topics-title">{p.topicsTitle}</h2>
+          <p class="intro">{p.topicsIntro}</p>
+        </div>
+        <ul class="topics">
+          {p.topics.map((topic) => (
+            <li>
+              <h3>{topic.title}</h3>
+              <p>{topic.text}</p>
+              <p class="topic-mail"><a href={`mailto:${topic.email}`}>{topic.email}</a></p>
+              <p class="links">{topic.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="schools-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="schools-title">{p.schoolsTitle}</h2>
+        <div>
+          <p class="intro">{p.schoolsText}</p>
+          <p class="links"><a href="mailto:support@cycleuni.com">support@cycleuni.com</a><a href={p.schoolsLink.href}>{p.schoolsLink.label}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="privacy-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="privacy-title">{p.privacyTitle}</h2>
+        <div>
+          <p class="intro">{p.privacyText}</p>
+          <p class="links">
+            <span class="links-label">{t.security.linksLabel}</span>
+            {t.security.links.map((l) => <a href={l.href}>{l.label}</a>)}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="tips-title">
+    <div class="column">
+      <div class="rule">
+        <div>
+          <h2 id="tips-title">{p.tipsTitle}</h2>
+          <p class="intro">{p.tipsIntro}</p>
+        </div>
+        <ul class="tips">
+          {p.tips.map((tip) => <li>{tip}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="more-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="more-title">{p.moreTitle}</h2>
+        <ul class="features">
+          {p.more.map((m) => (
+            <li>
+              <h3>{m.title}</h3>
+              <p>{m.text}</p>
+              <p class="links"><a href={m.link.href}>{m.link.label}</a></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

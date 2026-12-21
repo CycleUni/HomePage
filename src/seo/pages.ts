@@ -10,6 +10,9 @@ export const pages: { 'zh-TW': string; en: string }[] = [
   { 'zh-TW': '/', en: '/en/' },
   { 'zh-TW': '/unibooks/', en: '/en/unibooks/' },
   { 'zh-TW': '/unicou/', en: '/en/unicou/' },
+  { 'zh-TW': '/products/', en: '/en/products/' },
+  { 'zh-TW': '/team/', en: '/en/team/' },
+  { 'zh-TW': '/contact/', en: '/en/contact/' },
   { 'zh-TW': '/changelog/', en: '/en/changelog/' },
   { 'zh-TW': '/brand/', en: '/en/brand/' },
 ];

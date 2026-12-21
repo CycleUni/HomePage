@@ -1,0 +1,139 @@
+---
+// The team page (/team/, /en/team/): who builds CycleUni (one university student, the owner's wording), what has been built,
+// why, how we work, the latest milestones (from src/i18n/milestones.ts) and a way to get in touch.
+import Layout from "../layouts/Layout.astro";
+import { zhTW, en, type Lang } from "../i18n/content";
+import { teamPage } from "../i18n/pages";
+import { milestones } from "../i18n/milestones";
+import { pageGraph } from "../seo/structured-data";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = lang === "en" ? en : zhTW;
+const p = teamPage[lang];
+const paths = { "zh-TW": "/team/", en: "/en/team/" };
+const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const shown = (date: string) => {
+  const [y, mo, d] = date.split("-").map(Number);
+  return lang === "en" ? `${d} ${months[mo - 1]} ${y}` : `${y} 年 ${mo} 月 ${d} 日`;
+};
+const jsonLd = pageGraph("AboutPage", p.title, p.description, paths[lang], t.path, p.eyebrow, lang);
+---
+
+<Layout t={t} title={p.title} description={p.description} paths={paths} jsonLd={jsonLd} current="team" analytics={false}>
+  <section class="hero product-hero column" aria-labelledby="page-title">
+    <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {p.back}</a></p>
+    <p class="eyebrow page-eyebrow">{p.eyebrow}</p>
+    <h1 id="page-title">{p.headline}</h1>
+    <p class="lead">{p.lead}</p>
+  </section>
+
+  <section class="section reveal" aria-labelledby="member-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="member-title">{p.memberTitle}</h2>
+        <div class="member member-wide">
+          <p class="name">{p.member.name}</p>
+          <p class="role">{p.member.role}</p>
+          <p>{p.member.school}</p>
+          <p class="member-text">{p.member.text}</p>
+          <p class="links"><a href={p.member.github}>GitHub</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="built-title">
+    <div class="column">
+      <div class="rule">
+        <div>
+          <h2 id="built-title">{p.builtTitle}</h2>
+          <p class="intro">{p.builtIntro}</p>
+        </div>
+        <ul class="features">
+          {p.built.map((b) => (
+            <li>
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+              <p class="links"><a href={b.link.href}>{b.link.label}</a></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="why-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="why-title">{p.whyTitle}</h2>
+        <ul class="features">
+          {p.why.map((w) => (
+            <li>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="how-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="how-title">{p.howTitle}</h2>
+        <div>
+          <ul class="principles">
+            {t.principles.items.map((x, i) => (i === 1 ? { title: x.title, text: p.howNote } : x)).map((x) => (
+              <li>
+                <h3>{x.title}</h3>
+                <p>{x.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="links how-note"><a href={p.howLink.href}>{p.howLink.label} <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="timeline-title">
+    <div class="column">
+      <div class="rule">
+        <div>
+          <h2 id="timeline-title">{p.timelineTitle}</h2>
+          <p class="intro">{p.timelineIntro}</p>
+        </div>
+        <div>
+          <ol class="timeline timeline-short">
+            {milestones.slice(0, 5).map((item) => (
+              <li>
+                <time datetime={item.date}>{shown(item.date)}</time>
+                <div>
+                  <h3>{item.title[lang]}</h3>
+                  <p>{item.text[lang]}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p class="links"><a href={p.timelineMore.href}>{p.timelineMore.label} <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="contact-title">
+    <div class="column">
+      <div class="rule">
+        <div>
+          <h2 id="contact-title">{p.contactTitle}</h2>
+          <p class="intro">{p.contactText}</p>
+        </div>
+        <p><a class="button secondary" href={p.contactLink.href}>{p.contactLink.label} <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</Layout>
