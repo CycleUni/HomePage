@@ -957,6 +957,9 @@ a.plain:hover {
 .steps li {
   counter-increment: step;
   display: grid;
+  /* Rows stay at the top of each item: in a row of the list, a shorter item must not spread its number, title and text
+     down to match the taller one, or the titles side by side sit at different heights. */
+  align-content: start;
   gap: var(--space-1);
   padding-top: var(--space-3);
   border-top: 1px solid var(--line);
@@ -980,6 +983,70 @@ a.plain:hover {
 .big-links {
   margin-top: 0;
   font-size: var(--text-md);
+}
+
+/* The home page's closing band: full width, ink ground and on-ink text (so it turns off-white in the dark theme), with the
+   buttons turned round to match. It sits right on the footer, without the footer's usual gap. */
+.closing {
+  padding-block: var(--space-8);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.closing-inner {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+.closing-mark {
+  width: 56px;
+  height: 56px;
+}
+.closing h2 {
+  max-width: 18em;
+  font-size: var(--text-4xl);
+  font-weight: 800;
+}
+.closing p {
+  max-width: 34em;
+  font-size: calc(var(--text-md) + 1px);
+  opacity: 0.85;
+}
+.closing .actions {
+  margin-top: var(--space-2);
+}
+.closing .button {
+  background: var(--on-ink);
+  border-color: var(--on-ink);
+  color: var(--ink);
+}
+.closing .button:hover {
+  background: color-mix(in srgb, var(--on-ink) 85%, var(--ink));
+  border-color: color-mix(in srgb, var(--on-ink) 85%, var(--ink));
+}
+.closing .button.secondary {
+  background: transparent;
+  border-color: var(--on-ink);
+  color: var(--on-ink);
+}
+.closing .button.secondary:hover {
+  background: color-mix(in srgb, var(--on-ink) 12%, transparent);
+}
+.closing :focus-visible {
+  outline-color: var(--on-ink);
+}
+@media (max-width: 600px) {
+  .closing {
+    padding-block: var(--space-7);
+  }
+}
+main:has(> .closing:last-child) + footer.site {
+  margin-top: 0;
+  border-top: 0;
+}
+@media (forced-colors: active) {
+  .closing {
+    border-block: 1px solid CanvasText;
+  }
 }
 
 /* Scroll reveal: only once the script (src/scripts/reveal.ts) has set it up, and never with "reduce motion" */
@@ -1201,5 +1268,81 @@ a.plain:hover {
 @media (max-width: 860px) {
   .timeline li {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Print: everything shows (the scroll fade-in never ran on sections that were not scrolled to), in the light colours on a
+   white page whatever the theme, without the header's controls or the hero's animation. */
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
+  body {
+    background: #fff;
+  }
+  :root.reveal-on .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  header.site {
+    position: static;
+  }
+  /* The home page's product screenshots are links to the product pages, which print them in full */
+  .skip,
+  .menu-button,
+  #theme-switch,
+  .cycle,
+  .shot-link {
+    display: none !important;
+  }
+  .hero-home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Light files for every two-file image, to match the light colours */
+  .theme-light {
+    display: block !important;
+  }
+  .theme-dark {
+    display: none !important;
+  }
+  /* Plain blocks instead of grids for the sections and product entries: Chrome breaks grid rows across pages badly,
+     pushing a whole row to the next page and leaving the rest of the page blank */
+  .section > .column > .rule,
+  .products > li {
+    display: block;
+  }
+  .section > .column > .rule > * + *,
+  .products > li > * + * {
+    margin-top: var(--space-4);
+  }
+  /* Small blocks stay whole; a whole product entry does not (it would leave most of a page blank), only its screenshot */
+  .frame,
+  .points li,
+  .steps li,
+  .features li,
+  .principles li {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .closing {
+    background: none;
+    color: var(--ink);
+    border-top: 2px solid var(--ink);
+    padding-block: var(--space-6);
+  }
+  .closing .button,
+  .closing .button.secondary {
+    background: none;
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .closing-mark.theme-light,
+  .closing-mark.theme-dark {
+    display: none !important;
   }
 }

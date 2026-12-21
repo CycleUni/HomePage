@@ -45,6 +45,8 @@ export interface Content {
   schools: { title: string; intro: string; items: (Point & { links: { label: string; href: string }[] })[] };
   team: { title: string; intro: string; name: string; role: string; bio: string; github: string };
   contact: { title: string; intro: string; rows: { label: string; text: string; href: string }[] };
+  /** The home page's last block, above the footer: one line and a way into each product. */
+  closing: { title: string; text: string; links: { label: string; href: string }[] };
   footer: {
     label: string;
     /** The line under the footer's wordmark (the second half of the home page title). */
@@ -213,6 +215,14 @@ export const zhTW: Content = {
       { label: 'GitHub', text: 'github.com/CycleUni', href: GITHUB },
     ],
   },
+  closing: {
+    title: '從下一學期的書與下一堂課開始。',
+    text: '找二手教科書到 UniBooks，課堂點名與作答到 UniCou。',
+    links: [
+      { label: '前往 UniBooks', href: 'https://unibooks.app/' },
+      { label: '前往 UniCou', href: 'https://unicou.app/' },
+    ],
+  },
   footer: { label: '頁尾', tagline: '給大學校園的軟體', copyright: '© 2026 CycleUni', overview: '產品介紹', company: 'CycleUni', schools: '給學校與教師', security: '資料與安全', changelog: '更新紀錄', changelogHref: '/changelog/', brand: '品牌素材', brandHref: '/brand/', contact: '聯絡我們', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
   notFound: { title: '找不到這個頁面', text: '這個網址沒有內容，可能已經移除或打錯了。', home: '回到首頁' },
 };
@@ -356,6 +366,14 @@ export const en: Content = {
       { label: 'UniBooks', text: 'support@unibooks.app', href: 'mailto:support@unibooks.app' },
       { label: 'UniCou', text: 'support@unicou.app', href: 'mailto:support@unicou.app' },
       { label: 'GitHub', text: 'github.com/CycleUni', href: GITHUB },
+    ],
+  },
+  closing: {
+    title: 'Start with next term’s books and your next class.',
+    text: 'Find second-hand textbooks on UniBooks, and run attendance and questions in class on UniCou.',
+    links: [
+      { label: 'Open UniBooks', href: 'https://unibooks.app/' },
+      { label: 'Open UniCou', href: 'https://unicou.app/' },
     ],
   },
   footer: { label: 'Footer', tagline: 'Software for university campuses', copyright: '© 2026 CycleUni', overview: 'Overview', company: 'CycleUni', schools: 'For schools and teachers', security: 'Data and security', changelog: 'Milestones', changelogHref: '/en/changelog/', brand: 'Brand assets', brandHref: '/en/brand/', contact: 'Contact us', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
