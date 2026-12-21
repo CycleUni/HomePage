@@ -38,6 +38,7 @@ export interface Content {
   /** all: the link to the products overview page (/products/). */
   products: { title: string; intro: string; all: string; items: Product[] };
   account: { title: string; intro: string; methodsLabel: string; methods: string[]; button: string; note: string };
+  /** How we work: shown on the team page (/team/), not on the home page. */
   principles: { title: string; items: Point[] };
   /** Data and security: only facts the published privacy statements (cycleuni.com/about/privacy, unibooks.app/about/privacy,
    * unicou.app/about/privacy) state. Change those first, then here. */
@@ -46,10 +47,10 @@ export interface Content {
   schools: { title: string; intro: string; items: (Point & { links: { label: string; href: string }[] })[] };
   /** more: the link to the team page (/team/). */
   team: { title: string; intro: string; name: string; role: string; bio: string; github: string; more: string };
-  /** more: the link to the contact page (/contact/). */
-  contact: { title: string; intro: string; more: string; rows: { label: string; text: string; href: string }[] };
+  /** The support addresses, listed in the footer of every page. title also labels the home page's link to /contact/. */
+  contact: { title: string; rows: { label: string; text: string; href: string }[] };
   /** The home page's last block, above the footer: one line and a way into each product. */
-  closing: { title: string; text: string; links: { label: string; href: string }[] };
+  closing: { title: string; links: { label: string; href: string }[] };
   footer: {
     label: string;
     /** The line under the footer's wordmark (the second half of the home page title). */
@@ -92,13 +93,13 @@ export const zhTW: Content = {
   hero: {
     eyebrow: 'CycleUni 易校網',
     title: '讓校園裡的書與課，流通得更順。',
-    lead: 'CycleUni 由大學生開發與營運，做給大專院校師生使用的服務：UniBooks 讓二手教科書找到下一位主人，UniCou 讓點名、提問與作答回到同一堂課裡。',
+    lead: 'CycleUni 做給大專院校師生使用的服務：UniBooks 讓二手教科書找到下一位主人，UniCou 讓點名、提問與作答回到同一堂課裡。',
     primary: '看看我們的產品',
     secondary: 'GitHub',
   },
   products: {
     title: '產品',
-    intro: '每個產品都有自己的網站與說明中心，使用方式、常見問題與條款都在那裡。',
+    intro: '兩個產品都已上線。點進產品頁看完整介紹，或在產品總覽把兩者並排比較。',
     all: '所有產品與比較',
     items: [
       {
@@ -190,7 +191,7 @@ export const zhTW: Content = {
     items: [
       {
         title: '教師與助教',
-        text: '在 unicou.app 登入後送出教師申請，通過就能開課。可以先用示範版看看一堂課怎麼進行；使用上的問題寄到 support@unicou.app。',
+        text: '在 unicou.app 登入後送出教師申請，通過就能開課。可以先用示範版看看一堂課怎麼進行，使用上的問題寫信到下面的信箱。',
         links: [
           { label: '試用示範版', href: 'https://unicou.app/about/demo/app/' },
           { label: '教師指南', href: 'https://unicou.app/about/guide/teachers' },
@@ -199,7 +200,7 @@ export const zhTW: Content = {
       },
       {
         title: '學校與系所',
-        text: '想在系所或學校推廣 UniBooks、UniCou，或討論合作方式，寄信到 support@cycleuni.com，寫下學校、單位與想做的事，我們會回信討論。',
+        text: '想在系所或學校推廣 UniBooks、UniCou，或討論合作方式，寫信到下面的信箱，寫下學校、單位與想做的事，我們會回信討論。',
         links: [{ label: 'support@cycleuni.com', href: 'mailto:support@cycleuni.com' }],
       },
     ],
@@ -215,8 +216,6 @@ export const zhTW: Content = {
   },
   contact: {
     title: '聯絡我們',
-    more: '所有聯絡方式',
-    intro: '有想法、有批評、有鼓勵，都歡迎告訴我們。帳號或產品使用上的問題，寄到該產品的信箱最快。',
     rows: [
       { label: 'CycleUni', text: 'support@cycleuni.com', href: 'mailto:support@cycleuni.com' },
       { label: 'UniBooks', text: 'support@unibooks.app', href: 'mailto:support@unibooks.app' },
@@ -226,7 +225,6 @@ export const zhTW: Content = {
   },
   closing: {
     title: '從下一學期的書與下一堂課開始。',
-    text: '找二手教科書到 UniBooks，課堂點名與作答到 UniCou。',
     links: [
       { label: '前往 UniBooks', href: 'https://unibooks.app/' },
       { label: '前往 UniCou', href: 'https://unicou.app/' },
@@ -248,13 +246,13 @@ export const en: Content = {
   hero: {
     eyebrow: 'CycleUni',
     title: 'Making books and classes on campus flow more smoothly.',
-    lead: 'CycleUni is built and run by a university student, making services for university students and teachers: UniBooks helps second-hand textbooks find their next owner, and UniCou brings attendance, questions and answers back into one class.',
+    lead: 'CycleUni makes services for university students and teachers: UniBooks helps second-hand textbooks find their next owner, and UniCou brings attendance, questions and answers back into one class.',
     primary: 'See our products',
     secondary: 'GitHub',
   },
   products: {
     title: 'Products',
-    intro: 'Each product has its own site and help centre, with guides, answers to common questions and its terms.',
+    intro: 'Both products are live. Open a product page for the full picture, or compare the two side by side.',
     all: 'All products, side by side',
     items: [
       {
@@ -346,7 +344,7 @@ export const en: Content = {
     items: [
       {
         title: 'Teachers and teaching assistants',
-        text: 'Sign in at unicou.app and send a teacher application; once it is approved you can create courses. Try the demo first to see how a class runs, and send questions to support@unicou.app.',
+        text: 'Sign in at unicou.app and send a teacher application; once it is approved you can create courses. Try the demo first to see how a class runs, and send questions to the address below.',
         links: [
           { label: 'Try the demo', href: 'https://unicou.app/about/demo/app/' },
           { label: 'Guide for teachers', href: 'https://unicou.app/about/en/guide/teachers' },
@@ -355,7 +353,7 @@ export const en: Content = {
       },
       {
         title: 'Schools and departments',
-        text: 'To introduce UniBooks or UniCou in your department or school, or to talk about working together, write to support@cycleuni.com with your school, your unit and what you have in mind, and we’ll reply.',
+        text: 'To introduce UniBooks or UniCou in your department or school, or to talk about working together, write to the address below with your school, your unit and what you have in mind, and we’ll reply.',
         links: [{ label: 'support@cycleuni.com', href: 'mailto:support@cycleuni.com' }],
       },
     ],
@@ -371,8 +369,6 @@ export const en: Content = {
   },
   contact: {
     title: 'Contact us',
-    more: 'All the ways to reach us',
-    intro: 'Ideas, criticism and encouragement are all welcome. For questions about an account or a product, that product’s address is the fastest way.',
     rows: [
       { label: 'CycleUni', text: 'support@cycleuni.com', href: 'mailto:support@cycleuni.com' },
       { label: 'UniBooks', text: 'support@unibooks.app', href: 'mailto:support@unibooks.app' },
@@ -382,7 +378,6 @@ export const en: Content = {
   },
   closing: {
     title: 'Start with next term’s books and your next class.',
-    text: 'Find second-hand textbooks on UniBooks, and run attendance and questions in class on UniCou.',
     links: [
       { label: 'Open UniBooks', href: 'https://unibooks.app/' },
       { label: 'Open UniCou', href: 'https://unicou.app/' },

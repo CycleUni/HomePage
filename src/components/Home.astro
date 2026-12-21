@@ -1,7 +1,9 @@
 ---
-// The home page body, the same for every language: hero, products, CycleUni account, how we work, data and security, for
-// schools and teachers, team, contact, and a closing band with a way into each product. Products, team and contact are short
-// summaries here; each links to its own page (/products/, /team/, /contact/), which has the detail.
+// The home page body, the same for every language: hero, products, CycleUni account, data and security, for schools and
+// teachers, team, and a closing band with a way into each product. Each thing is said once here: products and team are short
+// summaries that link to their own pages (/products/, /team/), which have the detail; "how we work" lives on the team page;
+// the contact addresses are in the footer of every page and on /contact/. Product cards keep two links, their page here and
+// the app; help centres and GitHub are on the product pages and in the footer.
 import Layout from "../layouts/Layout.astro";
 import Frame from "./Frame.astro";
 import { productPages } from "../i18n/products";
@@ -70,7 +72,6 @@ const pages = productPages[t.lang];
                   <span class:list={["status", { soon: !p.live }]}>{p.status}</span>
                 </div>
                 <p class="product-summary">{p.summary}</p>
-                <p class="product-body">{p.body}</p>
                 <ul class="points">
                   {p.points.map((pt) => (
                     <li>
@@ -81,9 +82,7 @@ const pages = productPages[t.lang];
                 </ul>
                 <p class="links">
                   <a href={p.page}>{p.more} <span aria-hidden="true">→</span></a>
-                  {p.links.map((l) => (
-                    <a href={l.href}>{l.label}</a>
-                  ))}
+                  <a href={p.links[0].href}>{p.links[0].label}</a>
                 </p>
                 <a class="shot-link" href={p.page} tabindex="-1" aria-hidden="true">
                   <Frame shot={pages[p.id as "unibooks" | "unicou"].shots[0]} />
@@ -115,21 +114,6 @@ const pages = productPages[t.lang];
     </div>
   </section>
 
-  <section class="section reveal" id="principles" aria-labelledby="principles-title">
-    <div class="column">
-      <div class="rule">
-        <h2 id="principles-title">{t.principles.title}</h2>
-        <ul class="principles">
-          {t.principles.items.map((p) => (
-            <li>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
 
   <section class="section reveal" id="security" aria-labelledby="security-title">
     <div class="column">
@@ -188,31 +172,12 @@ const pages = productPages[t.lang];
           <p class="name">{t.team.name}</p>
           <p class="role">{t.team.role}</p>
           <p>{t.team.bio}</p>
-          <p class="links"><a href={t.path + "team/"}>{t.team.more} <span aria-hidden="true">→</span></a><a href={t.team.github}>GitHub</a></p>
+          <p class="links"><a href={t.path + "team/"}>{t.team.more} <span aria-hidden="true">→</span></a><a href={t.path + "contact/"}>{t.contact.title}</a><a href={t.team.github}>GitHub</a></p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section reveal" id="contact" aria-labelledby="contact-title">
-    <div class="column">
-      <div class="rule">
-        <div>
-          <h2 id="contact-title">{t.contact.title}</h2>
-          <p class="intro">{t.contact.intro}</p>
-          <p class="links"><a href={t.path + "contact/"}>{t.contact.more} <span aria-hidden="true">→</span></a></p>
-        </div>
-        <dl class="contact">
-          {t.contact.rows.map((r) => (
-            <>
-              <dt>{r.label}</dt>
-              <dd><a href={r.href}>{r.text}</a></dd>
-            </>
-          ))}
-        </dl>
-      </div>
-    </div>
-  </section>
 
   <!-- The closing band: the page's one ink-ground block, so the page ends on purpose and not on the contact list. -->
   <section class="closing reveal" aria-labelledby="closing-title">
@@ -221,7 +186,6 @@ const pages = productPages[t.lang];
       <img class="closing-mark theme-light" src="/brand/cycleuni-icon-transparent-dark.svg" alt="" width="56" height="56" />
       <img class="closing-mark theme-dark" src="/brand/cycleuni-icon-transparent-light.svg" alt="" width="56" height="56" />
       <h2 id="closing-title">{t.closing.title}</h2>
-      <p>{t.closing.text}</p>
       <div class="actions">
         {t.closing.links.map((l, i) => (
           <a class:list={["button", { secondary: i > 0 }]} href={l.href}>{l.label} <span class="arrow" aria-hidden="true">→</span></a>
