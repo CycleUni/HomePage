@@ -1,6 +1,7 @@
 // The brand assets page (/brand/, /en/brand/) and the zip of the same files (/brand/cycleuni-brand-kit.zip). Every file is a
 // copy, unchanged, of a file in one of CycleUni's own repositories; nothing here is drawn for this site:
-//   public/brand/kit/cycleuni/  CycleUni/CycleUni-logo (all seven SVGs; colours and type from its README)
+//   public/brand/kit/cycleuni/  CycleUni/CycleUni-logo, the four no-background SVGs (the owner chose not to publish the three
+//                               with a background); colours and type from its README
 //   public/brand/kit/unibooks/  CycleUni/UniBooks client/public/icons/logo-mark.svg, logo-mark-dark.svg, wordmark.svg
 //   public/brand/kit/unicou/    CycleUni/UniCou-About docs/public/app-icon.svg, app-icon-dark.svg, mark.svg, mark-dark.svg
 // When a source file changes, copy it again. The cropped copies in public/brand/ (header, favicon) are separate and stay as they are.
@@ -38,11 +39,8 @@ export const brandGroups: BrandGroup[] = [
     files: [
       { file: `${kit}cycleuni/cycleuni-wordmark-transparent-light.svg`, ground: 'light', shape: 'wide', label: { 'zh-TW': '圖示＋字樣，無底色，淺色背景用', en: 'Icon and wordmark, no background, for light grounds' } },
       { file: `${kit}cycleuni/cycleuni-wordmark-transparent-dark.svg`, ground: 'dark', shape: 'wide', label: { 'zh-TW': '圖示＋字樣，無底色，深色背景用', en: 'Icon and wordmark, no background, for dark grounds' } },
-      { file: `${kit}cycleuni/cycleuni-wordmark-dark.svg`, ground: 'own', shape: 'wide', label: { 'zh-TW': '圖示＋字樣，深藍底', en: 'Icon and wordmark on navy' } },
       { file: `${kit}cycleuni/cycleuni-icon-transparent-light.svg`, ground: 'light', shape: 'square', label: { 'zh-TW': '圖示，無底色，淺色背景用', en: 'Icon, no background, for light grounds' } },
       { file: `${kit}cycleuni/cycleuni-icon-transparent-dark.svg`, ground: 'dark', shape: 'square', label: { 'zh-TW': '圖示，無底色，深色背景用', en: 'Icon, no background, for dark grounds' } },
-      { file: `${kit}cycleuni/cycleuni-icon.svg`, ground: 'own', shape: 'square', label: { 'zh-TW': '圖示，米白底', en: 'Icon on off-white' } },
-      { file: `${kit}cycleuni/cycleuni-icon-dark.svg`, ground: 'own', shape: 'square', label: { 'zh-TW': '圖示，深藍底', en: 'Icon on navy' } },
     ],
   },
   {
@@ -137,7 +135,7 @@ export const brandText: Record<Lang, BrandText> = {
       '請直接使用原始檔案，不要改顏色、拉長壓扁、旋轉或重新排列圖示與字樣。',
       '不要加上陰影、外框、漸層或其他特效。',
       '標誌四周留出足夠的空白，不要和其他圖案或文字擠在一起。',
-      '背景太花或對比不夠時，改用有底色的版本。',
+      '背景太花或對比不夠時，請把標誌放在純色的米白或深藍底上。',
       '介紹 UniBooks 或 UniCou 時，請使用該產品自己的標誌。',
     ],
     contactTitle: '需要其他格式',
@@ -182,7 +180,7 @@ export const brandText: Record<Lang, BrandText> = {
       'Use the files as they are: don’t recolour, stretch, squash or rotate them, or rearrange the icon and the wordmark.',
       'Don’t add shadows, outlines, gradients or other effects.',
       'Leave clear space around the logo, away from other images and text.',
-      'On a busy or low-contrast background, use a version with its own background.',
+      'On a busy or low-contrast background, place the logo on plain off-white or navy.',
       'When you present UniBooks or UniCou, use that product’s own logo.',
     ],
     contactTitle: 'Need another format?',
