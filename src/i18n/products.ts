@@ -45,7 +45,8 @@ const UNIBOOKS_DESKTOP = { src: '/shots/unibooks-desktop.webp', width: 1280, hei
 const UNICOU_DESKTOP = { src: '/shots/unicou-desktop.webp', width: 1280, height: 640, frame: 'browser' as const, address: 'unicou.app' };
 // schema.org application types and categories (https://schema.org/SoftwareApplication); operatingSystem as in `platforms`.
 const UNIBOOKS_SCHEMA = { type: 'WebApplication' as const, category: 'ShoppingApplication', operatingSystem: 'Web' };
-const UNICOU_SCHEMA = { type: 'SoftwareApplication' as const, category: 'EducationalApplication', operatingSystem: 'iOS, Android, Web' };
+// UniCou's iOS and Android apps are not in the App Store or Google Play yet (checked 2026-12-20): list them here once they are.
+const UNICOU_SCHEMA = { type: 'WebApplication' as const, category: 'EducationalApplication', operatingSystem: 'Web' };
 const phone = (name: string, alt: string): Shot => ({ src: `/shots/unicou-${name}.webp`, width: 600, height: 1298, alt, frame: 'phone' });
 
 export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPage>> = {
@@ -100,17 +101,17 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       icon: '/products/unicou.svg',
       iconDark: '/products/unicou-dark.svg',
       title: 'UniCou｜大專院校的課堂即時互動平台 | CycleUni',
-      description: 'UniCou 是大專院校的課堂即時互動平台：點名簽到、即時作答、考試與作業、成績匯出在同一門課裡完成，提供 iOS、Android 與網頁版。',
+      description: 'UniCou 是大專院校的課堂即時互動平台：點名簽到、即時作答、考試與作業、成績匯出在同一門課裡完成，目前提供網頁版，iOS 與 Android App 準備上架中。',
       eyebrow: 'CycleUni 產品',
       headline: '一堂課需要的點名、提問與作答，都在同一個地方。',
-      lead: 'UniCou 是給大專院校課堂使用的互動教學平台。教師開課、匯入名單後，每一堂課的點名與作答紀錄都累積在同一門課裡，期末一次匯出；學生打開 App，看到的就是今天這堂課現在要做的事。',
+      lead: 'UniCou 是給大專院校課堂使用的互動教學平台。教師開課、匯入名單後，每一堂課的點名與作答紀錄都累積在同一門課裡，期末一次匯出；學生打開 UniCou，看到的就是今天這堂課現在要做的事。',
       audienceTitle: '給誰用',
       audience: '大專院校的教師、助教與學生。教師匯入名單時，學生用名單上的 Email 登入就會自動進入課程。',
       shots: [
         { ...UNICOU_DESKTOP, alt: 'UniCou 網頁版的今天頁：待辦作業與最新公告' },
-        phone('home', 'UniCou App 的今天頁：今天的課、待辦與公告'),
-        phone('courses', 'UniCou App 的課程頁：第一次開課的三個步驟'),
-        phone('timetable', 'UniCou App 的週課表'),
+        phone('home', 'UniCou 手機畫面的今天頁：今天的課、待辦與公告'),
+        phone('courses', 'UniCou 手機畫面的課程頁：第一次開課的三個步驟'),
+        phone('timetable', 'UniCou 手機畫面的週課表'),
       ],
       shotsNote: '畫面取自 UniCou 的示範版，課程與人名都是範例資料。',
       featuresTitle: '功能',
@@ -132,7 +133,7 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
         { title: '匯出', text: '課後匯出出缺席、作答與成績' },
       ],
       platformsTitle: '平台',
-      platforms: ['iOS', 'Android', '網頁版 unicou.app'],
+      platforms: ['網頁版 unicou.app', 'iOS 與 Android App 準備上架中'],
       schema: UNICOU_SCHEMA,
       linksTitle: '開始使用',
       links: [
@@ -197,17 +198,17 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       icon: '/products/unicou.svg',
       iconDark: '/products/unicou-dark.svg',
       title: 'UniCou | Live class interaction for universities | CycleUni',
-      description: 'UniCou is a live class interaction platform for universities: attendance, live questions, exams, homework and grade export in one course, on iOS, Android and the web.',
+      description: 'UniCou is a live class interaction platform for universities: attendance, live questions, exams, homework and grade export in one course. It runs on the web today, with iOS and Android apps on the way.',
       eyebrow: 'A CycleUni product',
       headline: 'Attendance, questions and answers for a class, all in one place.',
-      lead: 'UniCou is an interactive teaching platform for university classes. Once a teacher creates a course and imports the class list, every class adds its attendance and answers to the same course, ready to export at the end of term. Students open the app and see what today’s class needs from them right now.',
+      lead: 'UniCou is an interactive teaching platform for university classes. Once a teacher creates a course and imports the class list, every class adds its attendance and answers to the same course, ready to export at the end of term. Students open UniCou and see what today’s class needs from them right now.',
       audienceTitle: 'Who it’s for',
       audience: 'University teachers, teaching assistants and students. When a teacher imports the class list, students who sign in with the email on the list join the course automatically.',
       shots: [
         { ...UNICOU_DESKTOP, alt: 'UniCou on the web, the Today page: assignments due and latest announcements' },
-        phone('home', 'The UniCou app’s Today page: today’s classes, assignments and announcements'),
-        phone('courses', 'The UniCou app’s courses page: three steps for a first course'),
-        phone('timetable', 'The UniCou app’s weekly timetable'),
+        phone('home', 'UniCou on a phone, the Today page: today’s classes, assignments and announcements'),
+        phone('courses', 'UniCou on a phone, the courses page: three steps for a first course'),
+        phone('timetable', 'UniCou on a phone, the weekly timetable'),
       ],
       shotsNote: 'Screens from UniCou’s demo, with a sample course and sample names, in Chinese.',
       featuresTitle: 'Features',
@@ -229,7 +230,7 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
         { title: 'Export', text: 'Attendance, answers and grades after class' },
       ],
       platformsTitle: 'Platforms',
-      platforms: ['iOS', 'Android', 'The web at unicou.app'],
+      platforms: ['The web at unicou.app', 'iOS and Android apps on the way'],
       schema: UNICOU_SCHEMA,
       linksTitle: 'Get started',
       links: [

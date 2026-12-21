@@ -1,5 +1,6 @@
 ---
-// The home page body, the same for every language: hero, products, CycleUni account, how we work, team, contact.
+// The home page body, the same for every language: hero, products, CycleUni account, how we work, data and security, for
+// schools and teachers, team, contact.
 import Layout from "../layouts/Layout.astro";
 import Frame from "./Frame.astro";
 import { productPages } from "../i18n/products";
@@ -121,6 +122,52 @@ const pages = productPages[t.lang];
             <li>
               <h3>{p.title}</h3>
               <p>{p.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="security" aria-labelledby="security-title">
+    <div class="column">
+      <div class="rule">
+        <div>
+          <h2 id="security-title">{t.security.title}</h2>
+          <p class="intro">{t.security.intro}</p>
+        </div>
+        <div>
+          <ul class="features">
+            {t.security.items.map((s) => (
+              <li>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="links">
+            <span class="links-label">{t.security.linksLabel}</span>
+            {t.security.links.map((l) => <a href={l.href}>{l.label}</a>)}
+          </p>
+          <p class="note">{t.security.note}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="schools" aria-labelledby="schools-title">
+    <div class="column">
+      <div class="rule">
+        <div>
+          <h2 id="schools-title">{t.schools.title}</h2>
+          <p class="intro">{t.schools.intro}</p>
+        </div>
+        <ul class="features">
+          {t.schools.items.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <p class="links">{s.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
             </li>
           ))}
         </ul>
