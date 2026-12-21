@@ -56,6 +56,11 @@ export interface Content {
     /** Footer links to the home page's sections for schools and for data and security. */
     schools: string;
     security: string;
+    /** The milestones page and the brand assets page. */
+    changelog: string;
+    changelogHref: string;
+    brand: string;
+    brandHref: string;
     contact: string;
     terms: string;
     termsHref: string;
@@ -208,7 +213,7 @@ export const zhTW: Content = {
       { label: 'GitHub', text: 'github.com/CycleUni', href: GITHUB },
     ],
   },
-  footer: { label: '頁尾', tagline: '給大學校園的軟體', copyright: '© 2026 CycleUni', overview: '產品介紹', company: 'CycleUni', schools: '給學校與教師', security: '資料與安全', contact: '聯絡我們', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
+  footer: { label: '頁尾', tagline: '給大學校園的軟體', copyright: '© 2026 CycleUni', overview: '產品介紹', company: 'CycleUni', schools: '給學校與教師', security: '資料與安全', changelog: '更新紀錄', changelogHref: '/changelog/', brand: '品牌素材', brandHref: '/brand/', contact: '聯絡我們', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
   notFound: { title: '找不到這個頁面', text: '這個網址沒有內容，可能已經移除或打錯了。', home: '回到首頁' },
 };
 
@@ -353,6 +358,6 @@ export const en: Content = {
       { label: 'GitHub', text: 'github.com/CycleUni', href: GITHUB },
     ],
   },
-  footer: { label: 'Footer', tagline: 'Software for university campuses', copyright: '© 2026 CycleUni', overview: 'Overview', company: 'CycleUni', schools: 'For schools and teachers', security: 'Data and security', contact: 'Contact us', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
+  footer: { label: 'Footer', tagline: 'Software for university campuses', copyright: '© 2026 CycleUni', overview: 'Overview', company: 'CycleUni', schools: 'For schools and teachers', security: 'Data and security', changelog: 'Milestones', changelogHref: '/en/changelog/', brand: 'Brand assets', brandHref: '/en/brand/', contact: 'Contact us', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
   notFound: { title: 'Page not found', text: 'There is nothing at this address. It may have moved, or there may be a typo.', home: 'Back to the home page' },
 };
