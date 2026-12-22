@@ -36,8 +36,8 @@ export interface Content {
   skip: string;
   ogAlt: string;
   nav: { products: string; account: string; team: string; contact: string; menu: string; crumbs: string; theme: string; other: string; otherLabel: string; otherPath: string; otherLang: string };
-  /** actions: the hero's two buttons, named by what you came to do; each opens that product's page. */
-  hero: { eyebrow: string; title: string; lead: string; actions: { label: string; href: string }[] };
+  /** primary: the hero's one button, down to the products. Not one button per product: the hero must hold when there are more. */
+  hero: { eyebrow: string; title: string; lead: string; primary: string };
   /** all, faq: the links to the products overview (/products/) and the questions page (/faq/). */
   products: { title: string; intro: string; all: string; faq: string; items: Product[] };
   account: { title: string; intro: string; methodsLabel: string; methods: string[]; button: string; note: string };
@@ -96,10 +96,7 @@ export const zhTW: Content = {
     eyebrow: 'CycleUni 易校網',
     title: '讓校園裡的書與課，流通得更順。',
     lead: 'CycleUni 做給大專院校師生使用的服務：UniBooks 讓二手教科書找到下一位主人，UniCou 讓點名、提問與作答回到同一堂課裡。',
-    actions: [
-      { label: '找二手教科書', href: '/unibooks/' },
-      { label: '用在課堂上', href: '/unicou/' },
-    ],
+    primary: '看看我們的產品',
   },
   products: {
     title: '產品',
@@ -234,10 +231,7 @@ export const en: Content = {
     eyebrow: 'CycleUni',
     title: 'Making books and classes on campus flow more smoothly.',
     lead: 'CycleUni makes services for university students and teachers: UniBooks helps second-hand textbooks find their next owner, and UniCou brings attendance, questions and answers back into one class.',
-    actions: [
-      { label: 'Find a textbook', href: '/en/unibooks/' },
-      { label: 'Use it in class', href: '/en/unicou/' },
-    ],
+    primary: 'See our products',
   },
   products: {
     title: 'Products',

@@ -1,12 +1,12 @@
 ---
-// The home page body, the same for every language: hero (one button and one real screen per product), products, CycleUni
-// account, data and security, team, and a closing band with a way into each product. Visitors are sorted by what they came to
-// do, not by who they are: how to begin with a product (and UniCou's demo and teacher application) is in its row, and working
-// with schools is on /contact/#schools. Each thing is said once here: products and team are short summaries that link to their
-// own pages (/products/, /team/), which have the detail; "how we work" lives on the team page; the contact addresses are in
-// the footer of every page and on /contact/. The layout changes from section to section on purpose: large screens for the
-// products, three columns for data and security, title beside text for the account and the team. Help centres and GitHub are
-// on the product pages and in the footer.
+// The home page body, the same for every language: hero (one button down to the products, beside a real screen of each),
+// products, CycleUni account, data and security, team, and a closing band with a way into each product. Nobody is asked who
+// they are: how to begin with a product (and UniCou's demo and teacher application) is in its row, and working with schools is
+// on /contact/#schools. Each thing is said once here: products and team are short summaries that link to their own pages
+// (/products/, /team/), which have the detail; "how we work" lives on the team page; the contact addresses are in the footer of
+// every page and on /contact/. The layout changes from section to section on purpose: large screens for the products, three
+// columns for data and security, title beside text for the account and the team. Help centres and GitHub are on the product
+// pages and in the footer.
 import Layout from "../layouts/Layout.astro";
 import Frame from "./Frame.astro";
 import { productPages } from "../i18n/products";
@@ -27,9 +27,7 @@ const pages = productPages[t.lang];
       <h1 id="hero-title">{phrases(t.hero.title).map((x) => <span class="phrase">{x}</span>)}</h1>
       <p class="lead">{t.hero.lead}</p>
       <div class="actions">
-        {t.hero.actions.map((a, i) => (
-          <a class:list={["button", { secondary: i > 0 }]} href={a.href}>{a.label} <span class="arrow" aria-hidden="true">→</span></a>
-        ))}
+        <a class="button" href="#products">{t.hero.primary} <span class="arrow is-down" aria-hidden="true">↓</span></a>
       </div>
     </div>
     <!-- UniBooks with UniCou's projector mode over its corner, and behind them, small, the cycle of books and classes going
