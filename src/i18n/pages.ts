@@ -1,4 +1,5 @@
-// The words of the products overview (/products/), team (/team/) and contact (/contact/) pages, with their /en/ versions.
+// The words of the products overview (/products/), team (/team/), contact (/contact/) and questions (/faq/) pages, with their
+// /en/ versions.
 // The home page keeps a short summary of each and links here. Facts come from the products' own about pages and FAQs
 // (CycleUni/UniBooks-About and CycleUni/UniCou-About docs/us.md, team.md, faq.md), the products' pages on this site
 // (products.ts) and the owner's own words: the team is one university student (「目前由一位大學生開發與營運」), never
@@ -90,6 +91,21 @@ export interface ContactPageText {
   more: (Point & { link: Link })[];
 }
 
+export interface FaqPageText {
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  lead: string;
+  back: string;
+  /** One group per audience. Answers stay to what someone needs before starting; how-to questions belong to the products'
+   * help centres. Each answer's source is in the comment above it. */
+  groups: { title: string; items: { q: string; a: string; links?: Link[] }[] }[];
+  moreTitle: string;
+  moreText: string;
+  more: Link[];
+}
+
 export const productsPage: Record<Lang, ProductsPageText> = {
   'zh-TW': {
     title: '產品｜CycleUni 易校網',
@@ -118,7 +134,7 @@ export const productsPage: Record<Lang, ProductsPageText> = {
     accountLink: { label: '前往帳號中心', href: '/account' },
     nextTitle: '接下來',
     next: [
-      { title: '學校與教師', text: '想在課堂上用 UniCou，或在系所推廣 UniBooks，看看怎麼開始。', link: { label: '給學校與教師', href: '/#schools' } },
+      { title: '學校與教師', text: '想在課堂上用 UniCou，或在系所推廣 UniBooks，看看怎麼開始。', link: { label: '給學校與教師', href: '/#teachers' } },
       { title: '資料與安全', text: '我們拿哪些資料、怎麼保護，摘自公開的隱私權聲明。', link: { label: '資料與安全', href: '/#security' } },
       { title: '一路走來', text: '產品從開始開發到上線的重要時刻。', link: { label: '更新紀錄', href: '/changelog/' } },
     ],
@@ -150,7 +166,7 @@ export const productsPage: Record<Lang, ProductsPageText> = {
     accountLink: { label: 'Open your account', href: '/account' },
     nextTitle: 'Next',
     next: [
-      { title: 'Schools and teachers', text: 'How to start with UniCou in your classes, or bring UniBooks to your department.', link: { label: 'For schools and teachers', href: '/en/#schools' } },
+      { title: 'Schools and teachers', text: 'How to start with UniCou in your classes, or bring UniBooks to your department.', link: { label: 'For schools and teachers', href: '/en/#teachers' } },
       { title: 'Data and security', text: 'What data we collect and how we protect it, from our published privacy policies.', link: { label: 'Data and security', href: '/en/#security' } },
       { title: 'How we got here', text: 'The main moments, from the first line of code to going live.', link: { label: 'Milestones', href: '/en/changelog/' } },
     ],
@@ -279,7 +295,7 @@ export const contactPage: Record<Lang, ContactPageText> = {
     ],
     schoolsTitle: '學校與系所合作',
     schoolsText: '想在系所或學校推廣 UniBooks、UniCou，或討論合作方式，寄信到 support@cycleuni.com，寫下學校、單位與想做的事，我們會回信討論。教師想先自己試試，可以在 unicou.app 登入後送出教師申請。',
-    schoolsLink: { label: '給學校與教師', href: '/#schools' },
+    schoolsLink: { label: '給學校與教師', href: '/#teachers' },
     privacyTitle: '個人資料',
     privacyText: '想查閱、更正或刪除你的個人資料，寄信到 support@cycleuni.com；UniBooks 與 UniCou 的資料，寄到各自的客服信箱最快。我們怎麼處理你的資料，寫在各自的隱私權聲明裡。',
     tipsTitle: '寫信時附上',
@@ -291,6 +307,7 @@ export const contactPage: Record<Lang, ContactPageText> = {
     ],
     moreTitle: '其他管道',
     more: [
+      { title: '常見問題', text: '費用、帳號、教師申請與資料存放，先看看有沒有你要的答案。', link: { label: '常見問題', href: '/faq/' } },
       { title: 'GitHub', text: 'UniBooks 與 UniCou 的原始碼都在 CycleUni 的 GitHub 上，任何人都可以檢視。', link: { label: 'github.com/CycleUni', href: 'https://github.com/CycleUni' } },
       { title: '品牌素材', text: '要在文章或簡報裡介紹 CycleUni 或我們的產品，標誌可以在品牌素材頁下載。', link: { label: '品牌素材', href: '/brand/' } },
     ],
@@ -337,7 +354,7 @@ export const contactPage: Record<Lang, ContactPageText> = {
     ],
     schoolsTitle: 'Schools and departments',
     schoolsText: 'To introduce UniBooks or UniCou in your department or school, or to talk about working together, write to support@cycleuni.com with your school, your unit and what you have in mind, and we’ll reply. Teachers who want to try it first can sign in at unicou.app and send a teacher application.',
-    schoolsLink: { label: 'For schools and teachers', href: '/en/#schools' },
+    schoolsLink: { label: 'For schools and teachers', href: '/en/#teachers' },
     privacyTitle: 'Personal data',
     privacyText: 'To see, correct or delete your personal data, write to support@cycleuni.com. For data in UniBooks or UniCou, that product’s support address is the fastest way. How we handle your data is set out in each privacy policy.',
     tipsTitle: 'What to include',
@@ -349,8 +366,116 @@ export const contactPage: Record<Lang, ContactPageText> = {
     ],
     moreTitle: 'Elsewhere',
     more: [
+      { title: 'Common questions', text: 'Cost, accounts, teacher applications and where data is kept: your answer may already be there.', link: { label: 'Common questions', href: '/en/faq/' } },
       { title: 'GitHub', text: 'The source code of UniBooks and UniCou is on CycleUni’s GitHub for anyone to read.', link: { label: 'github.com/CycleUni', href: 'https://github.com/CycleUni' } },
       { title: 'Brand assets', text: 'To present CycleUni or our products in an article or a talk, download the logos from the brand assets page.', link: { label: 'Brand assets', href: '/en/brand/' } },
+    ],
+  },
+};
+
+export const faqPage: Record<Lang, FaqPageText> = {
+  'zh-TW': {
+    title: '常見問題｜CycleUni 易校網',
+    description: 'UniBooks 與 UniCou 要不要付費、要不要下載 App、教師怎麼申請開課、資料存放在哪裡、怎麼刪除帳號，開始使用之前的常見問題。',
+    eyebrow: '常見問題',
+    headline: '開始使用之前，先看這幾題。',
+    lead: '費用、帳號、教師申請與資料存放，答案都在這裡。操作步驟寫在各產品的說明中心。',
+    back: '回到 CycleUni',
+    groups: [
+      {
+        title: '一般',
+        items: [
+          // UniBooks-About faq.md 2; UniCou-About faq.md 2
+          { q: '要付費嗎？', a: 'UniBooks 的校園面交不收上架費與手續費，也不向買賣雙方抽成。UniCou 目前教師與學生都可以免費使用。' },
+          // products.ts platforms; UniCou store status as in docs/tone.md
+          { q: '要下載 App 嗎？', a: '不用。兩個產品都是網頁版，用手機或電腦的瀏覽器打開就能使用。UniBooks 可以加到手機主畫面；UniCou 的 iOS 與 Android App 準備上架中。', links: [{ label: '比較兩個產品', href: '/products/' }] },
+          // content.ts account.note
+          { q: 'UniBooks 和 UniCou 用同一個帳號嗎？', a: '目前還是分開的。UniCou 用 CycleUni 帳號登入，UniBooks 用自己的帳號；UniBooks 改用 CycleUni 帳號的整合還在進行中。' },
+        ],
+      },
+      {
+        title: '學生',
+        items: [
+          // UniBooks-About faq.md 3, 6, 7
+          { q: '沒有校園信箱，可以用 UniBooks 嗎？', a: '可以瀏覽和搜尋，不用登入；任何信箱也都能註冊。刊登、下單與聊天前要驗證 .edu.tw 校園信箱，之後每兩年重新驗證一次。', links: [{ label: 'UniBooks 新手上路', href: 'https://unibooks.app/about/guide/getting-started' }] },
+          // UniCou-About guide/getting-started.md, guide/courses.md
+          { q: '登入 UniCou，怎麼沒看到課程？', a: '老師匯入名單時用的是某一個 Email，用那個 Email 登入，課程就會出現。名單的邀請保留 14 天；過期後可以請老師重新加入，或輸入老師提供的 6 碼加課碼。', links: [{ label: '加入課程', href: 'https://unicou.app/about/guide/courses' }] },
+        ],
+      },
+      {
+        title: '教師與助教',
+        items: [
+          // UniCou-About guide/teachers.md 成為教師帳號
+          { q: '怎麼在 UniCou 開課？', a: '登入後到「帳號」→「個人資料」點「成為教師」，選擇任教學校再送出申請，通過就能建立課程。審核期間，帳號仍可以用學生身分加課與作答。', links: [{ label: '教師指南', href: 'https://unicou.app/about/guide/teachers' }] },
+          // UniCou-About faq.md 16, guide/teacher/course.md 3
+          { q: '學生要先註冊嗎？', a: '不用。你匯入修課名單後，學生用名單上的 Email 登入就會進入課程。也可以在課堂上投影加課碼，讓學生自己加入。', links: [{ label: '名單與分組', href: 'https://unicou.app/about/guide/teacher/roster' }] },
+          // UniCou-About privacy.md 2.4, faq.md 10
+          { q: 'GPS 點名會一直讀取學生的位置嗎？', a: '不會。教師開啟 GPS 點名時，只在學生按下簽到的那一刻讀取一次位置，30 天後自動刪除。', links: [{ label: 'UniCou 隱私權聲明', href: 'https://unicou.app/about/privacy' }] },
+        ],
+      },
+      {
+        title: '帳號與資料',
+        items: [
+          // The three privacy statements, 利用地區
+          { q: '資料存放在哪裡？', a: '存放在 Cloudflare 等服務供應商的系統中，可能位於台灣境內或境外。每個服務用了哪些供應商，列在各自的隱私權聲明裡。', links: [{ label: '資料與安全', href: '/#security' }] },
+          // UniBooks-About privacy.md; UniCou-About privacy.md 7; About privacy.md 7
+          { q: '怎麼刪除帳號？', a: 'UniBooks 在「帳號設定」裡刪除，UniCou 在「個人設定」裡刪除，CycleUni 帳號在帳號中心刪除。UniCou 課程中的作答與出缺席紀錄會留給教師作為成績依據，顯示為「已刪除的使用者」。', links: [{ label: '帳號中心', href: '/account' }] },
+        ],
+      },
+    ],
+    moreTitle: '找其他答案',
+    moreText: '說明中心有各功能的操作步驟；想直接問我們，聯絡頁列出了每個產品的信箱。',
+    more: [
+      { label: 'UniBooks 說明中心', href: 'https://unibooks.app/about/' },
+      { label: 'UniCou 說明中心', href: 'https://unicou.app/about/' },
+      { label: '聯絡我們', href: '/contact/' },
+    ],
+  },
+  en: {
+    title: 'Common questions | CycleUni',
+    description: 'What UniBooks and UniCou cost, whether you need an app, how teachers apply to open a course, where data is kept and how to delete an account.',
+    eyebrow: 'Common questions',
+    headline: 'A few answers before you start.',
+    lead: 'Cost, accounts, teacher applications and where data is kept are all here. Step-by-step guides are in each product’s help centre.',
+    back: 'Back to CycleUni',
+    groups: [
+      {
+        title: 'General',
+        items: [
+          { q: 'Does it cost anything?', a: 'Meet-ups on campus through UniBooks have no listing fee, no transaction fee and no commission from buyers or sellers. UniCou is free for teachers and students for now.' },
+          { q: 'Do I need to download an app?', a: 'No. Both products run on the web, in the browser on your phone or computer. You can add UniBooks to your phone’s home screen, and UniCou’s iOS and Android apps are being prepared for the app stores.', links: [{ label: 'Compare the two products', href: '/en/products/' }] },
+          { q: 'Do UniBooks and UniCou share one account?', a: 'Not yet. UniCou signs in with a CycleUni account and UniBooks has its own accounts; moving UniBooks to the CycleUni account is still in progress.' },
+        ],
+      },
+      {
+        title: 'Students',
+        items: [
+          { q: 'Can I use UniBooks without a school email?', a: 'You can browse and search without signing in, and any email works for an account. Before you list, order or chat, you verify a .edu.tw school email, and again every two years.', links: [{ label: 'Getting started with UniBooks', href: 'https://unibooks.app/about/en/guide/getting-started' }] },
+          { q: 'I’ve signed in to UniCou. Where is my course?', a: 'Your teacher’s class list has one particular email for you; sign in with that one and the course appears. The invitation stays open for 14 days. After that, ask your teacher to add you again, or enter the 6-character join code they give you.', links: [{ label: 'Joining a course', href: 'https://unicou.app/about/en/guide/courses' }] },
+        ],
+      },
+      {
+        title: 'Teachers and teaching assistants',
+        items: [
+          { q: 'How do I open a course on UniCou?', a: 'Sign in, go to “Account” → “Profile”, tap “Become a teacher”, choose your school and send the application. Once it’s approved you can create courses. While it’s under review, the account works as a student account.', links: [{ label: 'Guide for teachers', href: 'https://unicou.app/about/en/guide/teachers' }] },
+          { q: 'Do students need to sign up first?', a: 'No. Once you import the class list, students who sign in with the email on it go straight into the course. You can also project a join code in class and let students add themselves.', links: [{ label: 'Class list and groups', href: 'https://unicou.app/about/en/guide/teacher/roster' }] },
+          { q: 'Does GPS attendance keep reading students’ location?', a: 'No. When the teacher turns on GPS attendance, location is read once, at the moment a student taps “Check in”, and deleted automatically after 30 days.', links: [{ label: 'UniCou Privacy Policy', href: 'https://unicou.app/about/en/privacy' }] },
+        ],
+      },
+      {
+        title: 'Accounts and data',
+        items: [
+          { q: 'Where is data kept?', a: 'On the systems of Cloudflare and other service providers, which may be inside or outside Taiwan. Each service’s privacy policy lists the providers it uses.', links: [{ label: 'Data and security', href: '/en/#security' }] },
+          { q: 'How do I delete my account?', a: 'UniBooks accounts are deleted in “Account settings”, UniCou accounts under “Account”, and CycleUni accounts in the account centre. Answers and attendance in a UniCou course stay with the teacher as the basis for grades, shown as “Deleted user”.', links: [{ label: 'Account centre', href: '/account' }] },
+        ],
+      },
+    ],
+    moreTitle: 'More answers',
+    moreText: 'The help centres have step-by-step guides for each feature. To ask us directly, the contact page lists each product’s address.',
+    more: [
+      { label: 'UniBooks help centre', href: 'https://unibooks.app/about/en/' },
+      { label: 'UniCou help centre', href: 'https://unicou.app/about/en/' },
+      { label: 'Contact us', href: '/en/contact/' },
     ],
   },
 };

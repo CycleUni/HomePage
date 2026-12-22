@@ -62,9 +62,9 @@ export function productGraph(lang: Lang, p: ProductPage, pagePath: string, homeP
   return [app, breadcrumb];
 }
 
-/** A page about CycleUni itself (products overview, team, contact): the page, what it is about, and its place under the home
- * page. Only its title and description, which the page shows. */
-export function pageGraph(type: 'CollectionPage' | 'AboutPage' | 'ContactPage', name: string, description: string, pagePath: string, homePath: string, crumb: string, lang: Lang): object[] {
+/** A page about CycleUni itself (products overview, team, contact, questions): the page, what it is about, and its place under the home
+ * page. Only its title and description, which the page shows, and for the questions page the same questions and answers. */
+export function pageGraph(type: 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'FAQPage', name: string, description: string, pagePath: string, homePath: string, crumb: string, lang: Lang, questions: { q: string; a: string }[] = []): object[] {
   const pageUrl = SITE + pagePath;
   const page = {
     '@type': type,
@@ -75,6 +75,7 @@ export function pageGraph(type: 'CollectionPage' | 'AboutPage' | 'ContactPage', 
     inLanguage: lang,
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': ORG_ID },
+    ...(questions.length > 0 && { mainEntity: questions.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
   };
   const breadcrumb = {
     '@type': 'BreadcrumbList',

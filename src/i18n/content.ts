@@ -34,7 +34,8 @@ export interface Content {
   skip: string;
   ogAlt: string;
   nav: { products: string; account: string; team: string; contact: string; menu: string; theme: string; other: string; otherLabel: string; otherPath: string; otherLang: string };
-  hero: { eyebrow: string; title: string; lead: string; primary: string; secondary: string };
+  /** entries: the label in front of the hero's three ways in, one per audience (start.items below). */
+  hero: { eyebrow: string; title: string; lead: string; primary: string; entries: string };
   /** all: the link to the products overview page (/products/). */
   products: { title: string; intro: string; all: string; items: Product[] };
   account: { title: string; intro: string; methodsLabel: string; methods: string[]; button: string; note: string };
@@ -43,8 +44,9 @@ export interface Content {
   /** Data and security: only facts the published privacy statements (cycleuni.com/about/privacy, unibooks.app/about/privacy,
    * unicou.app/about/privacy) state. Change those first, then here. */
   security: { title: string; intro: string; items: Point[]; linksLabel: string; links: { label: string; href: string }[]; note: string };
-  /** For schools and teachers: who to write to. No partners, prices or plans that are not real. */
-  schools: { title: string; intro: string; items: (Point & { links: { label: string; href: string }[] })[] };
+  /** Where to start, by who you are: students, teachers, schools. id is the item's anchor (/#students), linked from the hero,
+   * the footer and other pages. No partners, prices or plans that are not real. */
+  start: { title: string; intro: string; faq: string; items: (Point & { id: 'students' | 'teachers' | 'schools'; links: { label: string; href: string }[] })[] };
   /** more: the link to the team page (/team/). */
   team: { title: string; intro: string; name: string; role: string; bio: string; github: string; more: string };
   /** The support addresses, listed in the footer of every page. title also labels the home page's link to /contact/. */
@@ -59,7 +61,8 @@ export interface Content {
     /** The link to a product's page on this site. */
     overview: string;
     company: string;
-    /** Footer links to the home page's sections for schools and for data and security. */
+    /** The questions page (/faq/), and the home page's parts for teachers and schools and for data and security. */
+    faq: string;
     schools: string;
     security: string;
     /** The milestones page and the brand assets page. */
@@ -95,7 +98,7 @@ export const zhTW: Content = {
     title: '讓校園裡的書與課，流通得更順。',
     lead: 'CycleUni 做給大專院校師生使用的服務：UniBooks 讓二手教科書找到下一位主人，UniCou 讓點名、提問與作答回到同一堂課裡。',
     primary: '看看我們的產品',
-    secondary: 'GitHub',
+    entries: '你是',
   },
   products: {
     title: '產品',
@@ -185,11 +188,22 @@ export const zhTW: Content = {
     ],
     note: '想查閱、更正或刪除你的個人資料，寄信到 support@cycleuni.com；UniBooks 與 UniCou 的資料，寄到各自的客服信箱最快。',
   },
-  schools: {
-    title: '給學校與教師',
-    intro: '想在課堂上用 UniCou，或想讓學校的同學使用 UniBooks，都歡迎來信。',
+  start: {
+    title: '從這裡開始',
+    intro: '依你的身分，看看第一步做什麼。',
+    faq: '常見問題',
     items: [
       {
+        id: 'students',
+        title: '學生',
+        text: '找課本或賣書，用 UniBooks：搜尋不用登入，刊登、下單與聊天前再驗證 .edu.tw 校園信箱。老師用 UniCou 上課，就用老師名單上的 Email 登入，課程會自動出現。',
+        links: [
+          { label: '前往 UniBooks', href: 'https://unibooks.app/' },
+          { label: 'UniCou 新手上路', href: 'https://unicou.app/about/guide/getting-started' },
+        ],
+      },
+      {
+        id: 'teachers',
         title: '教師與助教',
         text: '在 unicou.app 登入後送出教師申請，通過就能開課。可以先用示範版看看一堂課怎麼進行，使用上的問題寫信到下面的信箱。',
         links: [
@@ -199,6 +213,7 @@ export const zhTW: Content = {
         ],
       },
       {
+        id: 'schools',
         title: '學校與系所',
         text: '想在系所或學校推廣 UniBooks、UniCou，或討論合作方式，寫信到下面的信箱，寫下學校、單位與想做的事，我們會回信討論。',
         links: [{ label: 'support@cycleuni.com', href: 'mailto:support@cycleuni.com' }],
@@ -230,7 +245,7 @@ export const zhTW: Content = {
       { label: '前往 UniCou', href: 'https://unicou.app/' },
     ],
   },
-  footer: { label: '頁尾', tagline: '給大學校園的軟體', copyright: '© 2026 CycleUni', overview: '產品介紹', company: 'CycleUni', schools: '給學校與教師', security: '資料與安全', changelog: '更新紀錄', changelogHref: '/changelog/', brand: '品牌素材', brandHref: '/brand/', contact: '聯絡我們', products: '所有產品', contactPage: '所有聯絡方式', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
+  footer: { label: '頁尾', tagline: '給大學校園的軟體', copyright: '© 2026 CycleUni', overview: '產品介紹', company: 'CycleUni', faq: '常見問題', schools: '給學校與教師', security: '資料與安全', changelog: '更新紀錄', changelogHref: '/changelog/', brand: '品牌素材', brandHref: '/brand/', contact: '聯絡我們', products: '所有產品', contactPage: '所有聯絡方式', terms: '服務條款', termsHref: '/about/terms', privacy: '隱私權聲明', privacyHref: '/about/privacy' },
   notFound: { title: '找不到這個頁面', text: '這個網址沒有內容，頁面可能已經搬走或移除。', home: '回到首頁' },
 };
 
@@ -248,7 +263,7 @@ export const en: Content = {
     title: 'Making books and classes on campus flow more smoothly.',
     lead: 'CycleUni makes services for university students and teachers: UniBooks helps second-hand textbooks find their next owner, and UniCou brings attendance, questions and answers back into one class.',
     primary: 'See our products',
-    secondary: 'GitHub',
+    entries: 'You are',
   },
   products: {
     title: 'Products',
@@ -338,11 +353,22 @@ export const en: Content = {
     ],
     note: 'To see, correct or delete your personal data, write to support@cycleuni.com. For data in UniBooks or UniCou, that product’s support address is the fastest way.',
   },
-  schools: {
-    title: 'For schools and teachers',
-    intro: 'Whether you want to use UniCou in your classes or bring UniBooks to your school’s students, we’d like to hear from you.',
+  start: {
+    title: 'Where to start',
+    intro: 'The first step depends on who you are.',
+    faq: 'Common questions',
     items: [
       {
+        id: 'students',
+        title: 'Students',
+        text: 'To find or sell a textbook, use UniBooks: searching needs no account, and you verify a .edu.tw school email before you list, order or chat. If your teacher runs a class on UniCou, sign in with the email on the class list and the course is there.',
+        links: [
+          { label: 'Go to UniBooks', href: 'https://unibooks.app/' },
+          { label: 'Getting started with UniCou', href: 'https://unicou.app/about/en/guide/getting-started' },
+        ],
+      },
+      {
+        id: 'teachers',
         title: 'Teachers and teaching assistants',
         text: 'Sign in at unicou.app and send a teacher application; once it is approved you can create courses. Try the demo first to see how a class runs, and send questions to the address below.',
         links: [
@@ -352,6 +378,7 @@ export const en: Content = {
         ],
       },
       {
+        id: 'schools',
         title: 'Schools and departments',
         text: 'To introduce UniBooks or UniCou in your department or school, or to talk about working together, write to the address below with your school, your unit and what you have in mind, and we’ll reply.',
         links: [{ label: 'support@cycleuni.com', href: 'mailto:support@cycleuni.com' }],
@@ -383,6 +410,6 @@ export const en: Content = {
       { label: 'Open UniCou', href: 'https://unicou.app/' },
     ],
   },
-  footer: { label: 'Footer', tagline: 'Software for university campuses', copyright: '© 2026 CycleUni', overview: 'Overview', company: 'CycleUni', schools: 'For schools and teachers', security: 'Data and security', changelog: 'Milestones', changelogHref: '/en/changelog/', brand: 'Brand assets', brandHref: '/en/brand/', contact: 'Contact us', products: 'All products', contactPage: 'All the ways to reach us', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
+  footer: { label: 'Footer', tagline: 'Software for university campuses', copyright: '© 2026 CycleUni', overview: 'Overview', company: 'CycleUni', faq: 'Common questions', schools: 'For schools and teachers', security: 'Data and security', changelog: 'Milestones', changelogHref: '/en/changelog/', brand: 'Brand assets', brandHref: '/en/brand/', contact: 'Contact us', products: 'All products', contactPage: 'All the ways to reach us', terms: 'Terms of Service', termsHref: '/about/en/terms', privacy: 'Privacy Policy', privacyHref: '/about/en/privacy' },
   notFound: { title: 'Page not found', text: 'There is nothing at this address. The page may have moved or been removed.', home: 'Back to the home page' },
 };

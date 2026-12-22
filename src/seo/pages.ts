@@ -13,6 +13,7 @@ export const pages: { 'zh-TW': string; en: string }[] = [
   { 'zh-TW': '/products/', en: '/en/products/' },
   { 'zh-TW': '/team/', en: '/en/team/' },
   { 'zh-TW': '/contact/', en: '/en/contact/' },
+  { 'zh-TW': '/faq/', en: '/en/faq/' },
   { 'zh-TW': '/changelog/', en: '/en/changelog/' },
   { 'zh-TW': '/brand/', en: '/en/brand/' },
 ];
