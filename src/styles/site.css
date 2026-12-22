@@ -362,6 +362,19 @@ nav.site a[aria-current="page"] {
 .entries a:hover {
   text-decoration: underline;
 }
+/* Three rows on a phone: the English labels don't fit side by side */
+@media (max-width: 480px) {
+  .entries ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entries li + li {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .entries a {
+    padding-inline: 0;
+  }
+}
 
 /* Where to start: the title across the top, then one column per audience, each under its own rule. The one a link landed on
    gets the brand dot and an ink rule. */
