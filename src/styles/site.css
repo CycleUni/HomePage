@@ -324,6 +324,125 @@ nav.site a[aria-current="page"] {
   }
 }
 
+/* Hero: one way in per audience, a row of three links divided by hairlines */
+.entries {
+  margin-top: var(--space-5);
+  max-width: 32em;
+}
+.entries p {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+.entries ul {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  margin-top: var(--space-1);
+  border-block: 1px solid var(--line-strong);
+}
+.entries li + li {
+  border-left: 1px solid var(--line);
+}
+.entries a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.entries li:first-child a {
+  padding-left: 0;
+}
+.entries a:hover {
+  text-decoration: underline;
+}
+
+/* Where to start: the title across the top, then one column per audience, each under its own rule. The one a link landed on
+   gets the brand dot and an ink rule. */
+.section > .column > .rule.is-stacked {
+  grid-template-columns: minmax(0, 1fr);
+}
+.start-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+.start-head .links {
+  margin-top: 0;
+}
+.audiences {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+}
+.audiences li {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-strong);
+}
+.audiences h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+.audiences p {
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+}
+.audiences .links {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  color: var(--ink);
+}
+.audiences li:target {
+  border-top-color: var(--ink);
+}
+.audiences li:target h3::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+@media (max-width: 860px) {
+  .audiences {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Questions (/faq/): the answers all show */
+.questions li {
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+.questions li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.questions h3 {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+.questions p {
+  margin-top: var(--space-2);
+  max-width: 40em;
+  color: var(--ink-2);
+}
+.questions .links {
+  color: var(--ink);
+}
+
 /* Products: one entry per product, divided by hairlines */
 .products > li {
   display: grid;
@@ -1861,6 +1980,8 @@ header.site {
   .features li,
   .principles li,
   .topics > li,
+  .audiences li,
+  .questions li,
   .compare tr,
   .timeline li {
     break-inside: avoid;

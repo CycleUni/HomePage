@@ -164,7 +164,7 @@ const navLinks = [
               <li><a href={home + "products/"}>{t.footer.products}</a></li>
               <li><a href="/account">{t.account.title}</a></li>
               <li><a href={home + "#security"}>{t.footer.security}</a></li>
-              <li><a href={home + "#schools"}>{t.footer.schools}</a></li>
+              <li><a href={home + "#teachers"}>{t.footer.schools}</a></li>
               <li><a href={home + "team/"}>{t.nav.team}</a></li>
               <li><a href={t.footer.changelogHref}>{t.footer.changelog}</a></li>
               <li><a href={t.footer.brandHref}>{t.footer.brand}</a></li>
@@ -177,6 +177,7 @@ const navLinks = [
               {t.contact.rows.filter((row) => row.href.startsWith("mailto:")).map((row) => (
                 <li><a href={row.href}><span class="foot-label">{row.label}</span> {row.text}</a></li>
               ))}
+              <li><a href={home + "faq/"}>{t.footer.faq}</a></li>
               <li><a href={home + "contact/"}>{t.footer.contactPage}</a></li>
             </ul>
           </div>

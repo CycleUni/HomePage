@@ -1,0 +1,59 @@
+---
+// The questions page (/faq/, /en/faq/): what someone wants to know before starting, one group per audience. Answers are
+// short, so they all show (no accordion): easy to scan, to search in the page and to print. How-to questions stay in the
+// products' help centres.
+import Layout from "../layouts/Layout.astro";
+import { zhTW, en, type Lang } from "../i18n/content";
+import { faqPage } from "../i18n/pages";
+import { phrases } from "../lib/phrases";
+import { pageGraph } from "../seo/structured-data";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = lang === "en" ? en : zhTW;
+const p = faqPage[lang];
+const paths = { "zh-TW": "/faq/", en: "/en/faq/" };
+const jsonLd = pageGraph("FAQPage", p.title, p.description, paths[lang], t.path, p.eyebrow, lang, p.groups.flatMap((g) => g.items));
+---
+
+<Layout t={t} title={p.title} description={p.description} paths={paths} jsonLd={jsonLd} analytics={false}>
+  <section class="hero product-hero column" aria-labelledby="page-title">
+    <p class="back"><a href={t.path}><span class="arrow is-back" aria-hidden="true">←</span> {p.back}</a></p>
+    <p class="eyebrow page-eyebrow">{p.eyebrow}</p>
+    <h1 id="page-title">{phrases(p.headline).map((x) => <span class="phrase">{x}</span>)}</h1>
+    <p class="lead">{p.lead}</p>
+  </section>
+
+  {p.groups.map((g, i) => (
+    <section class="section reveal" aria-labelledby={`group-${i + 1}`}>
+      <div class="column">
+        <div class="rule">
+          <h2 id={`group-${i + 1}`}>{g.title}</h2>
+          <ul class="questions">
+            {g.items.map((item) => (
+              <li>
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+                {item.links && <p class="links">{item.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section reveal" aria-labelledby="more-title">
+    <div class="column">
+      <div class="rule">
+        <h2 id="more-title">{p.moreTitle}</h2>
+        <div>
+          <p class="intro">{p.moreText}</p>
+          <p class="links">{p.more.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
