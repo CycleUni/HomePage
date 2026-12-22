@@ -1,12 +1,13 @@
 // The product pages (/unibooks/, /unicou/ and their /en/ versions). Facts come from each product's own help centre
 // (CycleUni/UniBooks-About, CycleUni/UniCou-About) and repository; the help centres stay the place for guides and answers,
 // so these pages introduce and link out rather than repeat them.
-// Screenshots (public/shots/) are real: UniBooks' home page at unibooks.app (whole, and two 2x crops of its search area and
+// Screenshots (src/assets/shots/) are real: UniBooks' home page at unibooks.app (whole, and two 2x crops of its search area and
 // its "can't find your textbook?" card), and UniCou screens from its user guide (CycleUni/UniCou-About docs/guide/images:
 // t00-teacher-home, s12-live-answered, s23-checkin-done, s13-live-revealed, t34-projector, s36-exam-result, t75-exam-stats,
 // s51-timetable, and for the live-question walk-through t31-live-console-start, t33-live-revealed, s10-live-question,
 // s11-live-selected), which show the real App on a sample course without the demo build's banner.
 import type { Lang } from './content';
+import { shotUrl } from '../lib/shots';
 
 export interface Shot {
   src: string;
@@ -28,7 +29,7 @@ export interface Demo {
   pause: string;
   play: string;
   steps: string[];
-  /** Each frame: a screen for the web App and one for the phone (files in public/shots/, same sizes as their kind), the
+  /** Each frame: a screen for the web App and one for the phone (files in src/assets/shots/, same sizes as their kind), the
    *  step it belongs to, how long it stays, and where a tap lands as it starts (percent of that screen), if anywhere. */
   frames: { web: string; phone: string; step: number; ms: number; tap?: { on: 'web' | 'phone'; x: number; y: number } }[];
 }
@@ -63,14 +64,14 @@ export interface ProductPage {
   links: { label: string; href: string; primary?: boolean }[];
 }
 
-const UNIBOOKS_DESKTOP = { src: '/shots/unibooks-desktop.webp', width: 1280, height: 472, frame: 'browser' as const, address: 'unibooks.app' };
-const UNICOU_DESKTOP = { src: '/shots/unicou-desktop.webp', width: 1280, height: 640, frame: 'browser' as const, address: 'unicou.app' };
+const UNIBOOKS_DESKTOP = { src: shotUrl('unibooks-desktop'), width: 1280, height: 472, frame: 'browser' as const, address: 'unibooks.app' };
+const UNICOU_DESKTOP = { src: shotUrl('unicou-desktop'), width: 1280, height: 640, frame: 'browser' as const, address: 'unicou.app' };
 // schema.org application types and categories (https://schema.org/SoftwareApplication); operatingSystem as in `platforms`.
 const UNIBOOKS_SCHEMA = { type: 'WebApplication' as const, category: 'ShoppingApplication', operatingSystem: 'Web' };
 // UniCou's iOS and Android apps are not in the App Store or Google Play yet (checked 2026-12-20): list them here once they are.
 const UNICOU_SCHEMA = { type: 'WebApplication' as const, category: 'EducationalApplication', operatingSystem: 'Web' };
-const phone = (name: string, alt: string): Shot => ({ src: `/shots/unicou-${name}.webp`, width: 585, height: 1266, alt, frame: 'phone' });
-const unicouWeb = (name: string, alt: string): Shot => ({ src: `/shots/unicou-${name}.webp`, width: 1280, height: 800, alt, frame: 'browser', address: 'unicou.app' });
+const phone = (name: string, alt: string): Shot => ({ src: shotUrl(`unicou-${name}`), width: 585, height: 1266, alt, frame: 'phone' });
+const unicouWeb = (name: string, alt: string): Shot => ({ src: shotUrl(`unicou-${name}`), width: 1280, height: 800, alt, frame: 'browser', address: 'unicou.app' });
 // One live question from start to answer, in the guide's screens: the teacher's console (0 of 31 answered), the question on
 // a phone, B picked, sent, then the console with 26 answers and the answer revealed beside the phone's revealed view.
 // Taps: B at (13%, 43.5%) and Send at (50%, 64%) of the phone; Reveal answer at (22.6%, 48.8%) of the console.
@@ -80,8 +81,8 @@ const LIVE_FRAMES: Demo['frames'] = [
   { web: 'live-console', phone: 'live', step: 1, ms: 2000, tap: { on: 'phone', x: 50, y: 64 } },
   { web: 'live-console-revealed', phone: 'results', step: 2, ms: 4200, tap: { on: 'web', x: 22.6, y: 48.8 } },
 ];
-const UNIBOOKS_SEARCH = { src: '/shots/unibooks-search.webp', width: 1328, height: 730, frame: 'plain' as const };
-const UNIBOOKS_ALERT = { src: '/shots/unibooks-alert.webp', width: 800, height: 572, frame: 'plain' as const, narrow: true };
+const UNIBOOKS_SEARCH = { src: shotUrl('unibooks-search'), width: 1328, height: 730, frame: 'plain' as const };
+const UNIBOOKS_ALERT = { src: shotUrl('unibooks-alert'), width: 800, height: 572, frame: 'plain' as const, narrow: true };
 
 export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPage>> = {
   'zh-TW': {

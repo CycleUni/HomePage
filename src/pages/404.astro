@@ -9,10 +9,19 @@ import { zhTW, en } from "../i18n/content";
   <section class="not-found column">
     <h1>{zhTW.notFound.title}</h1>
     <p>{zhTW.notFound.text}</p>
-    <p><a href="/">{zhTW.notFound.home}</a></p>
+    <p class="links">
+      <a href="/">{zhTW.notFound.home}</a>
+      <a href="/products/">{zhTW.footer.products}</a>
+      <a href="/contact/">{zhTW.footer.contactPage}</a>
+    </p>
     <div lang="en">
-      <h2 class="sr-only">{en.notFound.title}</h2>
-      <p>{en.notFound.title}. {en.notFound.text} <a href="/en/">{en.notFound.home}</a></p>
+      <h2>{en.notFound.title}</h2>
+      <p>{en.notFound.text}</p>
+      <p class="links">
+        <a href="/en/">{en.notFound.home}</a>
+        <a href="/en/products/">{en.footer.products}</a>
+        <a href="/en/contact/">{en.footer.contactPage}</a>
+      </p>
     </div>
   </section>
 </Layout>

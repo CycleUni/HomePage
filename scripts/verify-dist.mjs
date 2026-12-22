@@ -3,6 +3,7 @@
 // at paths that other Workers on cycleuni.com own (their routes win, so such files would be dead and misleading).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
 const walk = (dir) => readdirSync(dir).flatMap((name) => {
@@ -45,8 +46,54 @@ for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
   }
 }
 
+// Weight and images. A build over a limit fails, so a page cannot quietly get slower; Workers Builds runs this too, so such a
+// build is not deployed either. The limits sit a little above today's heaviest page (printed at the end): when a page has a good
+// reason to be heavier, raise the limit in the same change. How fast the pages are in a real browser, and their accessibility, is
+// scripts/lighthouse.mjs, run on GitHub.
+const KB = 1024;
+const LIMITS = {
+  code: 24 * KB, // one page's HTML, CSS and JavaScript from this site, gzipped
+  eager: 80 * KB, // the images a page loads at once (no loading="lazy")
+  images: 400 * KB, // every image on a page
+  image: 70 * KB, // one image
+};
+const local = (url) => files.find((f) => `/${f.rel}` === url);
+const heaviest = { code: 0, eager: 0, images: 0, image: 0 };
+const weigh = (rel, what, bytes, name = '') => {
+  heaviest[what] = Math.max(heaviest[what], bytes);
+  if (bytes > LIMITS[what]) problems.push(`${rel}: ${name || what} is ${Math.ceil(bytes / KB)} KB, over the ${LIMITS[what] / KB} KB limit`);
+};
+const usedText = files.filter((f) => /\.(html|css|js)$/.test(f.rel)).map((f) => readFileSync(f.path, 'utf8')).join('\n');
+for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
+  const html = readFileSync(path, 'utf8');
+  const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+  let code = gzipSync(html).length;
+  for (const [tag] of html.matchAll(/<(?:script|link)\b[^>]*>/g)) {
+    const url = /^<link/.test(tag) ? (attr(tag, 'rel') === 'stylesheet' ? attr(tag, 'href') : undefined) : attr(tag, 'src');
+    if (url && local(url)) code += gzipSync(readFileSync(local(url).path)).length;
+  }
+  weigh(rel, 'code', code);
+  const images = new Map(); // address -> loaded at once
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+    const src = attr(tag, 'src');
+    if (!/\salt(=|\s|>)/.test(tag)) problems.push(`${rel}: <img> without alt: ${src}`);
+    // The logos on the brand page sit in boxes of a fixed shape, so nothing moves when they load.
+    if (!src?.startsWith('/brand/kit/') && (!attr(tag, 'width') || !attr(tag, 'height'))) problems.push(`${rel}: <img> without width and height: ${src}`);
+    if (!local(src)) problems.push(`${rel}: <img> file is missing: ${src}`);
+    else images.set(src, images.get(src) || attr(tag, 'loading') !== 'lazy');
+  }
+  const size = (list) => list.reduce((sum, src) => sum + statSync(local(src).path).size, 0);
+  for (const src of images.keys()) weigh(rel, 'image', size([src]), src);
+  weigh(rel, 'images', size([...images.keys()]));
+  weigh(rel, 'eager', size([...images].filter(([, eager]) => eager).map(([src]) => src)));
+}
+// Screenshots nobody shows any more should leave the repository (src/lib/shots.ts puts every file of the folder in the build).
+for (const { rel } of files.filter((f) => /^_astro\/.*\.(webp|png|jpe?g|avif|svg)$/.test(f.rel))) {
+  if (!usedText.includes(`/${rel}`)) problems.push(`${rel}: no page uses it, remove it from src/assets/`);
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log(`verify-dist: ${files.length} files OK`);
+console.log(`verify-dist: ${files.length} files OK; heaviest: ${Object.keys(LIMITS).map((k) => `${k} ${Math.ceil(heaviest[k] / KB)}/${LIMITS[k] / KB} KB`).join(', ')}`);
