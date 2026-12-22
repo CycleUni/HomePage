@@ -25,7 +25,7 @@ const unicou = pages.unicou;
       <h1 id="hero-title">{phrases(t.hero.title).map((x) => <span class="phrase">{x}</span>)}</h1>
       <p class="lead">{t.hero.lead}</p>
       <div class="actions">
-        <a class="button" href="#products">{t.hero.primary} <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="button" href="#products">{t.hero.primary} <span class="arrow is-down" aria-hidden="true">↓</span></a>
         <a class="button secondary" href="https://github.com/CycleUni">{t.hero.secondary}</a>
       </div>
     </div>
@@ -64,7 +64,7 @@ const unicou = pages.unicou;
         <div>
           <h2 id="products-title">{t.products.title}</h2>
           <p class="intro">{t.products.intro}</p>
-          <p class="links"><a href={t.path + "products/"}>{t.products.all} <span aria-hidden="true">→</span></a></p>
+          <p class="links"><a href={t.path + "products/"}>{t.products.all} <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <ul class="products">
           {t.products.items.map((p) => (
@@ -88,7 +88,7 @@ const unicou = pages.unicou;
                   ))}
                 </ul>
                 <p class="links">
-                  <a href={p.page}>{p.more} <span aria-hidden="true">→</span></a>
+                  <a href={p.page}>{p.more} <span class="arrow" aria-hidden="true">→</span></a>
                   <a href={p.links[0].href}>{p.links[0].label}</a>
                 </p>
                 <a class="shot-link" href={p.page} tabindex="-1" aria-hidden="true">
@@ -179,7 +179,7 @@ const unicou = pages.unicou;
           <p class="name">{t.team.name}</p>
           <p class="role">{t.team.role}</p>
           <p>{t.team.bio}</p>
-          <p class="links"><a href={t.path + "team/"}>{t.team.more} <span aria-hidden="true">→</span></a><a href={t.path + "contact/"}>{t.contact.title}</a><a href={t.team.github}>GitHub</a></p>
+          <p class="links"><a href={t.path + "team/"}>{t.team.more} <span class="arrow" aria-hidden="true">→</span></a><a href={t.path + "contact/"}>{t.contact.title}</a><a href={t.team.github}>GitHub</a></p>
         </div>
       </div>
     </div>

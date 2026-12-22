@@ -23,7 +23,7 @@ const jsonLd = pageGraph("CollectionPage", p.title, p.description, paths[lang], 
 
 <Layout t={t} title={p.title} description={p.description} paths={paths} jsonLd={jsonLd} current="products" analytics={false}>
   <section class="hero product-hero column" aria-labelledby="page-title">
-    <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {p.back}</a></p>
+    <p class="back"><a href={t.path}><span class="arrow is-back" aria-hidden="true">←</span> {p.back}</a></p>
     <p class="eyebrow page-eyebrow">{p.eyebrow}</p>
     <h1 id="page-title">{p.headline}</h1>
     <p class="lead">{p.lead}</p>
@@ -60,7 +60,7 @@ const jsonLd = pageGraph("CollectionPage", p.title, p.description, paths[lang], 
                   ))}
                 </ul>
                 <p class="links">
-                  <a href={item.page}>{p.more} <span aria-hidden="true">→</span></a>
+                  <a href={item.page}>{p.more} <span class="arrow" aria-hidden="true">→</span></a>
                   {item.links.map((l) => <a href={l.href}>{l.label}</a>)}
                 </p>
               </div>
@@ -132,7 +132,7 @@ const jsonLd = pageGraph("CollectionPage", p.title, p.description, paths[lang], 
             <li>
               <h3>{n.title}</h3>
               <p>{n.text}</p>
-              <p class="links"><a href={n.link.href}>{n.link.label} <span aria-hidden="true">→</span></a></p>
+              <p class="links"><a href={n.link.href}>{n.link.label} <span class="arrow" aria-hidden="true">→</span></a></p>
             </li>
           ))}
         </ul>

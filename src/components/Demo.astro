@@ -1,0 +1,64 @@
+---
+// A short walk-through of one task in real screens (see Demo in src/i18n/products.ts): the web App in a browser window
+// with the phone over its corner, every screen stacked in place and only the current frame's shown. src/scripts/demo.ts
+// steps through the frames while the walk-through is in view, unless the visitor has "reduce motion" on; the steps below
+// are buttons that jump to a step (and pause), and the pause button is there only while it can play.
+// Without JavaScript the last frame shows, with the steps as a plain list.
+import type { Demo } from "../i18n/products";
+
+interface Props {
+  demo: Demo;
+}
+const { demo } = Astro.props;
+const shot = (name: string) => `/shots/unicou-${name}.webp`;
+const webs = [...new Set(demo.frames.map((f) => f.web))];
+const phones = [...new Set(demo.frames.map((f) => f.phone))];
+const last = demo.frames[demo.frames.length - 1];
+const frames = JSON.stringify(demo.frames.map((f) => ({ ...f, web: webs.indexOf(f.web), phone: phones.indexOf(f.phone) })));
+---
+
+<figure class="demo" data-demo data-frames={frames} data-pause={demo.pause} data-play={demo.play}>
+  <div class="demo-stage" role="img" aria-label={demo.label}>
+    <div class="frame frame-browser demo-web">
+      <div class="frame-bar" aria-hidden="true">
+        <span class="frame-dots"><span></span><span></span><span></span></span>
+        <span class="frame-address">unicou.app</span>
+      </div>
+      <div class="demo-screens" data-screens="web">
+        {webs.map((name) => (
+          <img class:list={{ "is-current": name === last.web }} src={shot(name)} alt="" width="1280" height="800" loading="lazy" decoding="async" />
+        ))}
+        <span class="demo-tap" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="frame frame-phone demo-phone">
+      <div class="demo-screens" data-screens="phone">
+        {phones.map((name) => (
+          <img class:list={{ "is-current": name === last.phone }} src={shot(name)} alt="" width="585" height="1266" loading="lazy" decoding="async" />
+        ))}
+        <span class="demo-tap" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+  <figcaption class="demo-caption">
+    <ol class="demo-steps">
+      {demo.steps.map((text, i) => (
+        <li>
+          <button type="button" class="demo-step" data-step={i} aria-current={i === last.step ? "step" : undefined}>
+            <span class="demo-num" aria-hidden="true">{i + 1}</span>
+            <span>{text}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+    <button type="button" class="demo-toggle" hidden>
+      <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+      <span class="demo-toggle-label">{demo.pause}</span>
+    </button>
+  </figcaption>
+</figure>
+
+<script>
+  import "../scripts/demo";
+</script>

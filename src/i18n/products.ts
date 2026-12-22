@@ -4,7 +4,8 @@
 // Screenshots (public/shots/) are real: UniBooks' home page at unibooks.app (whole, and two 2x crops of its search area and
 // its "can't find your textbook?" card), and UniCou screens from its user guide (CycleUni/UniCou-About docs/guide/images:
 // t00-teacher-home, s12-live-answered, s23-checkin-done, s13-live-revealed, t34-projector, s36-exam-result, t75-exam-stats,
-// s51-timetable), which show the real App on a sample course without the demo build's banner.
+// s51-timetable, and for the live-question walk-through t31-live-console-start, t33-live-revealed, s10-live-question,
+// s11-live-selected), which show the real App on a sample course without the demo build's banner.
 import type { Lang } from './content';
 
 export interface Shot {
@@ -17,6 +18,19 @@ export interface Shot {
   address?: string;
   /** Show no wider than about half the column (for a small part of a screen, so it isn't blown up). */
   narrow?: boolean;
+}
+/** A short walk-through of one task in real screens: the web App with the phone over its corner, stepping through the
+ *  frames on its own while in view (src/scripts/demo.ts), with a pause button and the steps as buttons. Never moves with
+ *  "reduce motion"; without JavaScript it shows the last frame. */
+export interface Demo {
+  /** What the whole walk-through shows, for screen readers (the screens themselves are drawn without alt text). */
+  label: string;
+  pause: string;
+  play: string;
+  steps: string[];
+  /** Each frame: a screen for the web App and one for the phone (files in public/shots/, same sizes as their kind), the
+   *  step it belongs to, how long it stays, and where a tap lands as it starts (percent of that screen), if anywhere. */
+  frames: { web: string; phone: string; step: number; ms: number; tap?: { on: 'web' | 'phone'; x: number; y: number } }[];
 }
 export interface ProductPage {
   slug: 'unibooks' | 'unicou';
@@ -39,7 +53,7 @@ export interface ProductPage {
   shotsNote: string;
   featuresTitle: string;
   /** Features with a screen come first, one row each, the screen on alternating sides; the rest follow as a plain list. */
-  features: { title: string; text: string; shot?: Shot }[];
+  features: { title: string; text: string; shot?: Shot; demo?: Demo }[];
   stepsTitle: string;
   steps: { title: string; text: string }[];
   platformsTitle: string;
@@ -59,6 +73,15 @@ const UNIBOOKS_SCHEMA = { type: 'WebApplication' as const, category: 'ShoppingAp
 const UNICOU_SCHEMA = { type: 'WebApplication' as const, category: 'EducationalApplication', operatingSystem: 'Web' };
 const phone = (name: string, alt: string): Shot => ({ src: `/shots/unicou-${name}.webp`, width: 585, height: 1266, alt, frame: 'phone' });
 const unicouWeb = (name: string, alt: string): Shot => ({ src: `/shots/unicou-${name}.webp`, width: 1280, height: 800, alt, frame: 'browser', address: 'unicou.app' });
+// One live question from start to answer, in the guide's screens: the teacher's console (0 of 31 answered), the question on
+// a phone, B picked, sent, then the console with 26 answers and the answer revealed beside the phone's revealed view.
+// Taps: B at (13%, 43.5%) and Send at (50%, 64%) of the phone; Reveal answer at (22.6%, 48.8%) of the console.
+const LIVE_FRAMES: Demo['frames'] = [
+  { web: 'live-console', phone: 'live-question', step: 0, ms: 2800 },
+  { web: 'live-console', phone: 'live-selected', step: 1, ms: 1600, tap: { on: 'phone', x: 13, y: 43.5 } },
+  { web: 'live-console', phone: 'live', step: 1, ms: 2000, tap: { on: 'phone', x: 50, y: 64 } },
+  { web: 'live-console-revealed', phone: 'results', step: 2, ms: 4200, tap: { on: 'web', x: 22.6, y: 48.8 } },
+];
 const UNIBOOKS_SEARCH = { src: '/shots/unibooks-search.webp', width: 1328, height: 730, frame: 'plain' as const };
 const UNIBOOKS_ALERT = { src: '/shots/unibooks-alert.webp', width: 800, height: 572, frame: 'plain' as const, narrow: true };
 
@@ -129,7 +152,17 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       featuresTitle: '功能',
       features: [
         { title: '點名簽到', text: '學生按「簽到」就完成點名，準時與遲到依伺服器時間判定；需要時開啟 GPS 點名，疑似場外由教師確認。', shot: phone('checkin', 'UniCou 手機畫面：簽到完成，蓋上「準時」章並顯示簽到時間') },
-        { title: '課堂即時作答', text: '教師播放題目，學生手機立刻出現。單選、多選、問答與快問快答，票數圖表即時更新。', shot: phone('results', 'UniCou 手機畫面：即時題目公布正解，每個選項顯示票數與比例') },
+        {
+          title: '課堂即時作答',
+          text: '教師播放題目，學生手機立刻出現。單選、多選、問答與快問快答，票數圖表即時更新。',
+          demo: {
+            label: 'UniCou 即時題目的過程：老師在網頁版播放題目，學生在手機上選好答案送出，票數更新後老師公布正解。',
+            pause: '暫停',
+            play: '播放',
+            steps: ['老師播放題目，學生手機立刻出現', '學生選好答案，按下送出', '票數即時更新，老師公布正解'],
+            frames: LIVE_FRAMES,
+          },
+        },
         { title: '投影模式', text: '結果頁一鍵全螢幕，字級放大，教室後排也看得清楚。記名或匿名由每一題決定。', shot: unicouWeb('projector', 'UniCou 投影模式：全螢幕顯示題目、已作答人數與各選項票數，正確答案標示出來') },
         { title: '考試與作業', text: '計分考卷、逐題配分、自動批改，也能逐題或逐生人工批改；教師公布後學生才看得到得分與詳解。', shot: phone('exam-result', 'UniCou 手機畫面：學生看到考卷得分，自動批改與人工批改分開列出，每題附上作答結果') },
         { title: '成績統計與匯出', text: '出缺席、作答結果與成績總表匯出成 CSV 或 Excel，名單順序與修課名單一致。', shot: unicouWeb('stats', 'UniCou 網頁版的測驗統計：平均、中位數、最高與最低分、成績分布與各題得分') },
@@ -225,7 +258,17 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       featuresTitle: 'Features',
       features: [
         { title: 'Attendance', text: 'Students tap “Check in” and they are marked. On time or late goes by the server clock; turn on GPS when needed, and the teacher confirms anyone who looks off-site.', shot: phone('checkin', 'UniCou on a phone: check-in done, stamped on time with the check-in time') },
-        { title: 'Live questions', text: 'The teacher plays a question and it appears on students’ phones at once. Single and multiple choice, open answers and quick polls, with vote charts updating live.', shot: phone('results', 'UniCou on a phone: a live question with the answer shown, and votes and shares for each option') },
+        {
+          title: 'Live questions',
+          text: 'The teacher plays a question and it appears on students’ phones at once. Single and multiple choice, open answers and quick polls, with vote charts updating live.',
+          demo: {
+            label: 'A live question in UniCou: the teacher plays it on the web, a student picks an answer on their phone and sends it, and once the votes are in the teacher reveals the answer.',
+            pause: 'Pause',
+            play: 'Play',
+            steps: ['The teacher plays a question and it appears on phones', 'A student picks an answer and sends it', 'The votes update live and the teacher reveals the answer'],
+            frames: LIVE_FRAMES,
+          },
+        },
         { title: 'Projector mode', text: 'Results go full screen with large type, readable from the back row. Each question is named or anonymous.', shot: unicouWeb('projector', 'UniCou projector mode: the question full screen with how many have answered and the votes for each option, the right answer marked') },
         { title: 'Exams and homework', text: 'Scored papers with marks per question, automatic marking, and marking by hand per question or per student. Students see scores only once the teacher releases them.', shot: phone('exam-result', 'UniCou on a phone: a student’s exam score, with automatic and hand marking shown apart and the result for each question') },
         { title: 'Grades and exports', text: 'Attendance, answers and the grade sheet export to CSV or Excel, in the same order as your class list.', shot: unicouWeb('stats', 'UniCou on the web, exam statistics: mean, median, highest and lowest score, the score spread and each question’s average') },

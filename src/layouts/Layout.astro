@@ -1,8 +1,9 @@
 ---
 // Shared shell of every page: head (meta, alternates, stylesheet), header with the CycleUni wordmark, <main> and the footer.
 // Scripts: public/theme.js (the theme switch, before first paint), Google Analytics 4 (async), src/scripts/reveal.ts (section
-// fade-in); everything else is plain HTML and one external stylesheet (the CSP in
-// public/_headers allows nothing inline).
+// fade-in), src/scripts/prefetch.ts (fetches a page on hover, before the click); the fade between pages is CSS only
+// (@view-transition in site.css). Everything else is plain HTML and one external stylesheet (the CSP in public/_headers
+// allows nothing inline).
 import "../styles/site.css";
 import { zhTW, en, type Content } from "../i18n/content";
 import { HREFLANG, SITE } from "../seo/pages";
@@ -193,6 +194,7 @@ const navLinks = [
     <script>
       import "../scripts/menu";
       import "../scripts/reveal";
+      import "../scripts/prefetch";
     </script>
   </body>
 </html>
