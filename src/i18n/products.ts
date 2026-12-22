@@ -74,6 +74,8 @@ const UNIBOOKS_SCHEMA = { type: 'WebApplication' as const, category: 'ShoppingAp
 // UniCou's iOS and Android apps are not in the App Store or Google Play yet (checked 2026-12-20): list them here once they are.
 const UNICOU_SCHEMA = { type: 'WebApplication' as const, category: 'EducationalApplication', operatingSystem: 'Web' };
 const phone = (name: string, alt: string): Shot => ({ src: shotUrl(`unicou-${name}`), width: 585, height: 1266, alt, frame: 'phone' });
+// Only ever small, over the corner of the screen beside the title: 390 px wide is sharp there, and light as it loads at once.
+const hotspotPhone = (alt: string): Shot => ({ src: shotUrl('unicou-hotspot-question'), width: 390, height: 844, alt, frame: 'phone' });
 const unicouWeb = (name: string, alt: string): Shot => ({ src: shotUrl(`unicou-${name}`), width: 1280, height: 800, alt, frame: 'browser', address: 'unicou.app' });
 // One live question from start to answer, in the guide's screens: the teacher's console (0 of 31 answered), the question on
 // a phone, B picked, sent, then the console with 26 answers and the answer revealed beside the phone's revealed view.
@@ -145,7 +147,7 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       audienceTitle: '給誰用',
       audience: '大專院校的教師、助教與學生。教師匯入名單時，學生用名單上的 Email 登入就會自動進入課程。',
       shot: unicouWeb('hotspot-console', 'UniCou 網頁版的教師主控台：老師出了一題在圖上點位置的題目，31 人中已有 25 人作答，每個點是一位學生的答案'),
-      shotPhone: phone('hotspot-question', 'UniCou 手機畫面的同一題：學生在圖上點好位置，準備送出'),
+      shotPhone: hotspotPhone('UniCou 手機畫面的同一題：學生在圖上點好位置，準備送出'),
       rowShot: unicouWeb('live-console-revealed', 'UniCou 網頁版的教師主控台：即時題目的票數、正解與作答名單'),
       rowPhone: phone('live', 'UniCou 手機畫面的即時題目：學生作答單選題後顯示已作答'),
       heroShot: unicouWeb('projector', 'UniCou 投影模式：全螢幕顯示題目、已作答人數與各選項票數'),
@@ -249,7 +251,7 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       audienceTitle: 'Who it’s for',
       audience: 'University teachers, teaching assistants and students. When a teacher imports the class list, students who sign in with the email on the list join the course automatically.',
       shot: unicouWeb('hotspot-console', 'UniCou on the web, the teacher’s console: a question answered by tapping a place on a picture, with 25 of 31 students in and a dot for each answer'),
-      shotPhone: phone('hotspot-question', 'UniCou on a phone, the same question: a student has tapped a place on the picture and is ready to send it'),
+      shotPhone: hotspotPhone('UniCou on a phone, the same question: a student has tapped a place on the picture and is ready to send it'),
       rowShot: unicouWeb('live-console-revealed', 'UniCou on the web, the teacher’s console: a live question’s votes, the right answer and who has answered'),
       rowPhone: phone('live', 'UniCou on a phone, a live question: a student has answered a multiple-choice question'),
       heroShot: unicouWeb('projector', 'UniCou projector mode: the question full screen with how many have answered and the votes for each option'),

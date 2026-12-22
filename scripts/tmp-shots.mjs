@@ -11,8 +11,8 @@ await send('Page.enable');await send('Network.enable');await send('Network.setBl
 async function open(url,width,height,theme){
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:width<700?2:1,mobile:width<700});
   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:theme},{name:'prefers-reduced-motion',value:'reduce'}]});
-  await send('Page.navigate',{url});await sleep(1500);
-  await js(`(async()=>{await document.fonts.ready;document.querySelectorAll('img').forEach(i=>i.loading='eager');await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));})()`);await sleep(300);
+  await send('Page.navigate',{url});for(let i=0;i<60;i++){await sleep(100);if(await js(`location.href===${JSON.stringify(url)}&&document.readyState==='complete'`))break;}
+  await js(`(async()=>{await document.fonts.ready;document.querySelectorAll('img').forEach(i=>i.loading='eager');await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));})()`);await sleep(120);
 }
 const MEASURE=`JSON.stringify({over:document.documentElement.scrollWidth-innerWidth,boxes:[...document.querySelectorAll('.methods li')].map(li=>{const r=document.createRange();r.selectNodeContents(li);const a=li.getBoundingClientRect(),b=r.getBoundingClientRect();return [Math.round(a.height),Math.round(b.top-a.top),Math.round(a.bottom-b.bottom)]}),foot:(()=>{const f=document.querySelector('.foot-legal').getBoundingClientRect(),s=document.querySelector('.foot-main').getBoundingClientRect(),g=parseFloat(getComputedStyle(document.querySelector('.foot-main')).paddingLeft);return [Math.round(f.left-s.left-g),Math.round(s.right-g-f.right)]})()})`;
 await open('https://cycleuni.com/unibooks/',1326,1000,'dark');console.log('LIVE /unibooks/',await js(MEASURE));
