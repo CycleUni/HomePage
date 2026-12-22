@@ -1,5 +1,5 @@
 ---
-// The home page body, the same for every language: hero, products, CycleUni account, data and security, for schools and
+// The home page body, the same for every language: hero (with UniCou's real screens), products, CycleUni account, data and security, for schools and
 // teachers, team, and a closing band with a way into each product. Each thing is said once here: products and team are short
 // summaries that link to their own pages (/products/, /team/), which have the detail; "how we work" lives on the team page;
 // the contact addresses are in the footer of every page and on /contact/. Product cards keep two links, their page here and
@@ -7,6 +7,7 @@
 import Layout from "../layouts/Layout.astro";
 import Frame from "./Frame.astro";
 import { productPages } from "../i18n/products";
+import { phrases } from "../lib/phrases";
 import type { Content } from "../i18n/content";
 
 interface Props {
@@ -14,21 +15,24 @@ interface Props {
 }
 const { t } = Astro.props;
 const pages = productPages[t.lang];
+const unicou = pages.unicou;
 ---
 
 <Layout t={t} sections>
   <section class="hero hero-home column" aria-labelledby="hero-title">
     <div class="hero-text">
       <p class="eyebrow">{t.hero.eyebrow}</p>
-      <h1 id="hero-title">{t.hero.title}</h1>
+      <h1 id="hero-title">{phrases(t.hero.title).map((x) => <span class="phrase">{x}</span>)}</h1>
       <p class="lead">{t.hero.lead}</p>
       <div class="actions">
         <a class="button" href="#products">{t.hero.primary} <span class="arrow" aria-hidden="true">↓</span></a>
         <a class="button secondary" href="https://github.com/CycleUni">{t.hero.secondary}</a>
       </div>
     </div>
-    <!-- Books and classes going round the CycleUni mark: decoration only. Moves only without "reduce motion". -->
-    <div class="cycle" aria-hidden="true">
+    <!-- UniCou on the web with the phone App over it, and behind them, small, the cycle of books and classes going round the
+         CycleUni mark (decoration only; it moves only without "reduce motion"). -->
+    <div class="hero-visual">
+      <div class="cycle" aria-hidden="true">
     <svg class="cycle-art" viewBox="0 0 320 320" width="320" height="320" aria-hidden="true" focusable="false">
       <circle class="track" cx="160" cy="160" r="118" />
       <path class="s-line" transform="translate(219.0 57.8) rotate(30)" d="M-4 -5l5 5-5 5" />
@@ -46,8 +50,11 @@ const pages = productPages[t.lang];
         <g transform="translate(57.8 101.0)"><g class="upright"><rect class="c-card" x="-18" y="-16" width="36" height="32" rx="4" /><rect class="c-ink" x="-18" y="-16" width="36" height="8" rx="3" /><circle class="c-ink2" cx="-8" cy="2" r="2" /><circle class="c-ink2" cx="0" cy="2" r="2" /><circle class="c-signal" cx="8" cy="2" r="2.4" /><circle class="c-ink2" cx="-8" cy="9" r="2" /><circle class="c-ink2" cx="0" cy="9" r="2" /></g></g>
       </g>
     </svg>
-      <img class="cycle-mark theme-light" src="/brand/cycleuni-icon-transparent-light.svg" alt="" width="70" height="70" />
-      <img class="cycle-mark theme-dark" src="/brand/cycleuni-icon-transparent-dark.svg" alt="" width="70" height="70" />
+        <img class="cycle-mark theme-light" src="/brand/cycleuni-icon-transparent-light.svg" alt="" width="70" height="70" />
+        <img class="cycle-mark theme-dark" src="/brand/cycleuni-icon-transparent-dark.svg" alt="" width="70" height="70" />
+      </div>
+      <Frame shot={unicou.shots[0]} eager class="hero-web" />
+      <Frame shot={unicou.shots[1]} eager class="hero-phone" />
     </div>
   </section>
 
@@ -85,7 +92,7 @@ const pages = productPages[t.lang];
                   <a href={p.links[0].href}>{p.links[0].label}</a>
                 </p>
                 <a class="shot-link" href={p.page} tabindex="-1" aria-hidden="true">
-                  <Frame shot={pages[p.id as "unibooks" | "unicou"].shots[0]} />
+                  <Frame shot={pages[p.id as "unibooks" | "unicou"].cardShot ?? pages[p.id as "unibooks" | "unicou"].shots[0]} />
                 </a>
               </div>
             </li>

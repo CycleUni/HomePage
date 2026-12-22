@@ -36,6 +36,7 @@
   --line: light-dark(#dfe2ea, #2a2f4d); /* decorative rules only, 1.3:1 */
   --line-strong: light-dark(#868ca3, #6f7596); /* the edge of anything you can operate: 3.3:1 on surface, 3.1:1 on paper */
   --signal: light-dark(#e5533c, #f0715c); /* brand tomato, graphics only (see above) */
+  --bezel: light-dark(#1c2140, #3d4363); /* the phone outline round screenshots: ink by day, a quiet grey at night */
 
   --on-ink: light-dark(#f5f1e8, #1c2140); /* brand off-white, on --ink: 13.9:1 */
   --primary: light-dark(#1c2140, #f5f1e8); /* primary button ground */
