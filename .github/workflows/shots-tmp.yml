@@ -19,8 +19,3 @@ jobs:
       - run: sudo apt-get install -y -q fonts-noto-cjk > /dev/null & npm ci; wait
       - run: npm run check
       - run: node scripts/tmp/shots.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shots
-          path: shots
-          retention-days: 3

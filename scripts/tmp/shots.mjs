@@ -28,8 +28,8 @@ async function shot(name, path, w, h, dark, full) {
   console.log(name, JSON.stringify(info));
   await sleep(150);
   const clip = full ? { captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: info.h, scale: 1 } } : {};
-  const { data } = await send('Page.captureScreenshot', { format: 'png', ...clip });
-  writeFileSync(`${OUT}/${name}.png`, Buffer.from(data, 'base64'));
+  const { data } = await send('Page.captureScreenshot', { format: 'webp', quality: 78, ...clip });
+  for (let i = 0; i < data.length; i += 8000) console.log(`IMG ${name} ${data.slice(i, i + 8000)}`);
 }
 for (const [l, p] of [['zh', '/'], ['en', '/en/']]) for (const dark of [false, true]) {
   const d = dark ? '-dark' : '';
