@@ -13,9 +13,9 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-# Logos keep their names (they can change): a day fresh, then served stale for a week while revalidating. The brand folder
-# is listed file by file, not /brand/*, because /brand/ itself is a page (the brand assets page) and must stay no-cache:
-# a later rule for /brand/ did not take the splat's value back off.
+# Logos keep their names (they can change): a day fresh, then served stale for a week while revalidating. The brand and
+# products folders are listed file by file, not /brand/* or /products/*, because /brand/ and /products/ are also pages, which
+# must stay no-cache (scripts/verify-dist.mjs checks): a later rule for /brand/ did not take the splat's value back off.
 /brand/kit/*
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
@@ -40,7 +40,19 @@
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/products/*
+/products/unibooks.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/products/unibooks-dark.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/products/unicou.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/products/unicou-dark.svg
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
