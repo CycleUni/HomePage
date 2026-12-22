@@ -1,12 +1,14 @@
 ---
-// One product's page: what it is, who it is for, real screens, features, how it works, platforms, and links out to the
-// product's own site and help centre (which stays the place for guides and answers).
+// One product's page: what it is (with its first real screen beside the title), who it is for, features (each with its
+// screen where there is one, on alternating sides), how it works, platforms, and links out to the product's own site and
+// help centre (which stays the place for guides and answers).
 import Layout from "../layouts/Layout.astro";
 import Frame from "./Frame.astro";
 import { zhTW, en } from "../i18n/content";
 import { productPages } from "../i18n/products";
 import type { Lang } from "../i18n/content";
 import { productGraph } from "../seo/structured-data";
+import { phrases } from "../lib/phrases";
 
 interface Props {
   lang: Lang;
@@ -15,8 +17,8 @@ interface Props {
 const { lang, slug } = Astro.props;
 const t = lang === "en" ? en : zhTW;
 const p = productPages[lang][slug];
-const browser = p.shots.filter((s) => s.frame === "browser");
-const phones = p.shots.filter((s) => s.frame === "phone");
+const shown = p.features.filter((f) => f.shot);
+const listed = p.features.filter((f) => !f.shot);
 const pagePath = lang === "en" ? `/en/${slug}/` : `/${slug}/`;
 const ogImage = `/og/${slug}-${lang === "en" ? "en" : "zh"}.png`;
 const ogAlt = `${p.name}${lang === "en" ? ": " : "："}${p.headline}`;
@@ -26,6 +28,8 @@ const jsonLd = productGraph(lang, p, pagePath, t.path, "CycleUni");
 <Layout t={t} title={p.title} description={p.description} paths={{ "zh-TW": `/${slug}/`, en: `/en/${slug}/` }} ogImage={ogImage} ogAlt={ogAlt} jsonLd={jsonLd}>
   <section class="hero product-hero column" aria-labelledby="product-title">
     <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {p.back}</a></p>
+    <div class="product-hero-grid">
+    <div class="product-hero-text">
     <div class="product-id">
       <img class="product-icon theme-light" src={p.icon} alt="" width="56" height="56" />
       <img class="product-icon theme-dark" src={p.iconDark} alt="" width="56" height="56" />
@@ -34,23 +38,16 @@ const jsonLd = productGraph(lang, p, pagePath, t.path, "CycleUni");
         <p class="product-name" id="product-title">{p.name}</p>
       </div>
     </div>
-    <h1>{p.headline}</h1>
+    <h1>{phrases(p.headline).map((x) => <span class="phrase">{x}</span>)}</h1>
     <p class="lead">{p.lead}</p>
     <div class="actions">
       {p.links.slice(0, 2).map((l, i) => (
         <a class:list={["button", { secondary: i > 0 }]} href={l.href}>{l.label} {i === 0 && <span class="arrow" aria-hidden="true">↗</span>}</a>
       ))}
     </div>
-  </section>
-
-  <section class="shots column reveal" aria-label={p.shotsNote}>
-    {browser.map((s, i) => <Frame shot={s} eager={i === 0} />)}
-    {phones.length > 0 && (
-      <div class="phones">
-        {phones.map((s) => <Frame shot={s} />)}
-      </div>
-    )}
-    <p class="note shots-note">{p.shotsNote}</p>
+    </div>
+    <Frame shot={p.shots[0]} eager class="product-hero-shot" />
+    </div>
   </section>
 
   <section class="section reveal" aria-labelledby="audience-title">
@@ -66,14 +63,30 @@ const jsonLd = productGraph(lang, p, pagePath, t.path, "CycleUni");
     <div class="column">
       <div class="rule">
         <h2 id="features-title">{p.featuresTitle}</h2>
-        <ul class="features">
-          {p.features.map((f) => (
-            <li>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
+        <ul class="feature-rows">
+          {shown.map((f) => (
+            <li class:list={["feature-row", { "is-phone": f.shot!.frame === "phone" }]}>
+              <div class="feature-text">
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </div>
+              <div class="feature-media">
+                <Frame shot={f.shot!} />
+              </div>
             </li>
           ))}
         </ul>
+        {listed.length > 0 && (
+          <ul class="features features-rest">
+            {listed.map((f) => (
+              <li>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p class="note shots-note">{p.shotsNote}</p>
       </div>
     </div>
   </section>

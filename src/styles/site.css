@@ -715,19 +715,49 @@ footer.site a:hover {
   display: none;
 }
 
-/* Home hero: the text, and the cycle of books and classes beside it */
+/* A Chinese headline breaks between phrases (src/lib/phrases.ts), not inside a word; a phrase too long for the line still
+   wraps inside itself */
+.phrase {
+  display: inline-block;
+}
+
+/* Home hero: the text, and beside it UniCou on the web with the phone App over its corner; the cycle of books and classes
+   turns small behind them */
 .hero-home {
+  overflow-x: clip;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   align-items: center;
   gap: var(--space-7);
+  padding-block: var(--space-7);
 }
-.cycle {
+.hero-visual {
   position: relative;
-  width: 100%;
-  max-width: 320px;
+  padding: var(--space-8) 0 var(--space-6);
+}
+.hero-web {
+  position: relative;
+  z-index: 1;
+  width: 86%;
+}
+.hero-phone {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  width: 27%;
+  border-width: 5px;
+  border-radius: 22px;
+}
+/* Small, rising from behind the browser window's top corner */
+.cycle {
+  position: absolute;
+  z-index: 0;
+  top: -8px;
+  left: 4%;
+  width: 26%;
+  max-width: 150px;
   aspect-ratio: 1;
-  justify-self: end;
 }
 .cycle-art {
   display: block;
@@ -802,12 +832,18 @@ footer.site a:hover {
 @media (max-width: 860px) {
   .hero-home {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
+    gap: var(--space-5);
+    padding-block: var(--space-6) var(--space-5);
+  }
+  .hero-visual {
+    width: 100%;
+    max-width: 520px;
+    padding-top: var(--space-7);
   }
   .cycle {
-    max-width: 220px;
-    justify-self: center;
-    order: -1;
+    top: -24px;
+    width: 30%;
+    max-width: 140px;
   }
 }
 
@@ -864,8 +900,24 @@ a.plain:hover {
   text-align: center;
 }
 .frame-phone {
-  border: 6px solid var(--ink);
+  border: 6px solid var(--bezel);
   border-radius: 28px;
+}
+.frame-plain {
+  border-radius: var(--radius-l);
+}
+.frame.is-narrow {
+  max-width: 400px;
+  margin-inline: auto;
+}
+/* Screens are light pages: a little dimmer in the dark theme, so they don't glare against the dark page */
+:root[data-theme="dark"] .frame img {
+  filter: brightness(0.82);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .frame img {
+    filter: brightness(0.82);
+  }
 }
 .shot-link {
   display: block;
@@ -902,23 +954,78 @@ a.plain:hover {
 .product-hero h1 {
   max-width: 22em;
 }
-.shots {
+/* The text on the left, the product's first screen on the right; below 960px the screen follows the text */
+.product-hero-grid {
   display: grid;
-  gap: var(--space-5);
-  padding-bottom: var(--space-5);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-7);
 }
-.phones {
+.product-hero-shot {
+  align-self: center;
+}
+@media (max-width: 960px) {
+  .product-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+/* Features with a screen: one row each, text and screen side by side, the screen on the other side every other row */
+.feature-rows {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 260px));
-  justify-content: center;
-  gap: var(--space-6);
+  gap: var(--space-8);
+  margin-top: var(--space-5);
 }
-.shots-note {
-  text-align: center;
+.feature-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: var(--space-7);
+}
+.feature-row:nth-child(even) {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.feature-row:nth-child(even) .feature-media {
+  order: -1;
+}
+.feature-row.is-phone .frame {
+  width: min(220px, 100%);
+  margin-inline: auto;
+}
+.feature-text h3 {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.3;
+}
+.feature-text p {
+  margin-top: var(--space-3);
+  max-width: 30em;
+  color: var(--ink-2);
+  font-size: var(--text-md);
+}
+.features-rest {
+  grid-column: 1 / -1;
+  margin-top: var(--space-7);
+}
+.feature-rows + .shots-note,
+.features-rest + .shots-note {
+  grid-column: 1 / -1;
 }
 @media (max-width: 720px) {
-  .phones {
-    grid-template-columns: minmax(0, 260px);
+  .feature-rows {
+    gap: var(--space-7);
+  }
+  .feature-row,
+  .feature-row:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+  .feature-row:nth-child(even) .feature-media {
+    order: 0;
+  }
+  .feature-row.is-phone .frame {
+    width: min(230px, 70%);
   }
 }
 .features {
@@ -1433,8 +1540,21 @@ main:has(> .closing:last-child) + footer.site {
   .shot-link {
     display: none !important;
   }
-  .hero-home {
+  .hero-home,
+  .product-hero-grid,
+  .feature-row,
+  .feature-row:nth-child(even) {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .feature-row:nth-child(even) .feature-media {
+    order: 0;
+  }
+  .frame img {
+    filter: none !important;
+  }
+  .feature-row.is-phone .frame,
+  .hero-phone {
+    width: 180px;
   }
   /* Light files for every two-file image, to match the light colours */
   .theme-light {
@@ -1455,6 +1575,7 @@ main:has(> .closing:last-child) + footer.site {
   }
   /* Small blocks stay whole; a whole product entry does not (it would leave most of a page blank), only its screenshot */
   .frame,
+  .feature-row,
   .points li,
   .steps li,
   .features li,

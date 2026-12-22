@@ -1,17 +1,19 @@
 ---
-// A real product screenshot in a plain outline: a browser window (with the product's address) or a phone.
+// A real product screenshot in a plain outline: a browser window (with the product's address), a phone, or, for part of a
+// screen, just the outline.
 import type { Shot } from "../i18n/products";
 
 interface Props {
   shot: Shot;
   eager?: boolean;
+  class?: string;
 }
-const { shot, eager = false } = Astro.props;
+const { shot, eager = false, class: extra } = Astro.props;
 const loading = eager ? "eager" : "lazy";
 ---
 
 {shot.frame === "browser" ? (
-  <figure class="frame frame-browser">
+  <figure class:list={["frame", "frame-browser", extra]}>
     <div class="frame-bar" aria-hidden="true">
       <span class="frame-dots"><span></span><span></span><span></span></span>
       <span class="frame-address">{shot.address}</span>
@@ -19,7 +21,7 @@ const loading = eager ? "eager" : "lazy";
     <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={loading} decoding="async" />
   </figure>
 ) : (
-  <figure class="frame frame-phone">
+  <figure class:list={["frame", shot.frame === "phone" ? "frame-phone" : "frame-plain", { "is-narrow": shot.narrow }, extra]}>
     <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={loading} decoding="async" />
   </figure>
 )}
