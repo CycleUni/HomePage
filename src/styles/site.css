@@ -324,58 +324,6 @@ nav.site a[aria-current="page"] {
   }
 }
 
-/* Hero: one way in per audience, a row of three links divided by hairlines */
-.entries {
-  margin-top: var(--space-5);
-  max-width: 32em;
-}
-.entries p {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--muted);
-}
-.entries ul {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  margin-top: var(--space-1);
-  border-block: 1px solid var(--line-strong);
-}
-.entries li + li {
-  border-left: 1px solid var(--line);
-}
-.entries a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  height: 100%;
-  min-height: var(--tap-min);
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--text-base);
-  font-weight: 600;
-  line-height: 1.4;
-  text-decoration: none;
-}
-.entries li:first-child a {
-  padding-left: 0;
-}
-.entries a:hover {
-  text-decoration: underline;
-}
-/* Three rows on a phone: the English labels don't fit side by side */
-@media (max-width: 480px) {
-  .entries ul {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .entries li + li {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .entries a {
-    padding-inline: 0;
-  }
-}
-
 /* A section with its title across the top (and a link at the end of that line) and the content full width below */
 .section > .column > .rule.is-stacked {
   grid-template-columns: minmax(0, 1fr);
@@ -389,58 +337,6 @@ nav.site a[aria-current="page"] {
 }
 .section-head .links {
   margin-top: 0;
-}
-/* Where to start: one column per audience, each under its own rule. The one a link landed on gets the brand dot and an ink
-   rule, and the page stops high enough to keep the section's title in view above it. */
-.audiences {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5) var(--space-6);
-}
-.audiences li {
-  display: flex;
-  flex-direction: column;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--line-strong);
-}
-.audiences li:first-child {
-  scroll-margin-top: 128px;
-}
-@media (min-width: 861px) {
-  .audiences li {
-    scroll-margin-top: 128px;
-  }
-}
-.audiences h3 {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-xl);
-  font-weight: 800;
-}
-.audiences p {
-  margin-top: var(--space-2);
-  color: var(--ink-2);
-}
-.audiences .links {
-  margin-top: auto;
-  padding-top: var(--space-4);
-  color: var(--ink);
-}
-.audiences li:target {
-  border-top-color: var(--ink);
-}
-.audiences li:target h3::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--signal);
-}
-@media (max-width: 860px) {
-  .audiences {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* Questions (/faq/): the answers all show */
@@ -481,6 +377,27 @@ nav.site a[aria-current="page"] {
 }
 .showcase .points {
   margin-top: 0;
+}
+/* How to begin with this product, between its one-line summary and its links */
+.product-start {
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+}
+/* A web screen with the phone App over its corner */
+.shot-link.has-phone {
+  position: relative;
+  padding-bottom: var(--space-5);
+}
+.shot-link.has-phone .frame-browser {
+  width: 88%;
+}
+.shot-link.has-phone .frame-phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 25%;
+  border-width: 5px;
+  border-radius: 22px;
 }
 @media (min-width: 861px) {
   .showcase > li {
@@ -908,7 +825,7 @@ footer.site a:hover {
   display: inline-block;
 }
 
-/* Home hero: the text, and beside it UniCou on the web with the phone App over its corner; the cycle of books and classes
+/* Home hero: the text, and beside it a screen of each product, one over the other's corner; the cycle of books and classes
    turns small behind them */
 .hero-home {
   overflow-x: clip;
@@ -920,21 +837,21 @@ footer.site a:hover {
 }
 .hero-visual {
   position: relative;
-  padding: var(--space-8) 0 var(--space-6);
+  padding-top: var(--space-8);
 }
-.hero-web {
+.hero-books,
+.hero-class {
   position: relative;
-  z-index: 1;
-  width: 86%;
 }
-.hero-phone {
-  position: absolute;
+.hero-books {
+  z-index: 1;
+  width: 88%;
+}
+/* Over the lower right corner of the window above */
+.hero-class {
   z-index: 2;
-  right: 0;
-  bottom: 0;
-  width: 27%;
-  border-width: 5px;
-  border-radius: 22px;
+  width: 70%;
+  margin: -9% 0 0 auto;
 }
 /* Small, rising from behind the browser window's top corner */
 .cycle {
@@ -1266,7 +1183,17 @@ a.plain:hover {
     padding-top: var(--space-4);
   }
 }
-/* Six short items across the full width (data and security on the home page): three to a row where there is room */
+/* Three short items across the full width (data and security on the home page): side by side where there is room, and
+   otherwise one under the other, so none is left alone on a row */
+@media (max-width: 860px) {
+  .features.is-three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .features.is-three li:nth-child(2) {
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-4);
+  }
+}
 @media (min-width: 861px) {
   .features.is-three {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2036,8 +1963,7 @@ header.site {
   .frame img {
     filter: none !important;
   }
-  .feature-row.is-phone .frame,
-  .hero-phone {
+  .feature-row.is-phone .frame {
     width: 180px;
   }
   /* Light files for every two-file image, to match the light colours */
@@ -2065,7 +1991,6 @@ header.site {
   .features li,
   .principles li,
   .topics > li,
-  .audiences li,
   .questions li,
   .compare tr,
   .timeline li {

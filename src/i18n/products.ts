@@ -44,11 +44,13 @@ export interface ProductPage {
   lead: string;
   audienceTitle: string;
   audience: string;
-  /** [0] goes beside the title on this page and on the home page's product card. UniCou's [1], a phone, is layered over
-   *  [0] in the home page's hero. */
-  shots: Shot[];
-  /** The screen on the home page's product card, where it differs from shots[0] (UniCou's shots[0] is already in the hero). */
-  cardShot?: Shot;
+  /** The screen beside the title on this page. */
+  shot: Shot;
+  /** The home page: one screen of each product in the hero, and another in its product row, so no picture shows twice there.
+   *  rowPhone, a phone, is layered over the row's screen. */
+  heroShot: Shot;
+  rowShot: Shot;
+  rowPhone?: Shot;
   /** Where the screens come from, under the features. */
   shotsNote: string;
   featuresTitle: string;
@@ -97,7 +99,9 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       lead: 'UniBooks 是台灣大專院校的二手教科書搜尋與媒合平台。以 ISBN、書名或課程名稱找書，同一本書的所有賣家集中在同一頁比較書況與價格，再透過站內訊息與同校同學約好校園面交。平台只做資訊媒合，不經手買賣款項。',
       audienceTitle: '給誰用',
       audience: '台灣大專院校的學生：想用合理的價格買到指定教科書，或想把用完的書賣給需要的同學。瀏覽書籍不需要登入；刊登、下單與聊天需要先驗證 .edu.tw 校園信箱。',
-      shots: [{ ...UNIBOOKS_DESKTOP, alt: 'UniBooks 首頁：輸入書名、ISBN、課程或教授搜尋二手書' }],
+      shot: { ...UNIBOOKS_DESKTOP, alt: 'UniBooks 首頁：輸入書名、ISBN、課程或教授搜尋二手書' },
+      heroShot: { ...UNIBOOKS_DESKTOP, alt: 'UniBooks 首頁：輸入書名、ISBN、課程或教授搜尋二手書' },
+      rowShot: { ...UNIBOOKS_ALERT, alt: 'UniBooks 首頁的「找不到你要的課本？」區塊，按「搜尋並登記」登記求書' },
       shotsNote: '畫面取自 unibooks.app 首頁。',
       featuresTitle: '功能',
       features: [
@@ -139,11 +143,10 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       lead: 'UniCou 是給大專院校課堂使用的互動教學平台。教師開課、匯入名單後，每一堂課的點名與作答紀錄都累積在同一門課裡，期末一次匯出；學生打開 UniCou，看到的就是今天這堂課現在要做的事。',
       audienceTitle: '給誰用',
       audience: '大專院校的教師、助教與學生。教師匯入名單時，學生用名單上的 Email 登入就會自動進入課程。',
-      shots: [
-        { ...UNICOU_DESKTOP, alt: 'UniCou 網頁版的今天頁：待辦作業與最新公告' },
-        phone('live', 'UniCou 手機畫面的即時題目：學生作答單選題後顯示已作答'),
-      ],
-      cardShot: unicouWeb('projector', 'UniCou 投影模式：全螢幕顯示題目、已作答人數與各選項票數'),
+      shot: { ...UNICOU_DESKTOP, alt: 'UniCou 網頁版的今天頁：待辦作業與最新公告' },
+      rowShot: unicouWeb('live-console-revealed', 'UniCou 網頁版的教師主控台：即時題目的票數、正解與作答名單'),
+      rowPhone: phone('live', 'UniCou 手機畫面的即時題目：學生作答單選題後顯示已作答'),
+      heroShot: unicouWeb('projector', 'UniCou 投影模式：全螢幕顯示題目、已作答人數與各選項票數'),
       shotsNote: '畫面取自 UniCou 使用說明，課程與人名都是範例資料。',
       featuresTitle: '功能',
       features: [
@@ -199,7 +202,9 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       lead: 'UniBooks is a second-hand textbook search and matching platform for universities in Taiwan. Find a book by ISBN, title or course name, compare condition and price from every seller on one page, then arrange a meet-up on campus through in-app messages. UniBooks only matches buyers and sellers and never handles payment.',
       audienceTitle: 'Who it’s for',
       audience: 'University students in Taiwan who want their required textbooks at a fair price, or want to sell the ones they have finished with. Browsing needs no account; listing, ordering and chatting need a verified .edu.tw school email.',
-      shots: [{ ...UNIBOOKS_DESKTOP, alt: 'The UniBooks home page: search second-hand books by title, ISBN, course or teacher' }],
+      shot: { ...UNIBOOKS_DESKTOP, alt: 'The UniBooks home page: search second-hand books by title, ISBN, course or teacher' },
+      heroShot: { ...UNIBOOKS_DESKTOP, alt: 'The UniBooks home page: search second-hand books by title, ISBN, course or teacher' },
+      rowShot: { ...UNIBOOKS_ALERT, alt: 'The “Can’t find your textbook?” box on the UniBooks home page, where you register a request' },
       shotsNote: 'Screens from the unibooks.app home page, in Chinese.',
       featuresTitle: 'Features',
       features: [
@@ -241,11 +246,10 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       lead: 'UniCou is an interactive teaching platform for university classes. Once a teacher creates a course and imports the class list, every class adds its attendance and answers to the same course, ready to export at the end of term. Students open UniCou and see what today’s class needs from them right now.',
       audienceTitle: 'Who it’s for',
       audience: 'University teachers, teaching assistants and students. When a teacher imports the class list, students who sign in with the email on the list join the course automatically.',
-      shots: [
-        { ...UNICOU_DESKTOP, alt: 'UniCou on the web, the Today page: assignments due and latest announcements' },
-        phone('live', 'UniCou on a phone, a live question: a student has answered a multiple-choice question'),
-      ],
-      cardShot: unicouWeb('projector', 'UniCou projector mode: the question full screen with how many have answered and the votes for each option'),
+      shot: { ...UNICOU_DESKTOP, alt: 'UniCou on the web, the Today page: assignments due and latest announcements' },
+      rowShot: unicouWeb('live-console-revealed', 'UniCou on the web, the teacher’s console: a live question’s votes, the right answer and who has answered'),
+      rowPhone: phone('live', 'UniCou on a phone, a live question: a student has answered a multiple-choice question'),
+      heroShot: unicouWeb('projector', 'UniCou projector mode: the question full screen with how many have answered and the votes for each option'),
       shotsNote: 'Screens from the UniCou user guide, with a sample course and sample names, in Chinese.',
       featuresTitle: 'Features',
       features: [

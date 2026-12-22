@@ -1,11 +1,12 @@
 ---
-// The home page body, the same for every language: hero (with UniCou's real screens and one way in per audience), products, where to
-// start (students, teachers, schools), CycleUni account, data and security, team, and a closing band with a way into each product. Each thing is said once here: products and team are short
-// summaries that link to their own pages (/products/, /team/), which have the detail; "how we work" lives on the team page;
-// the contact addresses are in the footer of every page and on /contact/. The layout changes from section to section on
-// purpose: large screens for the products, three columns for where to start and for data and security, title beside text for
-// the account and the team. Product cards keep two links, their page here and
-// the app; help centres and GitHub are on the product pages and in the footer.
+// The home page body, the same for every language: hero (one button and one real screen per product), products, CycleUni
+// account, data and security, team, and a closing band with a way into each product. Visitors are sorted by what they came to
+// do, not by who they are: how to begin with a product (and UniCou's demo and teacher application) is in its row, and working
+// with schools is on /contact/#schools. Each thing is said once here: products and team are short summaries that link to their
+// own pages (/products/, /team/), which have the detail; "how we work" lives on the team page; the contact addresses are in
+// the footer of every page and on /contact/. The layout changes from section to section on purpose: large screens for the
+// products, three columns for data and security, title beside text for the account and the team. Help centres and GitHub are
+// on the product pages and in the footer.
 import Layout from "../layouts/Layout.astro";
 import Frame from "./Frame.astro";
 import { productPages } from "../i18n/products";
@@ -17,7 +18,6 @@ interface Props {
 }
 const { t } = Astro.props;
 const pages = productPages[t.lang];
-const unicou = pages.unicou;
 ---
 
 <Layout t={t}>
@@ -27,20 +27,13 @@ const unicou = pages.unicou;
       <h1 id="hero-title">{phrases(t.hero.title).map((x) => <span class="phrase">{x}</span>)}</h1>
       <p class="lead">{t.hero.lead}</p>
       <div class="actions">
-        <a class="button" href="#products">{t.hero.primary} <span class="arrow is-down" aria-hidden="true">↓</span></a>
-      </div>
-      <!-- One way in per audience, down to its own part of "where to start". -->
-      <div class="entries">
-        <p id="entries-label">{t.hero.entries}</p>
-        <ul aria-labelledby="entries-label">
-          {t.start.items.map((s) => (
-            <li><a href={`#${s.id}`}>{s.title} <span class="arrow is-down" aria-hidden="true">↓</span></a></li>
-          ))}
-        </ul>
+        {t.hero.actions.map((a, i) => (
+          <a class:list={["button", { secondary: i > 0 }]} href={a.href}>{a.label} <span class="arrow" aria-hidden="true">→</span></a>
+        ))}
       </div>
     </div>
-    <!-- UniCou on the web with the phone App over it, and behind them, small, the cycle of books and classes going round the
-         CycleUni mark (decoration only; it moves only without "reduce motion"). -->
+    <!-- UniBooks with UniCou's projector mode over its corner, and behind them, small, the cycle of books and classes going
+         round the CycleUni mark (decoration only; it moves only without "reduce motion"). -->
     <div class="hero-visual">
       <div class="cycle" aria-hidden="true">
     <svg class="cycle-art" viewBox="0 0 320 320" width="320" height="320" aria-hidden="true" focusable="false">
@@ -63,8 +56,8 @@ const unicou = pages.unicou;
         <img class="cycle-mark theme-light" src="/brand/cycleuni-icon-transparent-light.svg" alt="" width="70" height="70" />
         <img class="cycle-mark theme-dark" src="/brand/cycleuni-icon-transparent-dark.svg" alt="" width="70" height="70" />
       </div>
-      <Frame shot={unicou.shots[0]} eager class="hero-web" />
-      <Frame shot={unicou.shots[1]} eager class="hero-phone" />
+      <Frame shot={pages.unibooks.heroShot} eager class="hero-books" />
+      <Frame shot={pages.unicou.heroShot} eager class="hero-class" />
     </div>
   </section>
 
@@ -76,12 +69,12 @@ const unicou = pages.unicou;
             <h2 id="products-title">{t.products.title}</h2>
             <p class="intro">{t.products.intro}</p>
           </div>
-          <p class="links"><a href={t.path + "products/"}>{t.products.all} <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p class="links"><a href={t.path + "products/"}>{t.products.all} <span class="arrow" aria-hidden="true">→</span></a><a href={t.path + "faq/"}>{t.products.faq} <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
         <!-- One full-width row per product: the words and a large screen side by side, on the other side for every other
              product, then its four points in a row. -->
         <ul class="showcase">
-          {t.products.items.map((p) => (
+          {t.products.items.map((p) => ({ ...p, screens: pages[p.id as "unibooks" | "unicou"] })).map((p) => (
             <li id={p.id}>
               <div class="showcase-text">
                 <img class="product-icon theme-light" src={p.icon} alt="" width="56" height="56" />
@@ -91,13 +84,16 @@ const unicou = pages.unicou;
                   <span class:list={["status", { soon: !p.live }]}>{p.status}</span>
                 </div>
                 <p class="product-summary">{p.summary}</p>
+                <p class="product-start">{p.start}</p>
                 <p class="links">
                   <a href={p.page}>{p.more} <span class="arrow" aria-hidden="true">→</span></a>
+                  {p.startLinks.map((l) => <a href={l.href}>{l.label}</a>)}
                   <a href={p.links[0].href}>{p.links[0].label}</a>
                 </p>
               </div>
-              <a class="shot-link" href={p.page} tabindex="-1" aria-hidden="true">
-                <Frame shot={pages[p.id as "unibooks" | "unicou"].cardShot ?? pages[p.id as "unibooks" | "unicou"].shots[0]} />
+              <a class:list={["shot-link", { "has-phone": p.screens.rowPhone }]} href={p.page} tabindex="-1" aria-hidden="true">
+                <Frame shot={p.screens.rowShot} />
+                {p.screens.rowPhone && <Frame shot={p.screens.rowPhone} />}
               </a>
               <ul class="points">
                 {p.points.map((pt) => (
@@ -107,30 +103,6 @@ const unicou = pages.unicou;
                   </li>
                 ))}
               </ul>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Where to start: one column per audience; the hero's entries land on them (the one arrived at is marked, :target). -->
-  <section class="section reveal" id="start" aria-labelledby="start-title">
-    <div class="column">
-      <div class="rule is-stacked">
-        <div class="section-head">
-          <div>
-            <h2 id="start-title">{t.start.title}</h2>
-            <p class="intro">{t.start.intro}</p>
-          </div>
-          <p class="links"><a href={t.path + "faq/"}>{t.start.faq} <span class="arrow" aria-hidden="true">→</span></a></p>
-        </div>
-        <ul class="audiences">
-          {t.start.items.map((s) => (
-            <li id={s.id}>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              <p class="links">{s.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
             </li>
           ))}
         </ul>
