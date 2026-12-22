@@ -42,7 +42,7 @@ npm run deploy     # 建置並 wrangler deploy
 - 動態（系統開啟「減少動態效果」時全部不動）：換頁淡入用瀏覽器內建的跨頁轉場（`site.css` 的 `@view-transition`，頁首不動，不支援的瀏覽器照舊換頁）；`src/scripts/prefetch.ts` 在滑鼠停在站內頁面連結上、聚焦或觸控時先載入那一頁（不碰 `/account`、`/about` 等其他 Worker 的路徑，省流量模式與 2G 不載）；按鈕按下的回饋與連結箭頭的移動在 `site.css`。
 - `src/components/Demo.astro` ＋ `src/scripts/demo.ts`：UniCou 頁「課堂即時作答」的操作短動畫，用說明中心同一題的真實畫面（老師主控台 t31、t33，學生手機 s10–s13）依序切換，畫在 `products.ts` 的 `demo`。進入畫面一半以上才播、播兩輪停在最後一格，有暫停鍵，步驟可點；沒有 JavaScript 時顯示最後一格。
 - `src/scripts/copy.ts`：聯絡頁信箱旁的「複製」按鈕，沒有 JavaScript 或瀏覽器不能寫入剪貼簿時不顯示。
-- `public/analytics.js`：GA4（`G-PYHFPMWCZV`）設定；`gtag.js` 非同步載入。CSP 只為 GA4 開放 `www.googletagmanager.com` 與 `*.google-analytics.com`。
+- `public/analytics.js`：GA4（`G-PYHFPMWCZV`）設定；`gtag.js` 非同步載入。CSP 為 GA4 開放 `www.googletagmanager.com` 與 `*.google-analytics.com`。
 - `src/layouts/Layout.astro`：頁首、頁尾、meta 與 hreflang。窄螢幕（≤720px）的頁首區塊連結收進頁首左邊的選單圖示按鈕（無文字、無外框，aria-label「選單」），由 `src/scripts/menu.ts` 控制（aria-expanded、Esc 關閉並回到按鈕）；沒有 JavaScript 時按鈕不顯示，同樣的連結在頁尾。頁尾的產品連結與客服信箱取自 `src/i18n/content.ts`。
 - `src/styles/tokens.css`：色彩、字型、間距、圓角，取自 UniAuth `web/src/styles/tokens.css`（CycleUni 品牌套件：墨藍 `#1C2140`、米白 `#F5F1E8`、番茄紅 `#E5533C`、Plus Jakarta Sans），讓官網與同網域的帳號頁看起來是同一個品牌。改色票時兩邊一起改。
 - `public/brand/`：CycleUni-logo 的 SVG，`viewBox` 已裁到墨跡（與 UniAuth `scripts/sync-brand.mjs` 相同數值），CSS 高度就是看得見的高度。
@@ -50,6 +50,7 @@ npm run deploy     # 建置並 wrangler deploy
 - 品牌素材頁 `/brand/`（與 `/en/brand/`）：`src/i18n/brand.ts`、`src/components/BrandPage.astro`。可下載的檔案在 `public/brand/kit/`，是 CycleUni/CycleUni-logo、UniBooks `client/public/icons/`、UniCou-About `docs/public/` 原檔的複本（原檔改了要再複製一次）；`/brand/cycleuni-brand-kit.zip` 在建置時由 `src/pages/brand/cycleuni-brand-kit.zip.ts` 從同一批檔案打包。
 - 更新紀錄頁 `/changelog/`（與 `/en/changelog/`）：`src/i18n/milestones.ts`，每一項的日期取自 GitHub 的 commit 或 repo 建立日期，依據寫在該項的註解。
 - Google Analytics 只在隱私權聲明第十之一節列出的頁面（首頁與產品頁）載入；其他頁面在 `Layout` 傳 `analytics={false}`。要在新頁面統計，先改隱私權聲明（CycleUni/About）。
+- Cloudflare Web Analytics 由 Cloudflare 在送出每一頁時自動加上（不在 dist 裡），涵蓋全站，寫在隱私權聲明第十之二節。CSP 的 `script-src` 為它開放 `static.cloudflareinsights.com`；資料送回同網域的 `/cdn-cgi/rum`。開關在 Cloudflare 的 Web Analytics。
 - `public/_headers`：CSP（只允許 `'self'`，沒有 `'unsafe-inline'`）與快取。
 
 ## 設計原則（同 UniAuth）

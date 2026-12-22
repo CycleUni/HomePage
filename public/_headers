@@ -1,7 +1,9 @@
-# Every page and file of this site. No inline script or style (scripts/verify-dist.mjs). The only third party is Google
-# Analytics 4 (gtag.js from www.googletagmanager.com, hits to *.google-analytics.com), the hosts Google lists for GA4 under a CSP.
+# Every page and file of this site. No inline script or style (scripts/verify-dist.mjs). Two third parties:
+# - Google Analytics 4 (gtag.js from www.googletagmanager.com, hits to *.google-analytics.com), the hosts Google lists for GA4 under a CSP.
+# - Cloudflare Web Analytics: Cloudflare adds its script (static.cloudflareinsights.com) to every page as it is served, so it is not in
+#   dist. The script reports to /cdn-cgi/rum on this domain, which connect-src 'self' covers. Privacy policy: section 10B (CycleUni/About).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Cache-Control: no-cache
