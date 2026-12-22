@@ -181,13 +181,16 @@ const navLinks = [
           </div>
         </nav>
       </div>
-      <div class="column foot-legal">
-        <span>{t.footer.copyright}</span>
-        <ul>
-          <li><a href={t.footer.termsHref}>{t.footer.terms}</a></li>
-          <li><a href={t.footer.privacyHref}>{t.footer.privacy}</a></li>
-          <li><a class="foot-lang" href={otherPath} hreflang={t.nav.otherLang} lang={t.nav.otherLang} aria-label={t.nav.otherLabel}>{t.nav.other}</a></li>
-        </ul>
+      <!-- The column outside, so the line above this row is as wide as the text and not as the column with its gutters -->
+      <div class="column">
+        <div class="foot-legal">
+          <span>{t.footer.copyright}</span>
+          <ul>
+            <li><a href={t.footer.termsHref}>{t.footer.terms}</a></li>
+            <li><a href={t.footer.privacyHref}>{t.footer.privacy}</a></li>
+            <li><a class="foot-lang" href={otherPath} hreflang={t.nav.otherLang} lang={t.nav.otherLang} aria-label={t.nav.otherLabel}>{t.nav.other}</a></li>
+          </ul>
+        </div>
       </div>
     </footer>
     <script>

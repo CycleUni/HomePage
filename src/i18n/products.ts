@@ -3,7 +3,7 @@
 // so these pages introduce and link out rather than repeat them.
 // Screenshots (src/assets/shots/) are real: UniBooks' home page at unibooks.app (whole, and two 2x crops of its search area and
 // its "can't find your textbook?" card), and UniCou screens from its user guide (CycleUni/UniCou-About docs/guide/images:
-// t00-teacher-home, s12-live-answered, s23-checkin-done, s13-live-revealed, t34-projector, s36-exam-result, t75-exam-stats,
+// t38-live-hotspot, s17-live-hotspot, s12-live-answered, s23-checkin-done, s13-live-revealed, t34-projector, s36-exam-result, t75-exam-stats,
 // s51-timetable, and for the live-question walk-through t31-live-console-start, t33-live-revealed, s10-live-question,
 // s11-live-selected), which show the real App on a sample course without the demo build's banner.
 import type { Lang } from './content';
@@ -44,8 +44,10 @@ export interface ProductPage {
   lead: string;
   audienceTitle: string;
   audience: string;
-  /** The screen beside the title on this page. */
+  /** The screen beside the title on this page; shotPhone, a phone, is layered over its corner. Not a screen the features below
+   *  show again. */
   shot: Shot;
+  shotPhone?: Shot;
   /** The home page: one screen of each product in the hero, and another in its product row, so no picture shows twice there.
    *  rowPhone, a phone, is layered over the row's screen. */
   heroShot: Shot;
@@ -67,7 +69,6 @@ export interface ProductPage {
 }
 
 const UNIBOOKS_DESKTOP = { src: shotUrl('unibooks-desktop'), width: 1280, height: 472, frame: 'browser' as const, address: 'unibooks.app' };
-const UNICOU_DESKTOP = { src: shotUrl('unicou-desktop'), width: 1280, height: 640, frame: 'browser' as const, address: 'unicou.app' };
 // schema.org application types and categories (https://schema.org/SoftwareApplication); operatingSystem as in `platforms`.
 const UNIBOOKS_SCHEMA = { type: 'WebApplication' as const, category: 'ShoppingApplication', operatingSystem: 'Web' };
 // UniCou's iOS and Android apps are not in the App Store or Google Play yet (checked 2026-12-20): list them here once they are.
@@ -143,7 +144,8 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       lead: 'UniCou 是給大專院校課堂使用的互動教學平台。教師開課、匯入名單後，每一堂課的點名與作答紀錄都累積在同一門課裡，期末一次匯出；學生打開 UniCou，看到的就是今天這堂課現在要做的事。',
       audienceTitle: '給誰用',
       audience: '大專院校的教師、助教與學生。教師匯入名單時，學生用名單上的 Email 登入就會自動進入課程。',
-      shot: { ...UNICOU_DESKTOP, alt: 'UniCou 網頁版的今天頁：待辦作業與最新公告' },
+      shot: unicouWeb('hotspot-console', 'UniCou 網頁版的教師主控台：老師出了一題在圖上點位置的題目，31 人中已有 25 人作答，每個點是一位學生的答案'),
+      shotPhone: phone('hotspot-question', 'UniCou 手機畫面的同一題：學生在圖上點好位置，準備送出'),
       rowShot: unicouWeb('live-console-revealed', 'UniCou 網頁版的教師主控台：即時題目的票數、正解與作答名單'),
       rowPhone: phone('live', 'UniCou 手機畫面的即時題目：學生作答單選題後顯示已作答'),
       heroShot: unicouWeb('projector', 'UniCou 投影模式：全螢幕顯示題目、已作答人數與各選項票數'),
@@ -246,7 +248,8 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       lead: 'UniCou is an interactive teaching platform for university classes. Once a teacher creates a course and imports the class list, every class adds its attendance and answers to the same course, ready to export at the end of term. Students open UniCou and see what today’s class needs from them right now.',
       audienceTitle: 'Who it’s for',
       audience: 'University teachers, teaching assistants and students. When a teacher imports the class list, students who sign in with the email on the list join the course automatically.',
-      shot: { ...UNICOU_DESKTOP, alt: 'UniCou on the web, the Today page: assignments due and latest announcements' },
+      shot: unicouWeb('hotspot-console', 'UniCou on the web, the teacher’s console: a question answered by tapping a place on a picture, with 25 of 31 students in and a dot for each answer'),
+      shotPhone: phone('hotspot-question', 'UniCou on a phone, the same question: a student has tapped a place on the picture and is ready to send it'),
       rowShot: unicouWeb('live-console-revealed', 'UniCou on the web, the teacher’s console: a live question’s votes, the right answer and who has answered'),
       rowPhone: phone('live', 'UniCou on a phone, a live question: a student has answered a multiple-choice question'),
       heroShot: unicouWeb('projector', 'UniCou projector mode: the question full screen with how many have answered and the votes for each option'),
