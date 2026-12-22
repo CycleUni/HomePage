@@ -10,10 +10,12 @@
 
 # Cloudflare joins the same header from every matching rule with commas, so a rule that wants another value first detaches
 # what the rule above set ("! Cache-Control") and must come after it.
-# Built files carry a content hash in their name: cache for a year.
+# Built files carry a content hash in their name, so they never go stale, but keep this at a day, with no "immutable" and no
+# stale-while-revalidate: the rule goes by address, so it also covers a missing file. For a minute or two at each deploy some of
+# Cloudflare's locations have the new pages but not yet the new files, and a browser keeps that "not found" as long as this says.
 /_astro/*
   ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 # Logos keep their names (they can change): a day fresh, then served stale for a week while revalidating. The brand and
 # products folders are listed file by file, not /brand/* or /products/*, because /brand/ and /products/ are also pages, which
