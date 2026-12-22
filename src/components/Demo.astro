@@ -5,12 +5,13 @@
 // are buttons that jump to a step (and pause), and the pause button is there only while it can play.
 // Without JavaScript the last frame shows, with the steps as a plain list.
 import type { Demo } from "../i18n/products";
+import { shotUrl } from "../lib/shots";
 
 interface Props {
   demo: Demo;
 }
 const { demo } = Astro.props;
-const shot = (name: string) => `/shots/unicou-${name}.webp`;
+const shot = (name: string) => shotUrl(`unicou-${name}`);
 const webs = [...new Set(demo.frames.map((f) => f.web))];
 const phones = [...new Set(demo.frames.map((f) => f.phone))];
 const last = demo.frames[demo.frames.length - 1];

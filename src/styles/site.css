@@ -830,6 +830,13 @@ footer.site a:hover {
   margin-top: var(--space-3);
   color: var(--ink-2);
 }
+.not-found [lang="en"] {
+  margin-top: var(--space-7);
+}
+.not-found h2 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
