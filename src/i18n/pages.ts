@@ -18,13 +18,12 @@ interface Link {
 export interface ProductsPageText {
   title: string;
   description: string;
-  eyebrow: string;
+  /** This page's name in the breadcrumb. */
+  crumb: string;
   headline: string;
   lead: string;
-  back: string;
   listTitle: string;
   listIntro: string;
-  audienceLabel: string;
   /** The link to the product's own page on this site. */
   more: string;
   compareTitle: string;
@@ -43,10 +42,10 @@ export interface ProductsPageText {
 export interface TeamPageText {
   title: string;
   description: string;
-  eyebrow: string;
+  /** This page's name in the breadcrumb. */
+  crumb: string;
   headline: string;
   lead: string;
-  back: string;
   memberTitle: string;
   member: { name: string; role: string; school: string; text: string; github: string };
   builtTitle: string;
@@ -69,10 +68,10 @@ export interface TeamPageText {
 export interface ContactPageText {
   title: string;
   description: string;
-  eyebrow: string;
+  /** This page's name in the breadcrumb. */
+  crumb: string;
   headline: string;
   lead: string;
-  back: string;
   topicsTitle: string;
   topicsIntro: string;
   topics: { title: string; text: string; email: string; links: Link[] }[];
@@ -94,10 +93,10 @@ export interface ContactPageText {
 export interface FaqPageText {
   title: string;
   description: string;
-  eyebrow: string;
+  /** This page's name in the breadcrumb. */
+  crumb: string;
   headline: string;
   lead: string;
-  back: string;
   /** One group per audience. Answers stay to what someone needs before starting; how-to questions belong to the products'
    * help centres. Each answer's source is in the comment above it. */
   groups: { title: string; items: { q: string; a: string; links?: Link[] }[] }[];
@@ -110,13 +109,11 @@ export const productsPage: Record<Lang, ProductsPageText> = {
   'zh-TW': {
     title: '產品｜CycleUni 易校網',
     description: 'CycleUni 的產品：二手教科書平台 UniBooks 與課堂即時互動平台 UniCou，各自給誰用、做什麼、在哪些平台、怎麼登入與收不收費。',
-    eyebrow: '產品',
+    crumb: '產品',
     headline: '兩個產品，都為大專院校的書與課而做。',
     lead: 'UniBooks 讓二手教科書在同學之間找到下一位主人，UniCou 讓一堂課的點名、提問與作答留在同一門課裡。兩者都已經上線，都由 CycleUni 開發與營運。',
-    back: '回到 CycleUni',
     listTitle: '產品一覽',
     listIntro: '每個產品都有自己的網站與說明中心；這裡先告訴你它們各自做什麼。',
-    audienceLabel: '給誰用',
     more: '產品介紹',
     compareTitle: '比較一下',
     compareIntro: '兩個產品解決不同的事，可以只用其中一個。',
@@ -142,13 +139,11 @@ export const productsPage: Record<Lang, ProductsPageText> = {
   en: {
     title: 'Products | CycleUni',
     description: 'CycleUni’s products: UniBooks, a second-hand textbook platform, and UniCou, a live class interaction platform. Who each is for, what it does, where it runs, how you sign in and what it costs.',
-    eyebrow: 'Products',
+    crumb: 'Products',
     headline: 'Two products, both made for books and classes at university.',
     lead: 'UniBooks helps second-hand textbooks find their next owner among classmates, and UniCou keeps a class’s attendance, questions and answers in one course. Both are live, and both are built and run by CycleUni.',
-    back: 'Back to CycleUni',
     listTitle: 'Our products',
     listIntro: 'Each product has its own site and help centre. Here is what each one does.',
-    audienceLabel: 'Who it’s for',
     more: 'Product page',
     compareTitle: 'Side by side',
     compareIntro: 'The two products solve different things, and you can use just one of them.',
@@ -177,10 +172,9 @@ export const teamPage: Record<Lang, TeamPageText> = {
   'zh-TW': {
     title: '團隊｜CycleUni 易校網',
     description: 'CycleUni 目前由一位大學生開發與營運：認識做 UniBooks、UniCou 與 CycleUni 帳號的人，為什麼做、怎麼做，以及一路走來的重要時刻。',
-    eyebrow: '團隊',
+    crumb: '團隊',
     headline: '目前由一位大學生開發與營運。',
     lead: 'UniBooks、UniCou 與 CycleUni 帳號，從規劃、寫程式到上線後的維護，目前都由同一位大學生負責。',
-    back: '回到 CycleUni',
     memberTitle: '成員',
     member: {
       name: '周恭煥',
@@ -215,10 +209,9 @@ export const teamPage: Record<Lang, TeamPageText> = {
   en: {
     title: 'Team | CycleUni',
     description: 'CycleUni is currently built and run by one university student: who makes UniBooks, UniCou and the CycleUni account, why, how, and the main moments so far.',
-    eyebrow: 'Team',
+    crumb: 'Team',
     headline: 'Currently built and run by one university student.',
     lead: 'One university student plans, builds and runs UniBooks, UniCou and the CycleUni account, from the first plan to looking after them once they are live.',
-    back: 'Back to CycleUni',
     memberTitle: 'Member',
     member: {
       name: '周恭煥',
@@ -256,10 +249,9 @@ export const contactPage: Record<Lang, ContactPageText> = {
   'zh-TW': {
     title: '聯絡我們｜CycleUni 易校網',
     description: '聯絡 CycleUni：UniBooks、UniCou 與 CycleUni 帳號各有客服信箱，學校與系所合作、個人資料請求該寄到哪裡，寫信時附上什麼最快。',
-    eyebrow: '聯絡',
+    crumb: '聯絡',
     headline: '有問題、有想法，都歡迎寫信給我們。',
     lead: '想法、批評與鼓勵都歡迎。寄到負責那件事的信箱最快，下面依主題列出各個信箱。',
-    back: '回到 CycleUni',
     copy: '複製',
     copied: '已複製',
     topicsTitle: '寄到哪裡',
@@ -315,10 +307,9 @@ export const contactPage: Record<Lang, ContactPageText> = {
   en: {
     title: 'Contact us | CycleUni',
     description: 'Contact CycleUni: UniBooks, UniCou and the CycleUni account each have a support address. Where to write about schools and personal data, and what to include for the fastest answer.',
-    eyebrow: 'Contact',
+    crumb: 'Contact',
     headline: 'Questions or ideas, we’d like to hear them.',
     lead: 'Ideas, criticism and encouragement are all welcome. The address that looks after the thing you need is the fastest way, and each topic’s address is below.',
-    back: 'Back to CycleUni',
     copy: 'Copy',
     copied: 'Copied',
     topicsTitle: 'Where to write',
@@ -377,10 +368,9 @@ export const faqPage: Record<Lang, FaqPageText> = {
   'zh-TW': {
     title: '常見問題｜CycleUni 易校網',
     description: 'UniBooks 與 UniCou 要不要付費、要不要下載 App、教師怎麼申請開課、資料存放在哪裡、怎麼刪除帳號，開始使用之前的常見問題。',
-    eyebrow: '常見問題',
+    crumb: '常見問題',
     headline: '開始使用之前，先看這幾題。',
     lead: '費用、帳號、教師申請與資料存放，答案都在這裡。操作步驟寫在各產品的說明中心。',
-    back: '回到 CycleUni',
     groups: [
       {
         title: '一般',
@@ -434,10 +424,9 @@ export const faqPage: Record<Lang, FaqPageText> = {
   en: {
     title: 'Common questions | CycleUni',
     description: 'What UniBooks and UniCou cost, whether you need an app, how teachers apply to open a course, where data is kept and how to delete an account.',
-    eyebrow: 'Common questions',
+    crumb: 'Common questions',
     headline: 'A few answers before you start.',
     lead: 'Cost, accounts, teacher applications and where data is kept are all here. Step-by-step guides are in each product’s help centre.',
-    back: 'Back to CycleUni',
     groups: [
       {
         title: 'General',

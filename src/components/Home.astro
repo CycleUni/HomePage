@@ -2,7 +2,9 @@
 // The home page body, the same for every language: hero (with UniCou's real screens and one way in per audience), products, where to
 // start (students, teachers, schools), CycleUni account, data and security, team, and a closing band with a way into each product. Each thing is said once here: products and team are short
 // summaries that link to their own pages (/products/, /team/), which have the detail; "how we work" lives on the team page;
-// the contact addresses are in the footer of every page and on /contact/. Product cards keep two links, their page here and
+// the contact addresses are in the footer of every page and on /contact/. The layout changes from section to section on
+// purpose: large screens for the products, three columns for where to start and for data and security, title beside text for
+// the account and the team. Product cards keep two links, their page here and
 // the app; help centres and GitHub are on the product pages and in the footer.
 import Layout from "../layouts/Layout.astro";
 import Frame from "./Frame.astro";
@@ -18,7 +20,7 @@ const pages = productPages[t.lang];
 const unicou = pages.unicou;
 ---
 
-<Layout t={t} sections>
+<Layout t={t}>
   <section class="hero hero-home column" aria-labelledby="hero-title">
     <div class="hero-text">
       <p class="eyebrow">{t.hero.eyebrow}</p>
@@ -68,41 +70,43 @@ const unicou = pages.unicou;
 
   <section class="section reveal" id="products" aria-labelledby="products-title">
     <div class="column">
-      <div class="rule">
-        <div>
-          <h2 id="products-title">{t.products.title}</h2>
-          <p class="intro">{t.products.intro}</p>
+      <div class="rule is-stacked">
+        <div class="section-head">
+          <div>
+            <h2 id="products-title">{t.products.title}</h2>
+            <p class="intro">{t.products.intro}</p>
+          </div>
           <p class="links"><a href={t.path + "products/"}>{t.products.all} <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
-        <ul class="products">
+        <!-- One full-width row per product: the words and a large screen side by side, on the other side for every other
+             product, then its four points in a row. -->
+        <ul class="showcase">
           {t.products.items.map((p) => (
             <li id={p.id}>
-              <span>
+              <div class="showcase-text">
                 <img class="product-icon theme-light" src={p.icon} alt="" width="56" height="56" />
                 <img class="product-icon theme-dark" src={p.iconDark} alt="" width="56" height="56" />
-              </span>
-              <div>
                 <div class="product-head">
                   <h3><a class="plain" href={p.page}>{p.name}</a></h3>
                   <span class:list={["status", { soon: !p.live }]}>{p.status}</span>
                 </div>
                 <p class="product-summary">{p.summary}</p>
-                <ul class="points">
-                  {p.points.map((pt) => (
-                    <li>
-                      <strong>{pt.title}</strong>
-                      <span>{pt.text}</span>
-                    </li>
-                  ))}
-                </ul>
                 <p class="links">
                   <a href={p.page}>{p.more} <span class="arrow" aria-hidden="true">→</span></a>
                   <a href={p.links[0].href}>{p.links[0].label}</a>
                 </p>
-                <a class="shot-link" href={p.page} tabindex="-1" aria-hidden="true">
-                  <Frame shot={pages[p.id as "unibooks" | "unicou"].cardShot ?? pages[p.id as "unibooks" | "unicou"].shots[0]} />
-                </a>
               </div>
+              <a class="shot-link" href={p.page} tabindex="-1" aria-hidden="true">
+                <Frame shot={pages[p.id as "unibooks" | "unicou"].cardShot ?? pages[p.id as "unibooks" | "unicou"].shots[0]} />
+              </a>
+              <ul class="points">
+                {p.points.map((pt) => (
+                  <li>
+                    <strong>{pt.title}</strong>
+                    <span>{pt.text}</span>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>
@@ -114,7 +118,7 @@ const unicou = pages.unicou;
   <section class="section reveal" id="start" aria-labelledby="start-title">
     <div class="column">
       <div class="rule is-stacked">
-        <div class="start-head">
+        <div class="section-head">
           <div>
             <h2 id="start-title">{t.start.title}</h2>
             <p class="intro">{t.start.intro}</p>
@@ -156,13 +160,13 @@ const unicou = pages.unicou;
 
   <section class="section reveal" id="security" aria-labelledby="security-title">
     <div class="column">
-      <div class="rule">
+      <div class="rule is-stacked">
         <div>
           <h2 id="security-title">{t.security.title}</h2>
           <p class="intro">{t.security.intro}</p>
         </div>
         <div>
-          <ul class="features">
+          <ul class="features is-three">
             {t.security.items.map((s) => (
               <li>
                 <h3>{s.title}</h3>

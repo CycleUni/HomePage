@@ -2,8 +2,11 @@
 // The brand assets page: CycleUni's and the products' logo files (each previewed and downloadable, and all of them in one zip),
 // the brand colours, the typeface and short usage notes. All words and files come from src/i18n/brand.ts.
 import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
 import { zhTW, en, type Lang } from "../i18n/content";
 import { brandColours, brandGroups, brandText, ZIP_PATH } from "../i18n/brand";
+import { crumbs } from "../lib/crumbs";
+import { breadcrumbNode } from "../seo/structured-data";
 
 interface Props {
   lang: Lang;
@@ -11,13 +14,13 @@ interface Props {
 const { lang } = Astro.props;
 const t = lang === "en" ? en : zhTW;
 const b = brandText[lang];
+const trail = crumbs(t, [b.crumb, "brand/"]);
 const fileName = (file: string) => file.split("/").pop();
 ---
 
-<Layout t={t} title={b.title} description={b.description} paths={{ "zh-TW": "/brand/", en: "/en/brand/" }} analytics={false}>
+<Layout t={t} title={b.title} description={b.description} paths={{ "zh-TW": "/brand/", en: "/en/brand/" }} jsonLd={[breadcrumbNode(trail)]} analytics={false}>
   <section class="hero product-hero column" aria-labelledby="brand-title">
-    <p class="back"><a href={t.path}><span class="arrow is-back" aria-hidden="true">←</span> {b.back}</a></p>
-    <p class="eyebrow page-eyebrow">{b.eyebrow}</p>
+    <Breadcrumb crumbs={trail} label={t.nav.crumbs} />
     <h1 id="brand-title">{b.headline}</h1>
     <p class="lead">{b.lead}</p>
     <div class="actions">

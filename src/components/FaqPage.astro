@@ -3,9 +3,11 @@
 // short, so they all show (no accordion): easy to scan, to search in the page and to print. How-to questions stay in the
 // products' help centres.
 import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
 import { zhTW, en, type Lang } from "../i18n/content";
 import { faqPage } from "../i18n/pages";
 import { phrases } from "../lib/phrases";
+import { crumbs } from "../lib/crumbs";
 import { pageGraph } from "../seo/structured-data";
 
 interface Props {
@@ -15,13 +17,13 @@ const { lang } = Astro.props;
 const t = lang === "en" ? en : zhTW;
 const p = faqPage[lang];
 const paths = { "zh-TW": "/faq/", en: "/en/faq/" };
-const jsonLd = pageGraph("FAQPage", p.title, p.description, paths[lang], t.path, p.eyebrow, lang, p.groups.flatMap((g) => g.items));
+const trail = crumbs(t, [p.crumb, "faq/"]);
+const jsonLd = pageGraph("FAQPage", p.title, p.description, trail, lang, p.groups.flatMap((g) => g.items));
 ---
 
 <Layout t={t} title={p.title} description={p.description} paths={paths} jsonLd={jsonLd} analytics={false}>
   <section class="hero product-hero column" aria-labelledby="page-title">
-    <p class="back"><a href={t.path}><span class="arrow is-back" aria-hidden="true">←</span> {p.back}</a></p>
-    <p class="eyebrow page-eyebrow">{p.eyebrow}</p>
+    <Breadcrumb crumbs={trail} label={t.nav.crumbs} />
     <h1 id="page-title">{phrases(p.headline).map((x) => <span class="phrase">{x}</span>)}</h1>
     <p class="lead">{p.lead}</p>
   </section>

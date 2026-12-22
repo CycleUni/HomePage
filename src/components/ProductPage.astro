@@ -4,11 +4,13 @@
 // help centre (which stays the place for guides and answers). A feature can show a short walk-through (Demo.astro) instead
 // of one screen.
 import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
 import Frame from "./Frame.astro";
 import Demo from "./Demo.astro";
 import { zhTW, en } from "../i18n/content";
 import { productPages } from "../i18n/products";
 import type { Lang } from "../i18n/content";
+import { crumbs } from "../lib/crumbs";
 import { productGraph } from "../seo/structured-data";
 import { phrases } from "../lib/phrases";
 
@@ -21,24 +23,21 @@ const t = lang === "en" ? en : zhTW;
 const p = productPages[lang][slug];
 const shown = p.features.filter((f) => f.shot || f.demo);
 const listed = p.features.filter((f) => !f.shot && !f.demo);
-const pagePath = lang === "en" ? `/en/${slug}/` : `/${slug}/`;
+const trail = crumbs(t, [t.nav.products, "products/"], [p.name, `${slug}/`]);
 const ogImage = `/og/${slug}-${lang === "en" ? "en" : "zh"}.png`;
 const ogAlt = `${p.name}${lang === "en" ? ": " : "："}${p.headline}`;
-const jsonLd = productGraph(lang, p, pagePath, t.path, "CycleUni");
+const jsonLd = productGraph(lang, p, trail);
 ---
 
 <Layout t={t} title={p.title} description={p.description} paths={{ "zh-TW": `/${slug}/`, en: `/en/${slug}/` }} ogImage={ogImage} ogAlt={ogAlt} jsonLd={jsonLd}>
   <section class="hero product-hero column" aria-labelledby="product-title">
-    <p class="back"><a href={t.path}><span class="arrow is-back" aria-hidden="true">←</span> {p.back}</a></p>
+    <Breadcrumb crumbs={trail} label={t.nav.crumbs} />
     <div class="product-hero-grid">
     <div class="product-hero-text">
     <div class="product-id">
       <img class="product-icon theme-light" src={p.icon} alt="" width="56" height="56" />
       <img class="product-icon theme-dark" src={p.iconDark} alt="" width="56" height="56" />
-      <div>
-        <p class="eyebrow">{p.eyebrow}</p>
-        <p class="product-name" id="product-title">{p.name}</p>
-      </div>
+      <p class="product-name" id="product-title">{p.name}</p>
     </div>
     <h1>{phrases(p.headline).map((x) => <span class="phrase">{x}</span>)}</h1>
     <p class="lead">{p.lead}</p>

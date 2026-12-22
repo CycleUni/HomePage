@@ -26,15 +26,16 @@ npm run deploy     # 建置並 wrangler deploy
 
 - `docs/tone.md`：全站文字的語氣與用詞準則，改字或加新頁前先看。
 - `src/i18n/content.ts`：兩種語言的全部文字。產品敘述以各產品的說明中心與 repo 為準，那邊改了這裡再跟著改。
-- `src/components/Home.astro`：首頁本體（主視覺與循環動畫、三個身分入口、產品、從這裡開始（學生、教師與助教、學校與系所，錨點 `#students`、`#teachers`、`#schools`）、CycleUni 帳號、資料與安全、團隊、結尾；產品與團隊是摘要，詳細內容在各自的頁面）；`src/pages/index.astro` 與 `src/pages/en/index.astro` 只是帶入語言。
-- 產品總覽 `/products/`、團隊 `/team/`、聯絡 `/contact/`（與 `/en/` 版）：文字在 `src/i18n/pages.ts`，頁面在 `src/components/ProductsPage.astro`、`TeamPage.astro`、`ContactPage.astro`。首頁的產品、團隊、聯絡三段只留摘要並連到這三頁，頁首的「產品」「團隊」「聯絡」直接連到這三頁（「帳號」仍是首頁的 `#account`），目前所在的頁面以 `aria-current` 標示。團隊頁的時間軸取 `src/i18n/milestones.ts` 最新五項。這三頁不載入 Google Analytics（隱私權聲明第十之一節沒有列出）。
+- `src/components/Home.astro`：首頁本體（主視覺與循環動畫、三個身分入口、產品、從這裡開始（學生、教師與助教、學校與系所，錨點 `#students`、`#teachers`、`#schools`）、CycleUni 帳號、資料與安全、團隊、結尾；產品與團隊是摘要，詳細內容在各自的頁面）。每段的版型刻意不同：產品是大圖左右交錯、重點橫排四欄，「從這裡開始」與「資料與安全」是三欄，帳號與團隊是左標題右內容；`src/pages/index.astro` 與 `src/pages/en/index.astro` 只是帶入語言。
+- 產品總覽 `/products/`、團隊 `/team/`、聯絡 `/contact/`（與 `/en/` 版）：文字在 `src/i18n/pages.ts`，頁面在 `src/components/ProductsPage.astro`、`TeamPage.astro`、`ContactPage.astro`。首頁的產品、團隊、聯絡三段只留摘要並連到這三頁，頁首的「產品」「團隊」「聯絡」直接連到這三頁，「帳號」直接連到帳號中心 `/account`，目前所在的頁面以 `aria-current` 標示。產品總覽每個產品只放一句摘要與比較表，功能寫在各自的產品頁，不在這裡重複。團隊頁的時間軸取 `src/i18n/milestones.ts` 最新五項。這三頁不載入 Google Analytics（隱私權聲明第十之一節沒有列出）。
 - 常見問題 `/faq/`（與 `/en/faq/`）：文字在 `src/i18n/pages.ts` 的 `faqPage`，頁面在 `src/components/FaqPage.astro`。只放開始使用前會想知道的事，依身分分組；操作步驟留在各產品的說明中心。每題答案的出處寫在該題上方的註解，說明中心或隱私權聲明改了，這裡跟著改。同一份問答也輸出成 FAQPage 結構化資料。不載入 Google Analytics。
+- 麵包屑：首頁以外的每一頁最上方都有（`src/components/Breadcrumb.astro`），路徑由 `src/lib/crumbs.ts` 的 `crumbs()` 產生，同一份也輸出成 BreadcrumbList 結構化資料；頁面在麵包屑裡的名稱是各文字檔的 `crumb`。
 - `src/i18n/products.ts`、`src/components/ProductPage.astro`：產品介紹頁 `/unibooks/`、`/unicou/`（與 `/en/` 版）。只做介紹，使用說明與常見問題連到各產品的說明中心。
 - `public/shots/`：真實產品畫面（WebP）。UniBooks 取自 unibooks.app 首頁，UniCou 取自說明中心的示範版 `unicou.app/about/demo/app/`（示範資料，畫面上有示範模式橫幅）。`src/components/Frame.astro` 加上瀏覽器或手機外框。
 - `public/og/`：分享預覽圖，首頁（`cycleuni-*`）與兩個產品頁（`unibooks-*`、`unicou-*`）各有中、英兩張，由 `scripts/og/og.html` 截圖產生，做法寫在該檔開頭。
 - `public/favicon.ico`、`apple-touch-icon.png`、`icon-192.png`、`icon-512.png`、`site.webmanifest`：網站圖示，由 `scripts/icons/icon.html` 截圖產生（米白底＋墨藍標誌；favicon.ico 為透明底 16／32／48）。
 - `src/seo/pages.ts`：所有可索引頁面（中英對照），`src/pages/sitemap.xml.ts` 依此產生 `/sitemap.xml`（含 hreflang 對照），`public/robots.txt` 指向它。新增頁面時要加進這裡，`scripts/verify-dist.mjs` 會檢查 sitemap 與實際頁面一致。
-- `src/seo/structured-data.ts`：JSON-LD 結構化資料（Organization、WebSite，產品頁另有 WebApplication／SoftwareApplication 與麵包屑）。只放頁面上已經寫的事實，不放評分、使用者數或價格；產品平台在 `src/i18n/products.ts` 的 `schema` 欄位，和頁面上的平台清單一起改。
+- `src/seo/structured-data.ts`：JSON-LD 結構化資料（Organization、WebSite，產品頁另有 WebApplication／SoftwareApplication，首頁以外都有麵包屑）。只放頁面上已經寫的事實，不放評分、使用者數或價格；產品平台在 `src/i18n/products.ts` 的 `schema` 欄位，和頁面上的平台清單一起改。
 - `public/theme.js`：深色／淺色切換，在 `<head>` 阻塞載入，第一次繪製前套用；`src/scripts/reveal.ts`：區塊捲動淡入，系統開啟「減少動態效果」時不作用。
 - 動態（系統開啟「減少動態效果」時全部不動）：換頁淡入用瀏覽器內建的跨頁轉場（`site.css` 的 `@view-transition`，頁首不動，不支援的瀏覽器照舊換頁）；`src/scripts/prefetch.ts` 在滑鼠停在站內頁面連結上、聚焦或觸控時先載入那一頁（不碰 `/account`、`/about` 等其他 Worker 的路徑，省流量模式與 2G 不載）；按鈕按下的回饋與連結箭頭的移動在 `site.css`。
 - `src/components/Demo.astro` ＋ `src/scripts/demo.ts`：UniCou 頁「課堂即時作答」的操作短動畫，用說明中心同一題的真實畫面（老師主控台 t31、t33，學生手機 s10–s13）依序切換，畫在 `products.ts` 的 `demo`。進入畫面一半以上才播、播兩輪停在最後一格，有暫停鍵，步驟可點；沒有 JavaScript 時顯示最後一格。

@@ -146,12 +146,11 @@ export const milestones: Milestone[] = [
   },
 ];
 
-export const milestoneText: Record<Lang, { title: string; description: string; back: string; eyebrow: string; headline: string; lead: string; listLabel: string }> = {
+export const milestoneText: Record<Lang, { title: string; description: string; crumb: string; headline: string; lead: string; listLabel: string }> = {
   'zh-TW': {
     title: '更新紀錄｜CycleUni 易校網',
     description: 'CycleUni 從第一個專案到 UniBooks、UniCou 與 CycleUni 帳號的重要時間點。',
-    back: '回到首頁',
-    eyebrow: 'CycleUni 易校網',
+    crumb: '更新紀錄',
     headline: '更新紀錄',
     lead: 'CycleUni 從第一個專案到現在的重要時間點，日期取自 GitHub 與網域註冊紀錄。',
     listLabel: '里程碑，由新到舊',
@@ -159,8 +158,7 @@ export const milestoneText: Record<Lang, { title: string; description: string; b
   en: {
     title: 'Milestones | CycleUni',
     description: 'The main moments of CycleUni, from its first repository to UniBooks, UniCou and the CycleUni account.',
-    back: 'Back to the home page',
-    eyebrow: 'CycleUni',
+    crumb: 'Milestones',
     headline: 'Milestones',
     lead: 'The main moments of CycleUni so far, from its first repository to today. Dates come from GitHub and the domains’ registration records.',
     listLabel: 'Milestones, newest first',

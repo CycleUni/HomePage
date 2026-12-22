@@ -5,6 +5,7 @@
 // by hand, next to the visible list in products.ts.
 import type { Lang } from '../i18n/content';
 import type { ProductPage } from '../i18n/products';
+import type { Crumb } from '../lib/crumbs';
 import { SITE } from './pages';
 
 const ORG_ID = `${SITE}/#organization`;
@@ -36,9 +37,17 @@ export function siteGraph(): object[] {
   return [organization, website];
 }
 
-/** A product page's own nodes: the application itself and the page's place under the home page. */
-export function productGraph(lang: Lang, p: ProductPage, pagePath: string, homePath: string, homeName: string): object[] {
-  const pageUrl = SITE + pagePath;
+/** The page's place on the site, the same steps as the breadcrumb it shows (src/components/Breadcrumb.astro). */
+export function breadcrumbNode(crumbs: Crumb[]): object {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: SITE + c.path })),
+  };
+}
+
+/** A product page's own nodes: the application itself and the page's place on the site. */
+export function productGraph(lang: Lang, p: ProductPage, crumbs: Crumb[]): object[] {
+  const pageUrl = SITE + crumbs[crumbs.length - 1].path;
   const app = {
     '@type': p.schema.type,
     '@id': `${SITE}/#${p.slug}`,
@@ -52,20 +61,13 @@ export function productGraph(lang: Lang, p: ProductPage, pagePath: string, homeP
     sameAs: p.links.filter((l) => l.href.startsWith('https://github.com/')).map((l) => l.href),
     mainEntityOfPage: pageUrl,
   };
-  const breadcrumb = {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: homeName, item: SITE + homePath },
-      { '@type': 'ListItem', position: 2, name: p.name, item: pageUrl },
-    ],
-  };
-  return [app, breadcrumb];
+  return [app, breadcrumbNode(crumbs)];
 }
 
-/** A page about CycleUni itself (products overview, team, contact, questions): the page, what it is about, and its place under the home
- * page. Only its title and description, which the page shows, and for the questions page the same questions and answers. */
-export function pageGraph(type: 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'FAQPage', name: string, description: string, pagePath: string, homePath: string, crumb: string, lang: Lang, questions: { q: string; a: string }[] = []): object[] {
-  const pageUrl = SITE + pagePath;
+/** A page about CycleUni itself (products overview, team, contact, questions): the page, what it is about, and its place on
+ * the site. Only its title and description, which the page shows, and for the questions page the same questions and answers. */
+export function pageGraph(type: 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'FAQPage', name: string, description: string, crumbs: Crumb[], lang: Lang, questions: { q: string; a: string }[] = []): object[] {
+  const pageUrl = SITE + crumbs[crumbs.length - 1].path;
   const page = {
     '@type': type,
     '@id': `${pageUrl}#webpage`,
@@ -77,14 +79,7 @@ export function pageGraph(type: 'CollectionPage' | 'AboutPage' | 'ContactPage' |
     about: { '@id': ORG_ID },
     ...(questions.length > 0 && { mainEntity: questions.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
   };
-  const breadcrumb = {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'CycleUni', item: SITE + homePath },
-      { '@type': 'ListItem', position: 2, name: crumb, item: pageUrl },
-    ],
-  };
-  return [page, breadcrumb];
+  return [page, breadcrumbNode(crumbs)];
 }
 
 /** Serialises the nodes for a <script type="application/ld+json">; "<" is escaped so no text can close the element. */

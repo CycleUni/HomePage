@@ -84,8 +84,8 @@ export const ZIP_PATH = '/brand/cycleuni-brand-kit.zip';
 interface BrandText {
   title: string;
   description: string;
-  back: string;
-  eyebrow: string;
+  /** This page's name in the breadcrumb. */
+  crumb: string;
   headline: string;
   lead: string;
   zip: string;
@@ -112,8 +112,7 @@ export const brandText: Record<Lang, BrandText> = {
   'zh-TW': {
     title: '品牌素材｜CycleUni 易校網',
     description: 'CycleUni、UniBooks 與 UniCou 的標誌檔案、品牌配色與字型，可以直接下載，供報導、介紹與合作使用。',
-    back: '回到首頁',
-    eyebrow: 'CycleUni 易校網',
+    crumb: '品牌素材',
     headline: '品牌素材',
     lead: '報導、介紹或合作時，可以使用這裡的標誌、配色與字型。所有標誌都是 SVG 向量檔，放大縮小都不會模糊。',
     zip: '下載全部（ZIP）',
@@ -157,8 +156,7 @@ export const brandText: Record<Lang, BrandText> = {
   en: {
     title: 'Brand assets | CycleUni',
     description: 'Logo files, brand colours and type for CycleUni, UniBooks and UniCou, ready to download for press, introductions and partners.',
-    back: 'Back to the home page',
-    eyebrow: 'CycleUni',
+    crumb: 'Brand assets',
     headline: 'Brand assets',
     lead: 'For press, introductions and partnerships, you can use the logos, colours and type on this page. Every logo is an SVG vector file, so it stays sharp at any size.',
     zip: 'Download everything (ZIP)',

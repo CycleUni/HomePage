@@ -20,7 +20,6 @@ interface Product {
   live: boolean;
   status: string;
   summary: string;
-  body: string;
   more: string;
   points: Point[];
   links: { label: string; href: string }[];
@@ -33,7 +32,7 @@ export interface Content {
   description: string;
   skip: string;
   ogAlt: string;
-  nav: { products: string; account: string; team: string; contact: string; menu: string; theme: string; other: string; otherLabel: string; otherPath: string; otherLang: string };
+  nav: { products: string; account: string; team: string; contact: string; menu: string; crumbs: string; theme: string; other: string; otherLabel: string; otherPath: string; otherLang: string };
   /** entries: the label in front of the hero's three ways in, one per audience (start.items below). */
   hero: { eyebrow: string; title: string; lead: string; primary: string; entries: string };
   /** all: the link to the products overview page (/products/). */
@@ -92,7 +91,7 @@ export const zhTW: Content = {
   description: 'CycleUni 由大學生開發與營運，產品有二手教科書平台 UniBooks、課堂即時互動平台 UniCou，以及共用的 CycleUni 帳號。',
   skip: '跳到主要內容',
   ogAlt: 'CycleUni 易校網：UniBooks 與 UniCou',
-  nav: { products: '產品', account: '帳號', team: '團隊', contact: '聯絡', menu: '選單', theme: '深色模式', other: 'English', otherLabel: 'Read this page in English', otherPath: '/en/', otherLang: 'en' },
+  nav: { products: '產品', account: '帳號', team: '團隊', contact: '聯絡', menu: '選單', crumbs: '目前位置', theme: '深色模式', other: 'English', otherLabel: 'Read this page in English', otherPath: '/en/', otherLang: 'en' },
   hero: {
     eyebrow: 'CycleUni 易校網',
     title: '讓校園裡的書與課，流通得更順。',
@@ -115,7 +114,6 @@ export const zhTW: Content = {
         live: true,
         status: '已上線',
         summary: '台灣大專院校的二手教科書搜尋與媒合平台',
-        body: '以 ISBN、書名或課程名稱找到需要的教科書，同一本書的所有賣家集中在同一頁比較書況與價格，再透過站內訊息與同校同學約好校園面交。',
         points: [
           { title: 'ISBN 搜尋', text: '同一本書的賣家聚合在同一頁' },
           { title: '到貨通知', text: '還沒有人刊登時，有人上架就通知你' },
@@ -138,7 +136,6 @@ export const zhTW: Content = {
         live: true,
         status: '已上線',
         summary: '大專院校的課堂即時互動平台',
-        body: '教師開課、匯入名單後，每一堂課的點名、提問與作答紀錄都累積在同一門課裡，課後一次匯出；學生用手機簽到、作答，查看正解與自己的紀錄。目前提供網頁版，iOS 與 Android App 正在準備上架。',
         points: [
           { title: '點名簽到', text: '準時與遲到依伺服器時間判定，需要時加上 GPS' },
           { title: '課堂即時作答', text: '教師播放題目，學生手機立刻收到，票數即時更新' },
@@ -257,7 +254,7 @@ export const en: Content = {
   description: 'CycleUni is built and run by a university student: UniBooks, a second-hand textbook platform, UniCou, a live class interaction platform, and the CycleUni account behind them.',
   skip: 'Skip to main content',
   ogAlt: 'CycleUni: UniBooks and UniCou',
-  nav: { products: 'Products', account: 'Account', team: 'Team', contact: 'Contact', menu: 'Menu', theme: 'Dark mode', other: '中文', otherLabel: '以中文閱讀這個頁面', otherPath: '/', otherLang: 'zh-Hant-TW' },
+  nav: { products: 'Products', account: 'Account', team: 'Team', contact: 'Contact', menu: 'Menu', crumbs: 'Breadcrumb', theme: 'Dark mode', other: '中文', otherLabel: '以中文閱讀這個頁面', otherPath: '/', otherLang: 'zh-Hant-TW' },
   hero: {
     eyebrow: 'CycleUni',
     title: 'Making books and classes on campus flow more smoothly.',
@@ -280,7 +277,6 @@ export const en: Content = {
         live: true,
         status: 'Live',
         summary: 'Second-hand textbook search and matching for university students in Taiwan',
-        body: 'Find the textbook you need by ISBN, title or course. Every seller of the same book is on one page, so you can compare condition and price, then arrange a meet-up on campus with a classmate through in-app messages.',
         points: [
           { title: 'ISBN search', text: 'All sellers of one book on one page' },
           { title: 'Restock alerts', text: 'Get told when someone lists a book nobody had' },
@@ -303,7 +299,6 @@ export const en: Content = {
         live: true,
         status: 'Live',
         summary: 'Live class interaction for universities',
-        body: 'Once a teacher creates a course and imports the class list, every class adds its attendance, questions and answers to the same course, ready to export at the end. Students check in, answer and see the correct answers and their own record on their phones. It runs on the web today, and iOS and Android apps are being prepared for the app stores.',
         points: [
           { title: 'Attendance', text: 'On time or late by the server clock, with optional GPS' },
           { title: 'Live answers', text: 'Questions reach phones at once, with votes updating live' },

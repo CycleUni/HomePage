@@ -14,8 +14,6 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
-  /** Section links in the header (the home page only). */
-  sections?: boolean;
   /** This page's path in each language (default: the home pages). */
   paths?: { "zh-TW": string; en: string };
   /** Social preview image (default: the site's, in this page's language). */
@@ -31,7 +29,7 @@ interface Props {
   current?: "products" | "team" | "contact";
 }
 const site = SITE;
-const { t, title = t.title, description = t.description, noindex = false, sections = false, analytics = true } = Astro.props;
+const { t, title = t.title, description = t.description, noindex = false, analytics = true } = Astro.props;
 const paths = Astro.props.paths ?? { "zh-TW": zhTW.path, en: en.path };
 const path = paths[t.lang];
 const otherPath = paths[t.lang === "en" ? "zh-TW" : "en"];
@@ -40,10 +38,10 @@ const ogAlt = Astro.props.ogAlt ?? t.ogAlt;
 const jsonLd = noindex ? null : toJsonLd([...siteGraph(), ...(Astro.props.jsonLd ?? [])]);
 const home = t.path;
 const current = Astro.props.current;
-// The header links: the products, team and contact pages, and the account section of the home page.
+// The header links: the products, team and contact pages, and the account centre (cycleuni.com/account, the UniAuth Worker).
 const navLinks = [
   { id: "products", label: t.nav.products, href: home + "products/" },
-  { id: "account", label: t.nav.account, href: sections ? "#account" : home + "#account" },
+  { id: "account", label: t.nav.account, href: "/account" },
   { id: "team", label: t.nav.team, href: home + "team/" },
   { id: "contact", label: t.nav.contact, href: home + "contact/" },
 ];
