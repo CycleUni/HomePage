@@ -383,15 +383,15 @@ nav.site a[aria-current="page"] {
   margin-top: var(--space-3);
   color: var(--ink-2);
 }
-/* A web screen with the phone App over its corner */
-.shot-link.has-phone {
+/* A web screen with the phone App over its corner (the home page's product rows and the top of a product page) */
+.has-phone {
   position: relative;
   padding-bottom: var(--space-5);
 }
-.shot-link.has-phone .frame-browser {
+.has-phone .frame-browser {
   width: 88%;
 }
-.shot-link.has-phone .frame-phone {
+.has-phone .frame-phone {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -523,9 +523,12 @@ nav.site a[aria-current="page"] {
   display: grid;
   gap: var(--space-4);
 }
+/* The boxes keep their own height: beside a taller title (a product page's platforms), rows of a flex list would otherwise stretch
+   to the title's height and leave the words at the top of a box with empty space under them. */
 .methods {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: var(--space-2);
 }
 .methods li {

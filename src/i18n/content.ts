@@ -100,7 +100,7 @@ export const zhTW: Content = {
   },
   products: {
     title: '產品',
-    intro: '兩個產品都已上線。點進產品頁看完整介紹，或在產品總覽把兩者並排比較。',
+    intro: '點進產品頁看完整介紹，或在產品總覽並排比較。',
     all: '所有產品與比較',
     faq: '常見問題',
     items: [
@@ -235,7 +235,7 @@ export const en: Content = {
   },
   products: {
     title: 'Products',
-    intro: 'Both products are live. Open a product page for the full picture, or compare the two side by side.',
+    intro: 'Open a product page for the full picture, or compare them side by side.',
     all: 'All products, side by side',
     faq: 'Common questions',
     items: [

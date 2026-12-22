@@ -1,5 +1,5 @@
 ---
-// One product's page: what it is (with its first real screen beside the title), who it is for, features (each with its
+// One product's page: what it is (with a real screen beside the title), who it is for, features (each with its
 // screen where there is one, on alternating sides), how it works, platforms, and links out to the product's own site and
 // help centre (which stays the place for guides and answers). A feature can show a short walk-through (Demo.astro) instead
 // of one screen.
@@ -47,7 +47,14 @@ const jsonLd = productGraph(lang, p, trail);
       ))}
     </div>
     </div>
-    <Frame shot={p.shot} eager class="product-hero-shot" />
+    {p.shotPhone ? (
+      <div class="product-hero-shot has-phone">
+        <Frame shot={p.shot} eager />
+        <Frame shot={p.shotPhone} eager />
+      </div>
+    ) : (
+      <Frame shot={p.shot} eager class="product-hero-shot" />
+    )}
     </div>
   </section>
 
