@@ -1,6 +1,6 @@
 # CycleUni HomePage
 
-CycleUni 官方網站 `cycleuni.com`（Astro 靜態輸出，繁中與英文）。部署成只有 Static Assets 的 Cloudflare Worker，架構同 UniCou-About／UniBooks-About／About。
+CycleUni 官方網站 `cycleuni.com`（Astro 靜態輸出，繁中與英文）。部署成 Cloudflare Worker 的 Static Assets，架構同 UniCou-About／UniBooks-About／About；`src/worker.js` 只在頁面要的檔案不存在時執行，讓瀏覽器不要把「找不到」記住一年。
 
 ```bash
 npm ci

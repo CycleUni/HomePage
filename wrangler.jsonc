@@ -1,17 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // The CycleUni website as a Worker with static assets only (no script).
+  // The CycleUni website as a Worker with static assets. The script only answers for files that are missing (src/worker.js).
   "name": "homepage",
+  "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
   // Workers Builds only runs `wrangler deploy`, so the site is built here.
   "build": { "command": "npm run build" },
   "assets": {
     "directory": "dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // Pull-request builds run `wrangler preview`, which stops without this block. Empty is enough: this Worker has no bindings,
-  // and the assets above are used for previews too.
+  // Pull-request builds run `wrangler preview`, which stops without this block. Empty is enough: this Worker has no bindings
+  // but the assets above, which are used for previews too.
   "previews": {},
   // cycleuni.com as a Custom Domain: this Worker is the origin of the whole hostname. Workers on routes run in front of it, so
   // these paths still go to their own Workers and never reach this one:
