@@ -46,6 +46,14 @@ for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
   }
 }
 
+// Pages must stay no-cache: a page a browser keeps shows old words after a deploy, and asks for built files that are gone.
+const cacheRules = readFileSync(join(dist, '_headers'), 'utf8').split(/\n(?=\/)/).filter((rule) => /^ +Cache-Control:(?! no-cache$)/m.test(rule)).map((rule) => rule.split('\n')[0].trim());
+for (const page of [...pagePaths, '/404']) {
+  for (const rule of cacheRules) {
+    if (rule.endsWith('*') ? page.startsWith(rule.slice(0, -1)) : page === rule) problems.push(`_headers: the rule ${rule} also caches the page ${page}`);
+  }
+}
+
 // Weight and images. A build over a limit fails, so a page cannot quietly get slower; Workers Builds runs this too, so such a
 // build is not deployed either. The limits sit a little above today's heaviest page (printed at the end): when a page has a good
 // reason to be heavier, raise the limit in the same change. How fast the pages are in a real browser, and their accessibility, is
