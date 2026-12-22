@@ -16,7 +16,7 @@ const fileName = (file: string) => file.split("/").pop();
 
 <Layout t={t} title={b.title} description={b.description} paths={{ "zh-TW": "/brand/", en: "/en/brand/" }} analytics={false}>
   <section class="hero product-hero column" aria-labelledby="brand-title">
-    <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {b.back}</a></p>
+    <p class="back"><a href={t.path}><span class="arrow is-back" aria-hidden="true">←</span> {b.back}</a></p>
     <p class="eyebrow page-eyebrow">{b.eyebrow}</p>
     <h1 id="brand-title">{b.headline}</h1>
     <p class="lead">{b.lead}</p>

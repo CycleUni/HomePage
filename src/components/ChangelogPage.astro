@@ -19,7 +19,7 @@ const shown = (date: string) => {
 
 <Layout t={t} title={m.title} description={m.description} paths={{ "zh-TW": "/changelog/", en: "/en/changelog/" }} analytics={false}>
   <section class="hero product-hero column" aria-labelledby="changelog-title">
-    <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {m.back}</a></p>
+    <p class="back"><a href={t.path}><span class="arrow is-back" aria-hidden="true">←</span> {m.back}</a></p>
     <p class="eyebrow page-eyebrow">{m.eyebrow}</p>
     <h1 id="changelog-title">{m.headline}</h1>
     <p class="lead">{m.lead}</p>

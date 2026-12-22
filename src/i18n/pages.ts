@@ -75,6 +75,9 @@ export interface ContactPageText {
   topicsTitle: string;
   topicsIntro: string;
   topics: { title: string; text: string; email: string; links: Link[] }[];
+  /** The button beside each address, and what it says for a moment once the address is copied. */
+  copy: string;
+  copied: string;
   schoolsTitle: string;
   schoolsText: string;
   schoolsLink: Link;
@@ -241,6 +244,8 @@ export const contactPage: Record<Lang, ContactPageText> = {
     headline: '有問題、有想法，都歡迎寫信給我們。',
     lead: '想法、批評與鼓勵都歡迎。寄到負責那件事的信箱最快，下面依主題列出各個信箱。',
     back: '回到 CycleUni',
+    copy: '複製',
+    copied: '已複製',
     topicsTitle: '寄到哪裡',
     topicsIntro: '不確定該寄哪一個，就寄 support@cycleuni.com。',
     topics: [
@@ -297,6 +302,8 @@ export const contactPage: Record<Lang, ContactPageText> = {
     headline: 'Questions or ideas, we’d like to hear them.',
     lead: 'Ideas, criticism and encouragement are all welcome. The address that looks after the thing you need is the fastest way, and each topic’s address is below.',
     back: 'Back to CycleUni',
+    copy: 'Copy',
+    copied: 'Copied',
     topicsTitle: 'Where to write',
     topicsIntro: 'Not sure which one? Write to support@cycleuni.com.',
     topics: [

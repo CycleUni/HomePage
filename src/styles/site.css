@@ -1514,6 +1514,283 @@ main:has(> .closing:last-child) + footer.site {
   padding-top: 0;
 }
 
+/* Moving between pages: the browser's own cross-page transition (no script). The header stays put; the rest of the page
+   fades out and the new page fades in, rising a little. Browsers without it change pages as before; never with
+   "reduce motion". */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+header.site {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation: none;
+}
+::view-transition-old(root) {
+  animation: 140ms ease-in both page-out;
+}
+::view-transition-new(root) {
+  animation: 260ms ease-out 60ms both page-in;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Small feedback: a button gives a little under the finger, and a link's arrow leans the way it goes */
+.arrow {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button:active,
+  .theme-switch:active,
+  .menu-button:active,
+  .copy:active,
+  .demo-toggle:active {
+    transform: translateY(1px);
+  }
+  .arrow {
+    transition: transform var(--motion) ease-out;
+  }
+  a:hover .arrow,
+  a:focus-visible .arrow {
+    transform: translateX(3px);
+  }
+  a:hover .arrow.is-back,
+  a:focus-visible .arrow.is-back {
+    transform: translateX(-3px);
+  }
+  a:hover .arrow.is-down,
+  a:focus-visible .arrow.is-down {
+    transform: translateY(2px);
+  }
+  a:hover .arrow.is-out,
+  a:focus-visible .arrow.is-out {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Copy an address (the contact page; src/scripts/copy.ts shows the button) */
+.topic-mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.copy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 600 var(--text-sm) / 1 var(--font);
+  cursor: pointer;
+  transition: background-color var(--motion), border-color var(--motion), color var(--motion);
+}
+.copy:hover {
+  background: var(--sunken);
+}
+.copy.is-done {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.copy[hidden] {
+  display: none;
+}
+
+/* A walk-through in real screens (src/components/Demo.astro, src/scripts/demo.ts): the web App with the phone over its
+   corner, the screens of every frame stacked in place and only the current one shown; the steps below, the current one
+   marked with a line that runs for as long as the step plays */
+.demo {
+  margin: 0;
+}
+.demo-stage {
+  position: relative;
+  padding-bottom: var(--space-6);
+}
+.demo-web {
+  width: 86%;
+}
+.demo-phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 27%;
+  border-width: 5px;
+  border-radius: 22px;
+}
+.demo-screens {
+  position: relative;
+  display: grid;
+}
+.demo-screens > img {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+.demo-screens > img.is-current {
+  opacity: 1;
+}
+.demo-tap {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.demo-web .demo-tap {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-screens > img {
+    transition: opacity 0.45s ease;
+  }
+  .demo-tap.is-on {
+    animation: demo-tap 0.9s ease-out both;
+  }
+  .demo-step.is-running::after {
+    animation: demo-progress var(--step-ms, 3s) linear both;
+  }
+}
+@keyframes demo-tap {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+@keyframes demo-progress {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.demo-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-4);
+}
+.demo-steps {
+  flex: 1 1 20em;
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.demo-step {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) 0 var(--space-2) var(--space-3);
+  border: 0;
+  border-left: 2px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: 500 var(--text-base) / 1.5 var(--font);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--motion), border-color var(--motion);
+}
+.demo-step:hover {
+  color: var(--ink);
+}
+.demo-step[aria-current="step"] {
+  border-left-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+/* The running line: along the step's left edge, filling downwards */
+.demo-step::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--signal);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.demo-num {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.demo-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 var(--text-sm) / 1 var(--font);
+  cursor: pointer;
+  transition: background-color var(--motion);
+}
+.demo-toggle:hover {
+  background: var(--sunken);
+}
+.demo-toggle[hidden] {
+  display: none;
+}
+.demo-toggle .icon-play,
+.demo-toggle.is-paused .icon-pause {
+  display: none;
+}
+.demo-toggle.is-paused .icon-play {
+  display: block;
+}
+@media (forced-colors: active) {
+  .demo-step[aria-current="step"] {
+    border-left-color: Highlight;
+  }
+  .demo-tap {
+    border-color: CanvasText;
+  }
+}
+@media (max-width: 720px) {
+  .demo-phone {
+    width: 30%;
+    border-width: 4px;
+    border-radius: 18px;
+  }
+}
+
 /* Print: everything shows (the scroll fade-in never ran on sections that were not scrolled to), in the light colours on a
    white page whatever the theme, without the header's controls or the hero's animation. */
 @media print {
@@ -1537,7 +1814,10 @@ main:has(> .closing:last-child) + footer.site {
   .menu-button,
   #theme-switch,
   .cycle,
-  .shot-link {
+  .shot-link,
+  .demo-toggle,
+  .demo-tap,
+  .copy {
     display: none !important;
   }
   .hero-home,

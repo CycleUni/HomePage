@@ -24,7 +24,7 @@ const jsonLd = pageGraph("AboutPage", p.title, p.description, paths[lang], t.pat
 
 <Layout t={t} title={p.title} description={p.description} paths={paths} jsonLd={jsonLd} current="team" analytics={false}>
   <section class="hero product-hero column" aria-labelledby="page-title">
-    <p class="back"><a href={t.path}><span aria-hidden="true">←</span> {p.back}</a></p>
+    <p class="back"><a href={t.path}><span class="arrow is-back" aria-hidden="true">←</span> {p.back}</a></p>
     <p class="eyebrow page-eyebrow">{p.eyebrow}</p>
     <h1 id="page-title">{p.headline}</h1>
     <p class="lead">{p.lead}</p>
@@ -94,7 +94,7 @@ const jsonLd = pageGraph("AboutPage", p.title, p.description, paths[lang], t.pat
               </li>
             ))}
           </ul>
-          <p class="links how-note"><a href={p.howLink.href}>{p.howLink.label} <span aria-hidden="true">→</span></a></p>
+          <p class="links how-note"><a href={p.howLink.href}>{p.howLink.label} <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
       </div>
     </div>
@@ -119,7 +119,7 @@ const jsonLd = pageGraph("AboutPage", p.title, p.description, paths[lang], t.pat
               </li>
             ))}
           </ol>
-          <p class="links"><a href={p.timelineMore.href}>{p.timelineMore.label} <span aria-hidden="true">→</span></a></p>
+          <p class="links"><a href={p.timelineMore.href}>{p.timelineMore.label} <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
       </div>
     </div>
