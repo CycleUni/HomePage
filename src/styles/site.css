@@ -847,8 +847,8 @@ footer.site a:hover {
   z-index: 1;
   width: 88%;
 }
-/* Over the lower right corner of the window above */
-.hero-class {
+/* Over the lower right corner of the window above (.frame, further down, sets margin: 0, hence the longer selector) */
+.hero-visual .hero-class {
   z-index: 2;
   width: 70%;
   margin: -9% 0 0 auto;
@@ -936,7 +936,7 @@ footer.site a:hover {
 @media (max-width: 860px) {
   .hero-home {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
+    gap: var(--space-6);
     padding-block: var(--space-6) var(--space-5);
   }
   .hero-visual {
