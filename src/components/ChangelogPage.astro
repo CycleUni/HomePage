@@ -1,8 +1,11 @@
 ---
 // The milestones page: CycleUni's main moments, newest first, each dated from GitHub (src/i18n/milestones.ts).
 import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
 import { zhTW, en, type Lang } from "../i18n/content";
 import { milestones, milestoneText } from "../i18n/milestones";
+import { crumbs } from "../lib/crumbs";
+import { breadcrumbNode } from "../seo/structured-data";
 
 interface Props {
   lang: Lang;
@@ -10,6 +13,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = lang === "en" ? en : zhTW;
 const m = milestoneText[lang];
+const trail = crumbs(t, [m.crumb, "changelog/"]);
 const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const shown = (date: string) => {
   const [y, mo, d] = date.split("-").map(Number);
@@ -17,10 +21,9 @@ const shown = (date: string) => {
 };
 ---
 
-<Layout t={t} title={m.title} description={m.description} paths={{ "zh-TW": "/changelog/", en: "/en/changelog/" }} analytics={false}>
+<Layout t={t} title={m.title} description={m.description} paths={{ "zh-TW": "/changelog/", en: "/en/changelog/" }} jsonLd={[breadcrumbNode(trail)]} analytics={false}>
   <section class="hero product-hero column" aria-labelledby="changelog-title">
-    <p class="back"><a href={t.path}><span class="arrow is-back" aria-hidden="true">←</span> {m.back}</a></p>
-    <p class="eyebrow page-eyebrow">{m.eyebrow}</p>
+    <Breadcrumb crumbs={trail} label={t.nav.crumbs} />
     <h1 id="changelog-title">{m.headline}</h1>
     <p class="lead">{m.lead}</p>
   </section>

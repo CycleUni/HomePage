@@ -39,7 +39,6 @@ export interface ProductPage {
   iconDark: string;
   title: string;
   description: string;
-  eyebrow: string;
   headline: string;
   lead: string;
   audienceTitle: string;
@@ -62,7 +61,6 @@ export interface ProductPage {
   schema: { type: 'WebApplication' | 'SoftwareApplication'; category: string; operatingSystem: string };
   linksTitle: string;
   links: { label: string; href: string; primary?: boolean }[];
-  back: string;
 }
 
 const UNIBOOKS_DESKTOP = { src: '/shots/unibooks-desktop.webp', width: 1280, height: 472, frame: 'browser' as const, address: 'unibooks.app' };
@@ -94,7 +92,6 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       iconDark: '/products/unibooks-dark.svg',
       title: 'UniBooks｜台灣大專院校的二手教科書平台 | CycleUni',
       description: 'UniBooks 是台灣大專院校的二手教科書搜尋與媒合平台：以 ISBN、書名或課程找書，同一本書的賣家集中比較，與同校同學校園面交。',
-      eyebrow: 'CycleUni 產品',
       headline: '找到這學期的課本，把上學期的書交給下一位同學。',
       lead: 'UniBooks 是台灣大專院校的二手教科書搜尋與媒合平台。以 ISBN、書名或課程名稱找書，同一本書的所有賣家集中在同一頁比較書況與價格，再透過站內訊息與同校同學約好校園面交。平台只做資訊媒合，不經手買賣款項。',
       audienceTitle: '給誰用',
@@ -129,7 +126,6 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
         { label: '常見問題', href: 'https://unibooks.app/about/faq' },
         { label: 'GitHub', href: 'https://github.com/CycleUni/UniBooks' },
       ],
-      back: '回到 CycleUni',
     },
     unicou: {
       slug: 'unicou',
@@ -138,7 +134,6 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       iconDark: '/products/unicou-dark.svg',
       title: 'UniCou｜大專院校的課堂即時互動平台 | CycleUni',
       description: 'UniCou 是大專院校的課堂即時互動平台：點名簽到、即時作答、考試與作業、成績匯出在同一門課裡完成，目前提供網頁版，iOS 與 Android App 準備上架中。',
-      eyebrow: 'CycleUni 產品',
       headline: '一堂課需要的點名、提問與作答，都在同一個地方。',
       lead: 'UniCou 是給大專院校課堂使用的互動教學平台。教師開課、匯入名單後，每一堂課的點名與作答紀錄都累積在同一門課裡，期末一次匯出；學生打開 UniCou，看到的就是今天這堂課現在要做的事。',
       audienceTitle: '給誰用',
@@ -189,7 +184,6 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
         { label: '常見問題', href: 'https://unicou.app/about/faq' },
         { label: 'GitHub', href: 'https://github.com/CycleUni/UniCou' },
       ],
-      back: '回到 CycleUni',
     },
   },
   en: {
@@ -200,7 +194,6 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       iconDark: '/products/unibooks-dark.svg',
       title: 'UniBooks | Second-hand textbooks for university students in Taiwan | CycleUni',
       description: 'UniBooks is a second-hand textbook search and matching platform for university students in Taiwan: find a book by ISBN, title or course, compare every seller on one page and meet on campus.',
-      eyebrow: 'A CycleUni product',
       headline: 'Find this term’s textbooks, and pass last term’s to the next student.',
       lead: 'UniBooks is a second-hand textbook search and matching platform for universities in Taiwan. Find a book by ISBN, title or course name, compare condition and price from every seller on one page, then arrange a meet-up on campus through in-app messages. UniBooks only matches buyers and sellers and never handles payment.',
       audienceTitle: 'Who it’s for',
@@ -235,7 +228,6 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
         { label: 'FAQ', href: 'https://unibooks.app/about/en/faq' },
         { label: 'GitHub', href: 'https://github.com/CycleUni/UniBooks' },
       ],
-      back: 'Back to CycleUni',
     },
     unicou: {
       slug: 'unicou',
@@ -244,7 +236,6 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       iconDark: '/products/unicou-dark.svg',
       title: 'UniCou | Live class interaction for universities | CycleUni',
       description: 'UniCou is a live class interaction platform for universities: attendance, live questions, exams, homework and grade export in one course. It runs on the web today, with iOS and Android apps on the way.',
-      eyebrow: 'A CycleUni product',
       headline: 'Attendance, questions and answers for a class, all in one place.',
       lead: 'UniCou is an interactive teaching platform for university classes. Once a teacher creates a course and imports the class list, every class adds its attendance and answers to the same course, ready to export at the end of term. Students open UniCou and see what today’s class needs from them right now.',
       audienceTitle: 'Who it’s for',
@@ -295,7 +286,6 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
         { label: 'FAQ', href: 'https://unicou.app/about/en/faq' },
         { label: 'GitHub', href: 'https://github.com/CycleUni/UniCou' },
       ],
-      back: 'Back to CycleUni',
     },
   },
 };

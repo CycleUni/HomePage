@@ -2,9 +2,11 @@
 // The team page (/team/, /en/team/): who builds CycleUni (one university student, the owner's wording), what has been built,
 // why, how we work, the latest milestones (from src/i18n/milestones.ts) and a way to get in touch.
 import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
 import { zhTW, en, type Lang } from "../i18n/content";
 import { teamPage } from "../i18n/pages";
 import { milestones } from "../i18n/milestones";
+import { crumbs } from "../lib/crumbs";
 import { pageGraph } from "../seo/structured-data";
 
 interface Props {
@@ -19,13 +21,13 @@ const shown = (date: string) => {
   const [y, mo, d] = date.split("-").map(Number);
   return lang === "en" ? `${d} ${months[mo - 1]} ${y}` : `${y} 年 ${mo} 月 ${d} 日`;
 };
-const jsonLd = pageGraph("AboutPage", p.title, p.description, paths[lang], t.path, p.eyebrow, lang);
+const trail = crumbs(t, [p.crumb, "team/"]);
+const jsonLd = pageGraph("AboutPage", p.title, p.description, trail, lang);
 ---
 
 <Layout t={t} title={p.title} description={p.description} paths={paths} jsonLd={jsonLd} current="team" analytics={false}>
   <section class="hero product-hero column" aria-labelledby="page-title">
-    <p class="back"><a href={t.path}><span class="arrow is-back" aria-hidden="true">←</span> {p.back}</a></p>
-    <p class="eyebrow page-eyebrow">{p.eyebrow}</p>
+    <Breadcrumb crumbs={trail} label={t.nav.crumbs} />
     <h1 id="page-title">{p.headline}</h1>
     <p class="lead">{p.lead}</p>
   </section>

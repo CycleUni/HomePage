@@ -376,21 +376,22 @@ nav.site a[aria-current="page"] {
   }
 }
 
-/* Where to start: the title across the top, then one column per audience, each under its own rule. The one a link landed on
-   gets the brand dot and an ink rule. */
+/* A section with its title across the top (and a link at the end of that line) and the content full width below */
 .section > .column > .rule.is-stacked {
   grid-template-columns: minmax(0, 1fr);
 }
-.start-head {
+.section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-3) var(--space-5);
 }
-.start-head .links {
+.section-head .links {
   margin-top: 0;
 }
+/* Where to start: one column per audience, each under its own rule. The one a link landed on gets the brand dot and an ink
+   rule, and the page stops high enough to keep the section's title in view above it. */
 .audiences {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -401,6 +402,14 @@ nav.site a[aria-current="page"] {
   flex-direction: column;
   padding-top: var(--space-4);
   border-top: 1px solid var(--line-strong);
+}
+.audiences li:first-child {
+  scroll-margin-top: 128px;
+}
+@media (min-width: 861px) {
+  .audiences li {
+    scroll-margin-top: 128px;
+  }
 }
 .audiences h3 {
   display: flex;
@@ -456,17 +465,64 @@ nav.site a[aria-current="page"] {
   color: var(--ink);
 }
 
-/* Products: one entry per product, divided by hairlines */
-.products > li {
+/* Products on the home page: one full-width row each, words and a large screen side by side (the screen on the other side
+   every other row), then the product's four points in a row under both */
+.showcase {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  gap: var(--space-4) var(--space-5);
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--line);
+  gap: var(--space-8);
+  margin-top: var(--space-4);
 }
-.products > li:first-child {
-  border-top: 0;
-  padding-top: var(--space-2);
+.showcase > li {
+  display: grid;
+  gap: var(--space-5);
+}
+.showcase .shot-link {
+  margin-top: 0;
+}
+.showcase .points {
+  margin-top: 0;
+}
+@media (min-width: 861px) {
+  .showcase > li {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--space-6) var(--space-7);
+  }
+  .showcase > li:nth-child(even) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .showcase > li:nth-child(even) .shot-link {
+    order: -1;
+  }
+  .showcase .points {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* Products on the overview page: the two side by side, one line each */
+.product-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+.product-pair li {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line-strong);
+}
+.product-pair .links {
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+@media (max-width: 720px) {
+  .product-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.showcase .product-head,
+.product-pair .product-head {
+  margin-top: var(--space-4);
 }
 .product-icon {
   width: 56px;
@@ -507,10 +563,6 @@ nav.site a[aria-current="page"] {
   margin-top: var(--space-2);
   font-weight: 600;
 }
-.product-body {
-  margin-top: var(--space-2);
-  color: var(--ink-2);
-}
 .points {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -539,10 +591,6 @@ nav.site a[aria-current="page"] {
   font-weight: 600;
 }
 @media (max-width: 600px) {
-  .products > li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
-  }
   .product-icon {
     width: 48px;
     height: 48px;
@@ -1061,16 +1109,36 @@ a.plain:hover {
 .product-hero {
   padding-top: var(--space-6);
 }
-.back {
+/* The breadcrumb at the top of every page under the home page */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-size: var(--text-sm);
   font-weight: 600;
+  color: var(--muted);
 }
-.back a {
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.crumbs a {
+  /* A taller tap area without a taller line */
+  margin-block: calc(-1 * var(--space-2));
+  padding-block: var(--space-2);
   color: var(--ink-2);
   text-decoration: none;
 }
-.back a:hover {
+.crumbs a:hover {
   text-decoration: underline;
+}
+.crumb-sep {
+  font-weight: 400;
 }
 .product-id {
   display: flex;
@@ -1191,6 +1259,16 @@ a.plain:hover {
     padding-top: var(--space-4);
   }
 }
+/* Six short items across the full width (data and security on the home page): three to a row where there is room */
+@media (min-width: 861px) {
+  .features.is-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .features.is-three li:nth-child(3) {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
 .steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1303,8 +1381,8 @@ main:has(> .closing:last-child) + footer.site {
   }
 }
 
-/* Brand assets and milestones pages: a hero like the product pages', without the product's icon */
-.page-eyebrow {
+/* The other pages' hero: like the product pages', without the product's icon */
+.crumbs + h1 {
   margin-top: var(--space-6);
 }
 .zip-note {
@@ -1513,15 +1591,6 @@ main:has(> .closing:last-child) + footer.site {
 }
 
 /* The products, team and contact pages (/products/, /team/, /contact/) */
-.audience {
-  margin-top: var(--space-3);
-  font-size: var(--text-base);
-  color: var(--ink-2);
-}
-.audience strong {
-  margin-right: var(--space-2);
-  color: var(--ink);
-}
 /* The comparison: a plain table with hairlines; on narrow screens each row becomes a block, each cell labelled with its product */
 .compare {
   width: 100%;
@@ -1696,10 +1765,6 @@ header.site {
   a:hover .arrow,
   a:focus-visible .arrow {
     transform: translateX(3px);
-  }
-  a:hover .arrow.is-back,
-  a:focus-visible .arrow.is-back {
-    transform: translateX(-3px);
   }
   a:hover .arrow.is-down,
   a:focus-visible .arrow.is-down {
@@ -1978,11 +2043,11 @@ header.site {
   /* Plain blocks instead of grids for the sections and product entries: Chrome breaks grid rows across pages badly,
      pushing a whole row to the next page and leaving the rest of the page blank */
   .section > .column > .rule,
-  .products > li {
+  .showcase > li {
     display: block;
   }
   .section > .column > .rule > * + *,
-  .products > li > * + * {
+  .showcase > li > * + * {
     margin-top: var(--space-4);
   }
   /* Small blocks stay whole; a whole product entry does not (it would leave most of a page blank), only its screenshot */

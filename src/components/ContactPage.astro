@@ -3,8 +3,10 @@
 // what to put in an email, and other places to find us. Addresses come from src/i18n/content.ts (contact.rows) and the
 // products' own team pages; nothing here adds a channel that does not exist.
 import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
 import { zhTW, en, type Lang } from "../i18n/content";
 import { contactPage } from "../i18n/pages";
+import { crumbs } from "../lib/crumbs";
 import { pageGraph } from "../seo/structured-data";
 
 interface Props {
@@ -14,13 +16,13 @@ const { lang } = Astro.props;
 const t = lang === "en" ? en : zhTW;
 const p = contactPage[lang];
 const paths = { "zh-TW": "/contact/", en: "/en/contact/" };
-const jsonLd = pageGraph("ContactPage", p.title, p.description, paths[lang], t.path, p.eyebrow, lang);
+const trail = crumbs(t, [p.crumb, "contact/"]);
+const jsonLd = pageGraph("ContactPage", p.title, p.description, trail, lang);
 ---
 
 <Layout t={t} title={p.title} description={p.description} paths={paths} jsonLd={jsonLd} current="contact" analytics={false}>
   <section class="hero product-hero column" aria-labelledby="page-title">
-    <p class="back"><a href={t.path}><span class="arrow is-back" aria-hidden="true">←</span> {p.back}</a></p>
-    <p class="eyebrow page-eyebrow">{p.eyebrow}</p>
+    <Breadcrumb crumbs={trail} label={t.nav.crumbs} />
     <h1 id="page-title">{p.headline}</h1>
     <p class="lead">{p.lead}</p>
   </section>
