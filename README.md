@@ -32,7 +32,7 @@ npm run deploy     # 建置並 wrangler deploy
 - 常見問題 `/faq/`（與 `/en/faq/`）：文字在 `src/i18n/pages.ts` 的 `faqPage`，頁面在 `src/components/FaqPage.astro`。只放開始使用前會想知道的事，依身分分組；操作步驟留在各產品的說明中心。每題答案的出處寫在該題上方的註解，說明中心或隱私權聲明改了，這裡跟著改。同一份問答也輸出成 FAQPage 結構化資料。不載入 Google Analytics。
 - 麵包屑：首頁以外的每一頁最上方都有（`src/components/Breadcrumb.astro`），路徑由 `src/lib/crumbs.ts` 的 `crumbs()` 產生，同一份也輸出成 BreadcrumbList 結構化資料；頁面在麵包屑裡的名稱是各文字檔的 `crumb`。
 - `src/i18n/products.ts`、`src/components/ProductPage.astro`：產品介紹頁 `/unibooks/`、`/unicou/`（與 `/en/` 版）。只做介紹，使用說明與常見問題連到各產品的說明中心。
-- `src/assets/shots/`：真實產品畫面（WebP），由 `src/lib/shots.ts` 取網址。建置時檔名加上內容雜湊（`/_astro/<名稱>.<雜湊>.webp`），瀏覽器快取一天；換圖時直接蓋掉同名檔案，網址會跟著變，不會有人看到舊圖。UniBooks 取自 unibooks.app 首頁，UniCou 取自說明中心使用說明的圖片（範例課程，沒有示範模式橫幅）。`src/components/Frame.astro` 加上瀏覽器或手機外框。沒有頁面用到的截圖會讓建置失敗，要刪掉。
+- `src/assets/shots/`：真實產品畫面（WebP），由 `src/lib/shots.ts` 取網址。建置時檔名加上內容雜湊（`/_astro/<名稱>.<雜湊>.webp`），瀏覽器快取 5 分鐘；換圖時直接蓋掉同名檔案，網址會跟著變，不會有人看到舊圖。UniBooks 取自 unibooks.app 首頁，UniCou 取自說明中心使用說明的圖片（範例課程，沒有示範模式橫幅）。`src/components/Frame.astro` 加上瀏覽器或手機外框。沒有頁面用到的截圖會讓建置失敗，要刪掉。
 - 自動檢查：`scripts/verify-dist.mjs` 在每次建置（含 Cloudflare）檢查 dist，並限制每頁的程式碼與圖片大小，超過就建置失敗、不會上線；`scripts/lighthouse.mjs` 由 `.github/workflows/check.yml` 在 GitHub 上對每個 PR 與 main 執行，速度低於門檻或無障礙未滿 100 分就顯示失敗。兩者的上限都寫在各自檔案開頭附近，頁面有正當理由變重時，在同一個 PR 調整。
 - `public/og/`：分享預覽圖，首頁（`cycleuni-*`）與兩個產品頁（`unibooks-*`、`unicou-*`）各有中、英兩張，由 `scripts/og/og.html` 截圖產生，做法寫在該檔開頭。
 - `public/favicon.ico`、`apple-touch-icon.png`、`icon-192.png`、`icon-512.png`、`site.webmanifest`：網站圖示，由 `scripts/icons/icon.html` 截圖產生（米白底＋墨藍標誌；favicon.ico 為透明底 16／32／48）。
