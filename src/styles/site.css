@@ -518,7 +518,12 @@ nav.site a[aria-current="page"] {
   }
 }
 
-/* The account: a plain panel with a hairline, not a card stack */
+/* The account: one line under the products on the home page, a plain panel on the products overview */
+.account-line {
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
 .account-panel {
   display: grid;
   gap: var(--space-4);

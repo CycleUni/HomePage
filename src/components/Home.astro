@@ -1,12 +1,12 @@
 ---
 // The home page body, the same for every language: hero (one button down to the products, beside a real screen of each),
-// products, CycleUni account, data and security, team, and a closing band with a way into each product. Nobody is asked who
-// they are: how to begin with a product (and UniCou's demo and teacher application) is in its row, and working with schools is
-// on /contact/#schools. Each thing is said once here: products and team are short summaries that link to their own pages
-// (/products/, /team/), which have the detail; "how we work" lives on the team page; the contact addresses are in the footer of
-// every page and on /contact/. The layout changes from section to section on purpose: large screens for the products, three
-// columns for data and security, title beside text for the account and the team. Help centres and GitHub are on the product
-// pages and in the footer.
+// products (ending in one line on the CycleUni account), data and security, team, and a closing band with a way into each
+// product. Nobody is asked who they are: how to begin with a product (and UniCou's demo and teacher application) is in its row,
+// and working with schools is on /contact/#schools. Each thing is said once here: products and team are short summaries that
+// link to their own pages (/products/, /team/), which have the detail; "how we work" lives on the team page; the contact
+// addresses are in the footer of every page and on /contact/. The layout changes from section to section on purpose: large
+// screens for the products, three columns for data and security, title beside text for the team. Help centres and GitHub are on
+// the product pages and in the footer.
 import Layout from "../layouts/Layout.astro";
 import Frame from "./Frame.astro";
 import { productPages } from "../i18n/products";
@@ -104,29 +104,11 @@ const pages = productPages[t.lang];
             </li>
           ))}
         </ul>
+        <!-- One line on the account, not a section: what it is and how to sign in are on /products/. -->
+        <p class="links account-line" id="account"><span class="links-label">{t.account.line}</span><a href="/account">{t.account.button} <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>
-
-  <section class="section reveal" id="account" aria-labelledby="account-title">
-    <div class="column">
-      <div class="rule">
-        <h2 id="account-title">{t.account.title}</h2>
-        <div class="account-panel">
-          <p class="intro">{t.account.intro}</p>
-          <div>
-            <p class="note">{t.account.methodsLabel}</p>
-            <ul class="methods">
-              {t.account.methods.map((m) => <li>{m}</li>)}
-            </ul>
-          </div>
-          <p><a class="button secondary" href="/account">{t.account.button} <span class="arrow" aria-hidden="true">→</span></a></p>
-          <p class="note">{t.account.note}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
 
   <section class="section reveal" id="security" aria-labelledby="security-title">
     <div class="column">
