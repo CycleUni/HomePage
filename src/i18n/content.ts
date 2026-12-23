@@ -153,7 +153,7 @@ export const zhTW: Content = {
         ],
         start: '教師登入後送出教師申請，通過就能開課。想先看看一堂課怎麼進行，可以試用示範版。',
         startLinks: [
-          { label: '試用示範版', href: 'https://unicou.app/about/demo/app/' },
+          { label: '試用示範版', href: 'https://unicou.app/demo/?lang=zh' },
           { label: '教師指南', href: 'https://unicou.app/about/guide/teachers' },
         ],
       },
@@ -287,7 +287,7 @@ export const en: Content = {
         ],
         start: 'Teachers sign in and send a teacher application; once it’s approved, you can create courses. Try the demo first to see how a class runs.',
         startLinks: [
-          { label: 'Try the demo', href: 'https://unicou.app/about/demo/app/' },
+          { label: 'Try the demo', href: 'https://unicou.app/demo/?lang=en' },
           { label: 'Guide for teachers', href: 'https://unicou.app/about/en/guide/teachers' },
         ],
       },

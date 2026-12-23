@@ -186,7 +186,7 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       linksTitle: '開始使用',
       links: [
         { label: '前往 UniCou', href: 'https://unicou.app/', primary: true },
-        { label: '試用示範版', href: 'https://unicou.app/about/demo/app/' },
+        { label: '試用示範版', href: 'https://unicou.app/demo/?lang=zh' },
         { label: '新手上路', href: 'https://unicou.app/about/guide/getting-started' },
         { label: '教師指南', href: 'https://unicou.app/about/guide/teachers' },
         { label: '常見問題', href: 'https://unicou.app/about/faq' },
@@ -290,7 +290,7 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
       linksTitle: 'Get started',
       links: [
         { label: 'Go to UniCou', href: 'https://unicou.app/', primary: true },
-        { label: 'Try the demo', href: 'https://unicou.app/about/demo/app/' },
+        { label: 'Try the demo', href: 'https://unicou.app/demo/?lang=en' },
         { label: 'Getting started', href: 'https://unicou.app/about/en/guide/getting-started' },
         { label: 'For teachers', href: 'https://unicou.app/about/en/guide/teachers' },
         { label: 'FAQ', href: 'https://unicou.app/about/en/faq' },
