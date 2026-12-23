@@ -27,7 +27,7 @@ npm run deploy     # 建置並 wrangler deploy
 
 - `docs/tone.md`：全站文字的語氣與用詞準則，改字或加新頁前先看。
 - `src/i18n/content.ts`：兩種語言的全部文字。產品敘述以各產品的說明中心與 repo 為準，那邊改了這裡再跟著改。
-- `src/components/Home.astro`：首頁本體（主視覺（一個按鈕捲到產品區，不為個別產品放按鈕，產品變多時不用重做；旁邊是產品的真實畫面）、產品（每列有怎麼開始；UniCou 那列有示範版與教師申請）、CycleUni 帳號、資料與安全（三點，其餘在隱私權聲明）、團隊、結尾；產品與團隊是摘要，詳細內容在各自的頁面；學校與系所合作在聯絡頁 `/contact/#schools`）。每段的版型刻意不同：產品是大圖左右交錯、重點橫排四欄，「資料與安全」是三欄，帳號與團隊是左標題右內容；`src/pages/index.astro` 與 `src/pages/en/index.astro` 只是帶入語言。
+- `src/components/Home.astro`：首頁本體（主視覺（一個按鈕捲到產品區，不為個別產品放按鈕，產品變多時不用重做；旁邊是產品的真實畫面）、產品（每列有怎麼開始；UniCou 那列有示範版與教師申請；最後一行是 CycleUni 帳號，只提已經用它登入的產品，說明在 `/products/`）、資料與安全（三點，其餘在隱私權聲明）、團隊、結尾；產品與團隊是摘要，詳細內容在各自的頁面；學校與系所合作在聯絡頁 `/contact/#schools`）。每段的版型刻意不同：產品是大圖左右交錯、重點橫排四欄，「資料與安全」是三欄，團隊是左標題右內容；`src/pages/index.astro` 與 `src/pages/en/index.astro` 只是帶入語言。
 - 產品總覽 `/products/`、團隊 `/team/`、聯絡 `/contact/`（與 `/en/` 版）：文字在 `src/i18n/pages.ts`，頁面在 `src/components/ProductsPage.astro`、`TeamPage.astro`、`ContactPage.astro`。首頁的產品、團隊、聯絡三段只留摘要並連到這三頁，頁首的「產品」「團隊」「聯絡」直接連到這三頁，「帳號」直接連到帳號中心 `/account`，目前所在的頁面以 `aria-current` 標示。產品總覽每個產品只放一句摘要與比較表，功能寫在各自的產品頁，不在這裡重複。團隊頁的時間軸取 `src/i18n/milestones.ts` 最新五項。這三頁不載入 Google Analytics（隱私權聲明第十之一節沒有列出）。
 - 常見問題 `/faq/`（與 `/en/faq/`）：文字在 `src/i18n/pages.ts` 的 `faqPage`，頁面在 `src/components/FaqPage.astro`。只放開始使用前會想知道的事，依身分分組；操作步驟留在各產品的說明中心。每題答案的出處寫在該題上方的註解，說明中心或隱私權聲明改了，這裡跟著改。同一份問答也輸出成 FAQPage 結構化資料。不載入 Google Analytics。
 - 麵包屑：首頁以外的每一頁最上方都有（`src/components/Breadcrumb.astro`），路徑由 `src/lib/crumbs.ts` 的 `crumbs()` 產生，同一份也輸出成 BreadcrumbList 結構化資料；頁面在麵包屑裡的名稱是各文字檔的 `crumb`。

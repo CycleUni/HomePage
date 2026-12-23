@@ -379,7 +379,7 @@ export const faqPage: Record<Lang, FaqPageText> = {
           { q: '要付費嗎？', a: 'UniBooks 的校園面交不收上架費與手續費，也不向買賣雙方抽成。UniCou 目前教師與學生都可以免費使用。' },
           // products.ts platforms; UniCou store status as in docs/tone.md
           { q: '要下載 App 嗎？', a: '不用。UniBooks 與 UniCou 都是網頁版，用手機或電腦的瀏覽器打開就能使用。UniBooks 可以加到手機主畫面；UniCou 的 iOS 與 Android App 準備上架中。', links: [{ label: '比較產品', href: '/products/' }] },
-          // content.ts account.note
+          // accountText of the products overview, above
           { q: 'UniBooks 和 UniCou 用同一個帳號嗎？', a: '目前還是分開的。UniCou 用 CycleUni 帳號登入，UniBooks 用自己的帳號；UniBooks 改用 CycleUni 帳號的整合還在進行中。' },
         ],
       },

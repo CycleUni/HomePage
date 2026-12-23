@@ -40,7 +40,9 @@ export interface Content {
   hero: { eyebrow: string; title: string; lead: string; primary: string };
   /** all, faq: the links to the products overview (/products/) and the questions page (/faq/). */
   products: { title: string; intro: string; all: string; faq: string; items: Product[] };
-  account: { title: string; intro: string; methodsLabel: string; methods: string[]; button: string; note: string };
+  /** line, button: the one line under the products on the home page; it names only products that already sign in with the account.
+   * title is the footer's link; methodsLabel and methods are shown on /products/, which explains the account. */
+  account: { title: string; line: string; button: string; methodsLabel: string; methods: string[] };
   /** How we work: shown on the team page (/team/), not on the home page. */
   principles: { title: string; items: Point[] };
   /** Data and security: three points; the rest stays in the privacy policies linked under them. Only facts those published
@@ -159,11 +161,10 @@ export const zhTW: Content = {
   },
   account: {
     title: 'CycleUni 帳號',
-    intro: 'CycleUni 各項服務共用的登入與身分平台。一組帳號，就能在我們的服務之間使用同一套登入方式；帳號與登入方式都在帳號中心管理。',
+    line: 'UniCou 用 CycleUni 帳號登入。',
+    button: '前往帳號中心',
     methodsLabel: '登入方式',
     methods: ['Email 與密碼', 'Google', 'Apple', '通行密鑰'],
-    button: '前往帳號中心',
-    note: 'UniCou 已經用 CycleUni 帳號登入；UniBooks 改用 CycleUni 帳號的整合還在進行中。',
   },
   principles: {
     title: '我們怎麼做',
@@ -294,11 +295,10 @@ export const en: Content = {
   },
   account: {
     title: 'CycleUni account',
-    intro: 'The sign-in and identity platform that CycleUni’s services share. One account gives you the same ways to sign in across our services, and you manage the account and its sign-in methods in one place.',
+    line: 'UniCou signs in with a CycleUni account.',
+    button: 'Open your account',
     methodsLabel: 'Ways to sign in',
     methods: ['Email and password', 'Google', 'Apple', 'Passkeys'],
-    button: 'Open your account',
-    note: 'UniCou already signs in with a CycleUni account; moving UniBooks to it is still in progress.',
   },
   principles: {
     title: 'How we work',
