@@ -142,7 +142,7 @@ export const zhTW: Content = {
         summary: '大專院校的課堂即時互動平台',
         points: [
           { title: '點名簽到', text: '準時與遲到依伺服器時間判定，需要時加上 GPS' },
-          { title: '課堂即時作答', text: '教師播放題目，學生手機立刻收到，票數即時更新' },
+          { title: '課堂即時作答', text: '教師開放題目，學生手機立刻收到，票數即時更新' },
           { title: '考試與作業', text: '計分考卷、自動批改，也能逐題人工批改' },
           { title: '成績匯出', text: '出缺席、作答與成績總表匯出成 CSV 或 Excel' },
         ],
@@ -151,7 +151,7 @@ export const zhTW: Content = {
           { label: '說明中心', href: 'https://unicou.app/about/' },
           { label: 'GitHub', href: `${GITHUB}/UniCou` },
         ],
-        start: '教師登入後送出教師申請，通過就能開課。想先看看一堂課怎麼進行，可以試用示範版。',
+        start: '教師登入後在「個人資料」點「成為教師」，選好學校就能開課。想先看看一堂課怎麼進行，可以試用示範版。',
         startLinks: [
           { label: '試用示範版', href: 'https://unicou.app/demo/?lang=zh' },
           { label: '教師指南', href: 'https://unicou.app/about/guide/teachers' },
@@ -285,7 +285,7 @@ export const en: Content = {
           { label: 'Help centre', href: 'https://unicou.app/about/en/' },
           { label: 'GitHub', href: `${GITHUB}/UniCou` },
         ],
-        start: 'Teachers sign in and send a teacher application; once it’s approved, you can create courses. Try the demo first to see how a class runs.',
+        start: 'Teachers sign in, tap “Become a teacher” under “Profile” and choose a school, and can then create courses. Try the demo first to see how a class runs.',
         startLinks: [
           { label: 'Try the demo', href: 'https://unicou.app/demo/?lang=en' },
           { label: 'Guide for teachers', href: 'https://unicou.app/about/en/guide/teachers' },
