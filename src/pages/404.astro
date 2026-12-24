@@ -1,11 +1,11 @@
 ---
 // Served by Static Assets for any path this site does not have (not_found_handling "404-page"), in both languages at once
-// because the address alone does not say which language the visitor reads.
+// because the address alone does not say which language the visitor reads. No Google Analytics: the privacy policy does not list it.
 import Layout from "../layouts/Layout.astro";
 import { zhTW, en } from "../i18n/content";
 ---
 
-<Layout t={zhTW} title={`${zhTW.notFound.title} | CycleUni`} noindex>
+<Layout t={zhTW} title={`${zhTW.notFound.title} | CycleUni`} noindex analytics={false}>
   <section class="not-found column">
     <h1>{zhTW.notFound.title}</h1>
     <p>{zhTW.notFound.text}</p>

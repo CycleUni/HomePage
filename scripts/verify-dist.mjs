@@ -46,6 +46,13 @@ for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
   }
 }
 
+// Google Analytics runs only on the pages the privacy policy lists (cycleuni.com/about/privacy, section 10A), and on all of them.
+const ANALYTICS = ['', 'unibooks/', 'unicou/', 'en/', 'en/unibooks/', 'en/unicou/'].map((p) => `${p}index.html`);
+for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
+  const loads = /googletagmanager\.com|\/analytics\.js/.test(readFileSync(path, 'utf8'));
+  if (loads !== ANALYTICS.includes(rel)) problems.push(`${rel}: ${loads ? 'loads' : 'does not load'} Google Analytics, unlike section 10A of the privacy policy`);
+}
+
 // Pages must stay no-cache: a page a browser keeps shows old words after a deploy, and asks for built files that are gone.
 const cacheRules = readFileSync(join(dist, '_headers'), 'utf8').split(/\n(?=\/)/).filter((rule) => /^ +Cache-Control:(?! no-cache$)/m.test(rule)).map((rule) => rule.split('\n')[0].trim());
 for (const page of [...pagePaths, '/404']) {

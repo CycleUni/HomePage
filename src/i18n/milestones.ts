@@ -10,11 +10,22 @@ export interface Milestone {
   date: string;
   title: Record<Lang, string>;
   text: Record<Lang, string>;
-  link?: { href: string; label: Record<Lang, string> };
+  /** href: one address, or one per language where the page it opens has both. */
+  link?: { href: string | Record<Lang, string>; label: Record<Lang, string> };
 }
 
 /** Newest first. */
 export const milestones: Milestone[] = [
+  {
+    // UniCou PR #72 (demo mode inside the main App, served at unicou.app/demo) merged 2026-12-23 and checked live that day.
+    date: '2026-12-23',
+    title: { 'zh-TW': 'UniCou 示範版', en: 'A UniCou demo to try' },
+    text: {
+      'zh-TW': '不用登入，打開 unicou.app/demo 就能用範例課程試用 UniCou。',
+      en: 'Open unicou.app/demo and try UniCou with a sample course, without signing in.',
+    },
+    link: { href: { 'zh-TW': 'https://unicou.app/demo/?lang=zh', en: 'https://unicou.app/demo/?lang=en' }, label: { 'zh-TW': '試用示範版', en: 'Try the demo' } },
+  },
   {
     // HomePage repository created 2026-12-20, PR #1 merged the same day; Workers Builds deploys main to cycleuni.com.
     date: '2026-12-20',
@@ -64,7 +75,7 @@ export const milestones: Milestone[] = [
       'zh-TW': 'UniCou 的使用說明、常見問題與條款有了自己的網站。',
       en: 'UniCou’s guides, answers and terms get a site of their own.',
     },
-    link: { href: 'https://unicou.app/about/', label: { 'zh-TW': '說明中心', en: 'Help centre' } },
+    link: { href: { 'zh-TW': 'https://unicou.app/about/', en: 'https://unicou.app/about/en/' }, label: { 'zh-TW': '說明中心', en: 'Help centre' } },
   },
   {
     // UniCou first commit 2026-11-20 ("docs: add UniCou feature list, SDD and development plan").
@@ -94,7 +105,7 @@ export const milestones: Milestone[] = [
       'zh-TW': '說明中心改放在 unibooks.app/about，和 UniBooks 本身在同一個網址底下。',
       en: 'The help centre moves to unibooks.app/about, under the same address as UniBooks itself.',
     },
-    link: { href: 'https://unibooks.app/about/', label: { 'zh-TW': '說明中心', en: 'Help centre' } },
+    link: { href: { 'zh-TW': 'https://unibooks.app/about/', en: 'https://unibooks.app/about/en/' }, label: { 'zh-TW': '說明中心', en: 'Help centre' } },
   },
   {
     // UniBooks-About 2026-10-22: "docs: name CycleUni as the team behind UniBooks and add a team page".
@@ -145,6 +156,9 @@ export const milestones: Milestone[] = [
     },
   },
 ];
+
+/** A milestone's link in one language. */
+export const linkHref = (link: NonNullable<Milestone['link']>, lang: Lang) => (typeof link.href === 'string' ? link.href : link.href[lang]);
 
 export const milestoneText: Record<Lang, { title: string; description: string; crumb: string; headline: string; lead: string; listLabel: string }> = {
   'zh-TW': {

@@ -3,7 +3,7 @@
 import Layout from "../layouts/Layout.astro";
 import Breadcrumb from "./Breadcrumb.astro";
 import { zhTW, en, type Lang } from "../i18n/content";
-import { milestones, milestoneText } from "../i18n/milestones";
+import { linkHref, milestones, milestoneText } from "../i18n/milestones";
 import { crumbs } from "../lib/crumbs";
 import { breadcrumbNode } from "../seo/structured-data";
 
@@ -37,7 +37,7 @@ const shown = (date: string) => {
             <div>
               <h2>{item.title[lang]}</h2>
               <p>{item.text[lang]}</p>
-              {item.link && <p class="links"><a href={item.link.href}>{item.link.label[lang]}</a></p>}
+              {item.link && <p class="links"><a href={linkHref(item.link, lang)}>{item.link.label[lang]}</a></p>}
             </div>
           </li>
         ))}
