@@ -268,7 +268,7 @@ export const contactPage: Record<Lang, ContactPageText> = {
       },
       {
         title: 'UniCou',
-        text: '帳號、課程、點名與作答、教師申請，以及你在 UniCou 的個人資料。',
+        text: '帳號、課程、點名與作答、教師身分，以及你在 UniCou 的個人資料。',
         email: 'support@unicou.app',
         links: [
           { label: '常見問題', href: 'https://unicou.app/about/faq' },
@@ -286,7 +286,7 @@ export const contactPage: Record<Lang, ContactPageText> = {
       },
     ],
     schoolsTitle: '學校與系所合作',
-    schoolsText: '想在系所或學校推廣 UniBooks、UniCou，或討論合作方式，寄信到 support@cycleuni.com，寫下學校、單位與想做的事，我們會回信討論。教師想先自己試試，可以在 unicou.app 登入後送出教師申請。',
+    schoolsText: '想在系所或學校推廣 UniBooks、UniCou，或討論合作方式，寄信到 support@cycleuni.com，寫下學校、單位與想做的事，我們會回信討論。教師想先自己試試，可以在 unicou.app 登入後點「成為教師」，直接開課。',
     schoolsLink: { label: '了解 UniCou', href: '/unicou/' },
     privacyTitle: '個人資料',
     privacyText: '想查閱、更正或刪除你的個人資料，寄信到 support@cycleuni.com；UniBooks 與 UniCou 的資料，寄到各自的客服信箱最快。我們怎麼處理你的資料，寫在各自的隱私權聲明裡。',
@@ -299,7 +299,7 @@ export const contactPage: Record<Lang, ContactPageText> = {
     ],
     moreTitle: '其他管道',
     more: [
-      { title: '常見問題', text: '費用、帳號、教師申請與資料存放，先看看有沒有你要的答案。', link: { label: '常見問題', href: '/faq/' } },
+      { title: '常見問題', text: '費用、帳號、教師開課與資料存放，先看看有沒有你要的答案。', link: { label: '常見問題', href: '/faq/' } },
       { title: 'GitHub', text: 'UniBooks 與 UniCou 的原始碼都在 CycleUni 的 GitHub 上，任何人都可以檢視。', link: { label: 'github.com/CycleUni', href: 'https://github.com/CycleUni' } },
       { title: '品牌素材', text: '要在文章或簡報裡介紹 CycleUni 或我們的產品，標誌可以在品牌素材頁下載。', link: { label: '品牌素材', href: '/brand/' } },
     ],
@@ -326,7 +326,7 @@ export const contactPage: Record<Lang, ContactPageText> = {
       },
       {
         title: 'UniCou',
-        text: 'Your account, courses, attendance and answers, teacher applications, and your personal data in UniCou.',
+        text: 'Your account, courses, attendance and answers, the teacher role, and your personal data in UniCou.',
         email: 'support@unicou.app',
         links: [
           { label: 'Common questions', href: 'https://unicou.app/about/en/faq' },
@@ -344,7 +344,7 @@ export const contactPage: Record<Lang, ContactPageText> = {
       },
     ],
     schoolsTitle: 'Schools and departments',
-    schoolsText: 'To introduce UniBooks or UniCou in your department or school, or to talk about working together, write to support@cycleuni.com with your school, your unit and what you have in mind, and we’ll reply. Teachers who want to try it first can sign in at unicou.app and send a teacher application.',
+    schoolsText: 'To introduce UniBooks or UniCou in your department or school, or to talk about working together, write to support@cycleuni.com with your school, your unit and what you have in mind, and we’ll reply. Teachers who want to try it first can sign in at unicou.app, tap “Become a teacher” and open a course.',
     schoolsLink: { label: 'More about UniCou', href: '/en/unicou/' },
     privacyTitle: 'Personal data',
     privacyText: 'To see, correct or delete your personal data, write to support@cycleuni.com. For data in UniBooks or UniCou, that product’s support address is the fastest way. How we handle your data is set out in each privacy policy.',
@@ -357,7 +357,7 @@ export const contactPage: Record<Lang, ContactPageText> = {
     ],
     moreTitle: 'Elsewhere',
     more: [
-      { title: 'Common questions', text: 'Cost, accounts, teacher applications and where data is kept: your answer may already be there.', link: { label: 'Common questions', href: '/en/faq/' } },
+      { title: 'Common questions', text: 'Cost, accounts, opening a course and where data is kept: your answer may already be there.', link: { label: 'Common questions', href: '/en/faq/' } },
       { title: 'GitHub', text: 'The source code of UniBooks and UniCou is on CycleUni’s GitHub for anyone to read.', link: { label: 'github.com/CycleUni', href: 'https://github.com/CycleUni' } },
       { title: 'Brand assets', text: 'To present CycleUni or our products in an article or a talk, download the logos from the brand assets page.', link: { label: 'Brand assets', href: '/en/brand/' } },
     ],
@@ -367,10 +367,10 @@ export const contactPage: Record<Lang, ContactPageText> = {
 export const faqPage: Record<Lang, FaqPageText> = {
   'zh-TW': {
     title: '常見問題｜CycleUni 易校網',
-    description: 'UniBooks 與 UniCou 要不要付費、要不要下載 App、教師怎麼申請開課、資料存放在哪裡、怎麼刪除帳號，開始使用之前的常見問題。',
+    description: 'UniBooks 與 UniCou 要不要付費、要不要下載 App、教師怎麼開課、資料存放在哪裡、怎麼刪除帳號，開始使用之前的常見問題。',
     crumb: '常見問題',
     headline: '開始使用之前，先看這幾題。',
-    lead: '費用、帳號、教師申請與資料存放，答案都在這裡。操作步驟寫在各產品的說明中心。',
+    lead: '費用、帳號、教師開課與資料存放，答案都在這裡。操作步驟寫在各產品的說明中心。',
     groups: [
       {
         title: '一般',
@@ -391,14 +391,14 @@ export const faqPage: Record<Lang, FaqPageText> = {
           // UniBooks-About guide/listing.md; UniBooks client i18n nav.sell, sell.* (barcode scan, up to five photos, 0 元贈出)
           { q: '想賣書，怎麼刊登？', a: '驗證校園信箱後，在 UniBooks 點「賣書」，輸入 ISBN 或書名，或掃描書背條碼，書籍資訊會自動帶入。接著選書況、加上照片（最多 5 張）、填售價，就能上架；想送人可以選「0 元贈出」。', links: [{ label: '前往 UniBooks', href: 'https://unibooks.app/' }] },
           // UniCou-About guide/getting-started.md, guide/courses.md, guide/teacher/roster.md (a list with student numbers only)
-          { q: '登入 UniCou，怎麼沒看到課程？', a: '要用老師名單上的那個 Email 登入，課程才會出現，通常是你的校園信箱。名單的邀請保留 14 天；過期後可以請老師重新加入，或輸入老師提供的 6 碼加課碼。', links: [{ label: '加入課程', href: 'https://unicou.app/about/guide/courses' }] },
+          { q: '登入 UniCou，怎麼沒看到課程？', a: '要用老師名單上的那個 Email 登入，課程才會出現，通常是你的校園信箱。名單的邀請保留 90 天，課程持續上課時會自動延長；過期後可以請老師在名單續期，或輸入老師提供的 6 碼加課碼。', links: [{ label: '加入課程', href: 'https://unicou.app/about/guide/courses' }] },
         ],
       },
       {
         title: '教師與助教',
         items: [
           // UniCou-About guide/teachers.md 成為教師帳號
-          { q: '怎麼在 UniCou 開課？', a: '登入後到「帳號」→「個人資料」點「成為教師」，選擇任教學校再送出申請，通過就能建立課程。審核期間，帳號仍可以用學生身分加課與作答。', links: [{ label: '教師指南', href: 'https://unicou.app/about/guide/teachers' }] },
+          { q: '怎麼在 UniCou 開課？', a: '登入後到「帳號」→「個人資料」點「成為教師」，選擇任教學校後送出，就能建立課程。同一個帳號仍可以用學生身分加入別人的課程。', links: [{ label: '教師指南', href: 'https://unicou.app/about/guide/teachers' }] },
           // UniCou-About faq.md 16, guide/teacher/course.md 3, guide/getting-started.md (first sign-in)
           { q: '學生要先註冊嗎？', a: '不用事先註冊。你匯入修課名單後，學生第一次用名單上的 Email 登入，就會直接進入課程。也可以在課堂上投影加課碼，讓學生自己加入。', links: [{ label: '名單與分組', href: 'https://unicou.app/about/guide/teacher/roster' }] },
           // UniCou-About privacy.md 2.4, faq.md 10
@@ -425,10 +425,10 @@ export const faqPage: Record<Lang, FaqPageText> = {
   },
   en: {
     title: 'Common questions | CycleUni',
-    description: 'What UniBooks and UniCou cost, whether you need an app, how teachers apply to open a course, where data is kept and how to delete an account.',
+    description: 'What UniBooks and UniCou cost, whether you need an app, how teachers open a course, where data is kept and how to delete an account.',
     crumb: 'Common questions',
     headline: 'A few answers before you start.',
-    lead: 'Cost, accounts, teacher applications and where data is kept are all here. Step-by-step guides are in each product’s help centre.',
+    lead: 'Cost, accounts, opening a course and where data is kept are all here. Step-by-step guides are in each product’s help centre.',
     groups: [
       {
         title: 'General',
@@ -443,13 +443,13 @@ export const faqPage: Record<Lang, FaqPageText> = {
         items: [
           { q: 'Can I use UniBooks without a school email?', a: 'You can browse and search without signing in, and any email works for an account. Before you list, order or chat, you verify a .edu.tw school email, and again every two years.', links: [{ label: 'Getting started with UniBooks', href: 'https://unibooks.app/about/en/guide/getting-started' }] },
           { q: 'How do I sell a book?', a: 'Once your school email is verified, go to “Sell” in UniBooks and enter the ISBN or title, or scan the barcode on the back; the book’s details are filled in for you. Then pick the condition, add up to 5 photos, set a price and list it. You can also choose “Give away for free”.', links: [{ label: 'Go to UniBooks', href: 'https://unibooks.app/' }] },
-          { q: 'I’ve signed in to UniCou. Where is my course?', a: 'Sign in with the email on your teacher’s class list, usually your school email, and the course appears. The invitation stays open for 14 days. After that, ask your teacher to add you again, or enter the 6-character join code they give you.', links: [{ label: 'Joining a course', href: 'https://unicou.app/about/en/guide/courses' }] },
+          { q: 'I’ve signed in to UniCou. Where is my course?', a: 'Sign in with the email on your teacher’s class list, usually your school email, and the course appears. The invitation stays open for 90 days and is extended automatically while the course is in use. If it has expired, ask your teacher to renew it on the class list, or enter the 6-character join code they give you.', links: [{ label: 'Joining a course', href: 'https://unicou.app/about/en/guide/courses' }] },
         ],
       },
       {
         title: 'Teachers and teaching assistants',
         items: [
-          { q: 'How do I open a course on UniCou?', a: 'Sign in, go to “Account” → “Profile”, tap “Become a teacher”, choose your school and send the application. Once it’s approved you can create courses. While it’s under review, the account works as a student account.', links: [{ label: 'Guide for teachers', href: 'https://unicou.app/about/en/guide/teachers' }] },
+          { q: 'How do I open a course on UniCou?', a: 'Sign in, go to “Account” → “Profile”, tap “Become a teacher”, choose your school and send it, and you can create courses. The same account can still join other people’s courses as a student.', links: [{ label: 'Guide for teachers', href: 'https://unicou.app/about/en/guide/teachers' }] },
           { q: 'Do students need to sign up first?', a: 'Not beforehand. Once you import the class list, students go straight into the course the first time they sign in with the email on it. You can also project a join code in class and let students add themselves.', links: [{ label: 'Class list and groups', href: 'https://unicou.app/about/en/guide/teacher/roster' }] },
           { q: 'Does GPS attendance keep reading students’ location?', a: 'No. When the teacher turns on GPS attendance, location is read once, at the moment a student taps “Check in”, and deleted automatically after 30 days.', links: [{ label: 'UniCou Privacy Policy', href: 'https://unicou.app/about/en/privacy' }] },
         ],
