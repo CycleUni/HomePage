@@ -222,7 +222,7 @@ export const productPages: Record<Lang, Record<'unibooks' | 'unicou', ProductPag
         { title: 'Restock alerts', text: 'If nobody has listed the book yet, ask to be told. You’ll be told when someone does, and the book page shows how many people are waiting.', shot: { ...UNIBOOKS_ALERT, alt: 'The “Can’t find your textbook?” box on the UniBooks home page, where you register a request' } },
         { title: 'Listing a book', text: 'Enter the ISBN or title, or scan the barcode, and the book’s details are filled in. Pick the condition, add photos, set a price and it’s listed. You can also give a book away.' },
         { title: 'No fees for meet-ups', text: 'Meet a classmate on campus. No commission for buyers or sellers and no listing fee, and you arrange the time and place in the app’s messages.' },
-        { title: 'Graded condition', text: 'Sellers pick one of four condition grades and can add real photos, so the book you collect is the book you saw.' },
+        { title: 'Graded condition', text: 'Sellers pick one of four condition grades and can add real photos, so there are fewer surprises when you collect the book.' },
         { title: 'Student verification', text: 'Before trading, a .edu.tw school email confirms that you are a current student, and it is checked again from time to time.' },
         { title: 'Reviews both ways', text: 'After a completed trade, buyer and seller can give each other 1 to 5 stars and a comment, and a no-show can be reported.' },
         { title: 'Reports and appeals', text: 'Report a problem listing or seller in one tap. A person handles disputed trades.' },
