@@ -2,10 +2,14 @@
 # - Google Analytics 4 (gtag.js from www.googletagmanager.com, hits to *.google-analytics.com), the hosts Google lists for GA4 under a CSP.
 # - Cloudflare Web Analytics: Cloudflare adds its script (static.cloudflareinsights.com) to every page as it is served, so it is not in
 #   dist. The script reports to /cdn-cgi/rum on this domain, which connect-src 'self' covers. Privacy policy: section 10B (CycleUni/About).
+# HSTS covers cycleuni.com only (no includeSubDomains): a browser that has been here over https uses https for a year, /account and
+# /about included. The site uses no camera, microphone or location, so no script on it may ask for them.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cache-Control: no-cache
 
 # Cloudflare joins the same header from every matching rule with commas, so a rule that wants another value first detaches

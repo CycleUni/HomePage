@@ -48,10 +48,10 @@ npm run deploy     # 建置並 wrangler deploy
 - `public/brand/`：CycleUni-logo 的 SVG，`viewBox` 已裁到墨跡（與 UniAuth `scripts/sync-brand.mjs` 相同數值），CSS 高度就是看得見的高度。
 - `public/products/`：UniBooks 與 UniCou 的圖示，取自各自的網站。
 - 品牌素材頁 `/brand/`（與 `/en/brand/`）：`src/i18n/brand.ts`、`src/components/BrandPage.astro`。可下載的檔案在 `public/brand/kit/`，是 CycleUni/CycleUni-logo、UniBooks `client/public/icons/`、UniCou-About `docs/public/` 原檔的複本（原檔改了要再複製一次）；`/brand/cycleuni-brand-kit.zip` 在建置時由 `src/pages/brand/cycleuni-brand-kit.zip.ts` 從同一批檔案打包。
-- 更新紀錄頁 `/changelog/`（與 `/en/changelog/`）：`src/i18n/milestones.ts`，每一項的日期取自 GitHub 的 commit 或 repo 建立日期，依據寫在該項的註解。
-- Google Analytics 只在隱私權聲明第十之一節列出的頁面（首頁與產品頁）載入；其他頁面在 `Layout` 傳 `analytics={false}`。要在新頁面統計，先改隱私權聲明（CycleUni/About）。
+- 更新紀錄頁 `/changelog/`（與 `/en/changelog/`）：`src/i18n/milestones.ts`，每一項的日期取自 GitHub 的 commit 或 repo 建立日期，依據寫在該項的註解。連結的頁面有中英兩版時，`link.href` 依語言各寫一個。
+- Google Analytics 只在隱私權聲明第十之一節列出的頁面（首頁與產品頁）載入；其他頁面（含 404）在 `Layout` 傳 `analytics={false}`，`scripts/verify-dist.mjs` 會檢查。要在新頁面統計，先改隱私權聲明（CycleUni/About）。
 - Cloudflare Web Analytics 由 Cloudflare 在送出每一頁時自動加上（不在 dist 裡），涵蓋全站，寫在隱私權聲明第十之二節。CSP 的 `script-src` 為它開放 `static.cloudflareinsights.com`；資料送回同網域的 `/cdn-cgi/rum`。開關在 Cloudflare 的 Web Analytics。
-- `public/_headers`：CSP（只允許 `'self'`，沒有 `'unsafe-inline'`）與快取。
+- `public/_headers`：CSP（只允許 `'self'`，沒有 `'unsafe-inline'`）、HSTS（只限 `cycleuni.com`，不含子網域）、Permissions-Policy 與快取。
 
 ## 設計原則（同 UniAuth）
 

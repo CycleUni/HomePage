@@ -47,8 +47,8 @@ export const brandGroups: BrandGroup[] = [
     id: 'unibooks',
     title: { 'zh-TW': 'UniBooks 標誌', en: 'UniBooks logo' },
     intro: {
-      'zh-TW': 'UniBooks 網站與 App 使用的完整標誌，另有深色主題版本與網站頁首的字樣。',
-      en: 'The full logo the UniBooks site and app use, its dark-theme version, and the wordmark from the site’s header.',
+      'zh-TW': 'UniBooks 網站使用的完整標誌，另有深色主題版本與網站頁首的字樣。',
+      en: 'The full logo the UniBooks site uses, its dark-theme version, and the wordmark from the site’s header.',
     },
     files: [
       { file: `${kit}unibooks/unibooks-logo-mark.svg`, ground: 'own', shape: 'square', label: { 'zh-TW': '標誌', en: 'Logo' } },
