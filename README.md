@@ -23,6 +23,14 @@ npm run deploy     # 建置並 wrangler deploy
 
 本站不得另外宣告會和上表重疊的路由，也不得提供那些路徑的檔案（`scripts/verify-dist.mjs` 會檢查 `dist/`）。其他 `/.well-known/*` 檔案由需要它的一方加明確路由（UniAuth `docs/04-deployment.md` §10）。
 
+## PR 預覽
+
+每個 PR 建置完成後，Cloudflare 會在 PR 留言貼出預覽網址 `https://<分支名>.preview.cycleuni.com`（分支名裡的 `/` 會變成 `-`）。`preview.cycleuni.com` 在 `wrangler.jsonc` 設成只給預覽用，正式站不會出現在這個網域；DNS 與憑證由 Cloudflare 建立。
+
+- 預覽網址是公開的，`public/_headers` 讓這些網址帶 `noindex`，不會進搜尋結果。
+- 預覽只有本站，`/account` 與 `/about` 由其他 Worker 負責，在預覽網址上會是 404。
+- 改 `routes` 要合併到 `main` 並部署後才生效。
+
 ## 結構
 
 - `docs/tone.md`：全站文字的語氣與用詞準則，改字或加新頁前先看。
