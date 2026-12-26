@@ -37,6 +37,7 @@ npm run deploy     # 建置並 wrangler deploy
 - `public/og/`：分享預覽圖，首頁（`cycleuni-*`）與兩個產品頁（`unibooks-*`、`unicou-*`）各有中、英兩張，由 `scripts/og/og.html` 截圖產生，做法寫在該檔開頭。
 - `public/favicon.ico`、`apple-touch-icon.png`、`icon-192.png`、`icon-512.png`、`site.webmanifest`：網站圖示，由 `scripts/icons/icon.html` 截圖產生（米白底＋墨藍標誌；favicon.ico 為透明底 16／32／48）。
 - `src/seo/pages.ts`：所有可索引頁面（中英對照），`src/pages/sitemap.xml.ts` 依此產生 `/sitemap.xml`（含 hreflang 對照），`public/robots.txt` 指向它。新增頁面時要加進這裡，`scripts/verify-dist.mjs` 會檢查 sitemap 與實際頁面一致。
+- 給 AI 工具讀的 Markdown：建置時 `scripts/build-md.mjs` 在每一頁旁邊產生 `index.md`（例如 `/unicou/index.md`），並產生目錄 `/llms.txt`、`/en/llms.txt`（格式依 llmstxt.org）。內容直接從建置好的 HTML 轉換，不用另外維護；新增頁面時會自動產生，只要在 `build-md.mjs` 把它放進目錄的一組。每一頁的 `<head>` 有連到自己的 Markdown 版與目錄。轉換程式 `scripts/agent-md.mjs` 和 UniCou-About、UniBooks-About、About 的 `docs/.vitepress/agent-md.mjs` 是同一份，改了要一起改。`_headers` 讓這些檔案以 UTF-8 送出，並標成 `noindex`，搜尋結果只會出現網頁。
 - `src/seo/structured-data.ts`：JSON-LD 結構化資料（Organization、WebSite，產品頁另有 WebApplication／SoftwareApplication，首頁以外都有麵包屑）。只放頁面上已經寫的事實，不放評分、使用者數或價格；產品平台在 `src/i18n/products.ts` 的 `schema` 欄位，和頁面上的平台清單一起改。
 - `public/theme.js`：深色／淺色切換，在 `<head>` 阻塞載入，第一次繪製前套用；`src/scripts/reveal.ts`：區塊捲動淡入，系統開啟「減少動態效果」時不作用。
 - 動態（系統開啟「減少動態效果」時全部不動）：換頁淡入用瀏覽器內建的跨頁轉場（`site.css` 的 `@view-transition`，頁首不動，不支援的瀏覽器照舊換頁）；`src/scripts/prefetch.ts` 在滑鼠停在站內頁面連結上、聚焦或觸控時先載入那一頁（不碰 `/account`、`/about` 等其他 Worker 的路徑，省流量模式與 2G 不載）；按鈕按下的回饋與連結箭頭的移動在 `site.css`。

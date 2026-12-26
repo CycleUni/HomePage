@@ -67,3 +67,15 @@
 /og/*
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The Markdown versions of the pages and their index, for AI agents (scripts/build-md.mjs). UTF-8 by name, or a browser that opens
+# one guesses the Chinese wrong. noindex: a search should land on the page, not on its copy; it does not keep an agent from reading.
+/*.md
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
+/*llms.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
