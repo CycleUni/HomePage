@@ -29,7 +29,7 @@ npm run deploy     # 建置並 wrangler deploy
 
 - 預覽網址是公開的，`public/_headers` 讓這些網址帶 `noindex`，不會進搜尋結果。
 - 預覽只有本站，`/account` 與 `/about` 由其他 Worker 負責，在預覽網址上會是 404。
-- 改 `routes` 要合併到 `main` 並部署後才生效。
+- 改 `routes` 要合併到 `main` 並部署後才生效；在那之前就建置好的 PR 要再推一次 commit，才會有預覽網址。
 
 ## 結構
 
