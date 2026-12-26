@@ -46,6 +46,17 @@ for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
   }
 }
 
+// Every page says where its Markdown version is, and that file and the index are there and list each other (scripts/build-md.mjs).
+for (const page of pagePaths) {
+  const html = readFileSync(join(dist, page, 'index.html'), 'utf8');
+  const index = page.startsWith('/en/') ? 'en/llms.txt' : 'llms.txt';
+  const md = `https://cycleuni.com${page}index.md`;
+  if (!html.includes(`<link rel="alternate" type="text/markdown" href="${md}">`)) problems.push(`${page}: no link to its Markdown version`);
+  if (!html.includes(`<link rel="describedby" type="text/plain" href="/${index}">`)) problems.push(`${page}: no link to ${index}`);
+  if (!files.some((f) => `/${f.rel}` === `${page}index.md`)) problems.push(`${page}index.md: missing`);
+  if (!files.some((f) => f.rel === index) || !readFileSync(join(dist, index), 'utf8').includes(`(${md})`)) problems.push(`${index}: does not list ${md}`);
+}
+
 // Google Analytics runs only on the pages the privacy policy lists (cycleuni.com/about/privacy, section 10A), and on all of them.
 const ANALYTICS = ['', 'unibooks/', 'unicou/', 'en/', 'en/unibooks/', 'en/unicou/'].map((p) => `${p}index.html`);
 for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
