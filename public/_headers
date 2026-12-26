@@ -79,3 +79,8 @@
   ! Content-Type
   Content-Type: text/plain; charset=utf-8
   X-Robots-Tag: noindex
+
+# Pull-request previews (<branch>.preview.cycleuni.com, wrangler.jsonc) stay out of search results.
+# The host needs one more label than preview.cycleuni.com, so this never matches cycleuni.com.
+https://:branch.preview.cycleuni.com/*
+  X-Robots-Tag: noindex

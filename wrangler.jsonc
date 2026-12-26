@@ -19,5 +19,10 @@
   //   cycleuni.com/about, /about/*                                                                                       -> cycleuni-about
   // Cloudflare creates the DNS record for the Custom Domain, so the first deploy fails while cycleuni.com itself still has an A,
   // AAAA or CNAME record: delete that record first (README, first deploy). The mail records (MX, TXT) stay as they are.
-  "routes": [{ "pattern": "cycleuni.com", "custom_domain": true }]
+  "routes": [
+    { "pattern": "cycleuni.com", "custom_domain": true },
+    // Previews only ("enabled": false keeps the live site off this name): each pull request is at <branch>.preview.cycleuni.com.
+    // Cloudflare creates the wildcard DNS record and certificate. public/_headers keeps these addresses out of search results.
+    { "pattern": "preview.cycleuni.com", "custom_domain": true, "previews_enabled": true, "enabled": false }
+  ]
 }
