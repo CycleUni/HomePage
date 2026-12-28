@@ -93,8 +93,8 @@ const navLinks = [
     <script is:inline src="/theme.js"></script>
     {analytics && (
       <>
-        <!-- Google Analytics 4: async, so it never holds up the page. -->
-        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-PYHFPMWCZV"></script>
+        <!-- Google Analytics 4 through Cloudflare's Google tag gateway on this domain: async, so it never holds up the page. -->
+        <script is:inline async src="/metrics/"></script>
         <script is:inline src="/analytics.js" defer></script>
       </>
     )}

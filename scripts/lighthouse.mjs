@@ -23,7 +23,7 @@ const problems = [];
 
 async function lighthouse(path, category, flags = []) {
   const args = ['--yes', LIGHTHOUSE, BASE + path, '--quiet', '--output=json', '--output-path=stdout', `--only-categories=${category}`,
-    '--blocked-url-patterns=*googletagmanager.com*', '--blocked-url-patterns=*google-analytics.com*', `--chrome-flags=${[...CHROME, ...flags].join(' ')}`];
+    '--blocked-url-patterns=*/metrics/*', '--blocked-url-patterns=*googletagmanager.com*', '--blocked-url-patterns=*google-analytics.com*', `--chrome-flags=${[...CHROME, ...flags].join(' ')}`];
   const child = spawn('npx', args, { stdio: ['ignore', 'pipe', 'inherit'] });
   let out = '';
   child.stdout.setEncoding('utf8').on('data', (chunk) => { out += chunk; });

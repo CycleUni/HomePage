@@ -1,5 +1,6 @@
 # Every page and file of this site. No inline script or style (scripts/verify-dist.mjs). Two third parties:
-# - Google Analytics 4 (gtag.js from www.googletagmanager.com, hits to *.google-analytics.com), the hosts Google lists for GA4 under a CSP.
+# - Google Analytics 4: gtag.js and its hits go through /metrics/ on this domain (Cloudflare's Google tag gateway), which 'self' covers.
+#   The hosts Google lists for GA4 under a CSP stay allowed: gtag.js still calls some of them itself.
 # - Cloudflare Web Analytics: Cloudflare adds its script (static.cloudflareinsights.com) to every page as it is served, so it is not in
 #   dist. The script reports to /cdn-cgi/rum on this domain, which connect-src 'self' covers. Privacy policy: section 10B (CycleUni/About).
 # HSTS covers cycleuni.com only (no includeSubDomains): a browser that has been here over https uses https for a year, /account and
