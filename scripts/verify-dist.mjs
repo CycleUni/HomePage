@@ -1,6 +1,7 @@
 // After `astro build`: the CSP in public/_headers has no 'unsafe-inline', so the HTML must not carry inline scripts, inline
-// styles or style attributes, and it must not load anything from another origin except Google Analytics' gtag.js. Also checks that the site never ships files
-// at paths that other Workers on cycleuni.com own (their routes win, so such files would be dead and misleading).
+// styles or style attributes, and it must not load anything from another origin (Google Analytics comes from /metrics/, Cloudflare's Google tag
+// gateway on this domain). Also checks that the site never ships files at paths that the gateway or other Workers on cycleuni.com
+// own (they answer first, so such files would be dead and misleading).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -14,7 +15,7 @@ const files = walk(dist).map((path) => ({ path, rel: relative(dist, path) }));
 const problems = [];
 
 for (const { rel } of files) {
-  if (/^(account|about)(\/|\.|$)/.test(rel) || rel.startsWith('.well-known/')) problems.push(`${rel}: path belongs to another Worker`);
+  if (/^(account|about|metrics)(\/|\.|$)/.test(rel) || rel.startsWith('.well-known/')) problems.push(`${rel}: path is answered by something else (README)`);
 }
 for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
   const html = readFileSync(path, 'utf8');
@@ -24,7 +25,7 @@ for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
   if (/<style\b/.test(html)) problems.push(`${rel}: inline <style>`);
   if (/\sstyle="/.test(html)) problems.push(`${rel}: style attribute`);
   for (const m of html.matchAll(/<(?:script|link|img|source)\b[^>]*\b(?:src|href|srcset)="(https?:)?\/\/[^"]*"/g)) {
-    const allowed = /<link\b[^>]*rel="(canonical|alternate)"/.test(m[0]) || m[0].includes('src="https://www.googletagmanager.com/gtag/js?id=G-PYHFPMWCZV"');
+    const allowed = /<link\b[^>]*rel="(canonical|alternate)"/.test(m[0]);
     if (!allowed) problems.push(`${rel}: loads from another origin: ${m[0]}`);
   }
 }
@@ -60,7 +61,7 @@ for (const page of pagePaths) {
 // Google Analytics runs only on the pages the privacy policy lists (cycleuni.com/about/privacy, section 10A), and on all of them.
 const ANALYTICS = ['', 'unibooks/', 'unicou/', 'en/', 'en/unibooks/', 'en/unicou/'].map((p) => `${p}index.html`);
 for (const { path, rel } of files.filter((f) => f.rel.endsWith('.html'))) {
-  const loads = /googletagmanager\.com|\/analytics\.js/.test(readFileSync(path, 'utf8'));
+  const loads = /googletagmanager\.com|src="\/metrics\/|\/analytics\.js/.test(readFileSync(path, 'utf8'));
   if (loads !== ANALYTICS.includes(rel)) problems.push(`${rel}: ${loads ? 'loads' : 'does not load'} Google Analytics, unlike section 10A of the privacy policy`);
 }
 
